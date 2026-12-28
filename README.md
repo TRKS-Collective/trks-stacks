@@ -1,17 +1,55 @@
-# TRKS Stacks
+<p align="center">
+  <a href="https://github.com/TRKS-Collective"><img src="docs/banner.png" width="600" alt="TRKS Collective"></a>
+</p>
 
-Erhöht die Stapelgrößen von Items und Blöcken, mit einem Faktor für alles und eigenen Werten für einzelne Items oder Gruppen.
-Gebaut für Vintage Story 1.23.0-pre.5 (.NET 10).
+<h1 align="center">TRKS Stacks</h1>
 
-## Installieren
+<p align="center">Bigger stacks for items and blocks, with one multiplier for everything<br>and your own values wherever you want them.</p>
 
-`trksstacks_0.1.0.zip` in den `Mods`-Ordner legen, im Einzelspieler unter `VintagestoryData/Mods`,
-sonst in den `Mods`-Ordner des Servers. Die Mod läuft nur auf der Serverseite, Mitspieler müssen nichts installieren.
+<p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.1.0-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version: 0.1.0"></a>
+  <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
+  <img src="https://img.shields.io/badge/Side-Server_only-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server only">
+  <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
+  <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+</p>
 
-## Einstellungen
+<p align="center"><b>English</b> | <a href="README.de.md">Deutsch</a></p>
 
-Nach dem ersten Start liegt `ModConfig/trksstacks.json` im Datenordner. Änderungen gelten nach einem Neustart
-des Servers, im Einzelspieler nach dem erneuten Laden der Welt.
+## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/multiplier.svg" width="24" height="24" align="top" alt=""> One multiplier</h3>
+      <p>Everything that is already stackable stacks twice as high by default. Change the factor as you like.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Your own sizes</h3>
+      <p>Fixed sizes for single items or whole groups with <code>*</code>.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server side only</h3>
+      <p>Players do not have to install anything. Works in single player too.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> Safe by design</h3>
+      <p>Liquids and tools with durability never change. Oversized stacks are kept if you remove the mod.</p>
+    </td>
+  </tr>
+</table>
+
+## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
+
+1. Put `trksstacks_0.1.0.zip` into the `Mods` folder: `VintagestoryData/Mods` in single player, otherwise the `Mods` folder of the server.
+2. Start the game or server once. The settings file is created.
+3. Change the values if you like and restart.
+
+## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
+
+The file is `ModConfig/trksstacks.json` in the data folder. Changes apply after a server restart, in single player after reloading the world.
 
 ```json
 {
@@ -24,30 +62,33 @@ des Servers, im Einzelspieler nach dem erneuten Laden der Welt.
 }
 ```
 
-| Einstellung | Standard | Bedeutung |
+| Setting | Default | Meaning |
 |---|---|---|
-| `Multiplier` | `2` | Faktor für alles, was im Grundspiel stapelbar ist. `1` lässt die Originalgrößen. |
-| `StackSizes` | leer | Feste Größen nach Code. Sie ersetzen den Faktor. `*` steht für beliebigen Text. |
+| `Multiplier` | `2` | Factor for everything that is already stackable. `1` keeps the original sizes. |
+| `StackSizes` | empty | Fixed sizes by code. They replace the multiplier. `*` stands for any text. |
 
-- Ein genauer Code schlägt einen mit `*`. Passen mehrere mit `*`, zählt der oberste.
-- Ohne Angabe vor dem Doppelpunkt ist `game:` gemeint. Items anderer Mods brauchen deren Mod-ID, `*:ingot-*` gilt für alle.
-- Den Code eines Items zeigt das Spiel im Tooltip, nachdem du im Chat `.edi` eingegeben hast.
-- Tippfehler und ungültige Werte stehen als Warnung im Server-Log.
+- An exact code beats one with `*`. If several with `*` match, the topmost counts.
+- Without a prefix, `game:` is assumed. Items of other mods need their mod id, `*:ingot-*` matches all mods.
+- Typos and invalid values are reported as warnings in the server log.
 
-## Verhalten
+> [!TIP]
+> Type `.edi` in the chat to see the code of an item in its tooltip.
 
-- Items mit Originalgröße 1 ändert der Faktor nicht, nur ein eigener Wert.
-  Vorsicht bei Behältern mit Inhalt, zum Beispiel gefüllten Schüsseln, und bei `"*"`, das auch diese trifft.
-- Flüssigkeiten bleiben immer unverändert, ihre Menge begrenzt der Behälter.
-- Werkzeuge, Waffen und Rüstung mit Haltbarkeit bleiben bei 1. Ein Stapel hätte nur einen gemeinsamen
-  Haltbarkeitswert und wäre beim Kaputtgehen komplett weg.
-- Haufen in der Welt (Barren, Bretter, Kohle usw.) haben eigene Grenzen im Spiel und bleiben gleich.
-- Wird die Mod entfernt oder ein Wert gesenkt, bleiben zu große Stapel erhalten. Man kann sie nur nicht weiter auffüllen.
+## <img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> Behavior
 
-## In eine andere Mod einbauen
+- **Unstackable items:** The multiplier does not change items with an original size of 1, only a value of your own does.
+- **Liquids:** They never change, their container limits the amount.
+- **Tools, weapons and armor** with durability stay at 1. A stack would share one durability value and vanish completely when it breaks.
+- **Piles placed in the world** (ingots, planks, coal and so on) have their own limits in the game and stay the same.
+- **Removing the mod** or lowering a value keeps oversized stacks. You just cannot add to them.
 
-1. Den Ordner `Feature` in das Projekt der anderen Mod kopieren.
-2. Im eigenen `ModSystem` in `AssetsFinalize` starten, nur auf dem Server:
+> [!WARNING]
+> Be careful with your own values for containers that hold something, such as filled bowls. `"*"` matches those too.
+
+## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Use it in another mod
+
+1. Copy the `Feature` folder into the other mod's project.
+2. Start it in `AssetsFinalize` of your own `ModSystem`, on the server only:
 
 ```csharp
 using TrksStacks.Feature;
@@ -59,15 +100,27 @@ public override void AssetsFinalize(ICoreAPI api)
 }
 ```
 
-`StackSizeConfig` kann als Eigenschaft in die Config der großen Mod wandern.
-Die einzelne `trksstacks`-Mod danach entfernen, sonst wird der Faktor doppelt angewendet.
+`StackSizeConfig` can become a property of the other mod's config.
 
-## Bauen
+> [!IMPORTANT]
+> Remove the standalone `trksstacks` mod afterwards, otherwise the multiplier is applied twice.
 
-.NET 10 SDK installieren, die Umgebungsvariable `VINTAGE_STORY` auf den Spielordner setzen, dann:
+## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Build
+
+Install the .NET 10 SDK, set the environment variable `VINTAGE_STORY` to the game folder, then run:
 
 ```
 dotnet build -c Release
 ```
 
-Die fertige Zip liegt danach in `Releases/`.
+The finished zip is in `Releases/`.
+
+## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> License
+
+No license is granted, all rights reserved. You may play with the mod, but please ask before reusing the code.
+
+---
+
+<p align="center">
+  <sub>Made by <a href="https://github.com/TRKS-Collective">TRKS-Collective</a> | Icons by <a href="https://remixicon.com">Remix Icon</a> | Badges by <a href="https://shields.io">Shields.io</a></sub>
+</p>
