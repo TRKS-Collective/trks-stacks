@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksstacks</OutputPath>
     <Version>0.1.0</Version>
@@ -16,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="modinfo.json;modicon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- Release builds also produce Releases/trksstacks_<version>.zip, ready for the Mods folder. -->

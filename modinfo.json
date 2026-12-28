@@ -4,6 +4,7 @@
   "name": "TRKS Stacks",
   "authors": ["TRKS-Collective"],
   "description": "Raises stack sizes by a factor, with your own values for single items or groups.",
+  "website": "https://github.com/TRKS-Collective",
   "version": "0.1.0",
   "side": "Server",
   "dependencies": {
