@@ -18,6 +18,7 @@ public class StackSizeDialog : GuiDialog
     private readonly Action<ChangeRequest> sendChange;
     private StackSizeConfig config = new();
     private string readOnlyReason = "";
+    private bool? updateNotifications;
     private List<(CollectibleObject Item, ItemStack Stack, string Name)>? items;
     private List<StackSizeRow> allRows = new();
     private string search = "";
@@ -34,15 +35,21 @@ public class StackSizeDialog : GuiDialog
     }
 
     /// <summary>Takes over new settings from the server, also while the window is open.</summary>
-    public void ShowSettings(StackSizeConfig newConfig, string newReadOnlyReason)
+    /// <param name="newUpdateNotifications">Null hides the switch.</param>
+    public void ShowSettings(StackSizeConfig newConfig, string newReadOnlyReason, bool? newUpdateNotifications)
     {
         config = newConfig;
-        bool layoutChanged = readOnlyReason != newReadOnlyReason;
+        bool layoutChanged = readOnlyReason != newReadOnlyReason || updateNotifications.HasValue != newUpdateNotifications.HasValue;
         readOnlyReason = newReadOnlyReason;
+        updateNotifications = newUpdateNotifications;
         if (!IsOpened()) return;
 
         if (layoutChanged) Compose();
-        else if (CanEdit) SingleComposer.GetTextInput("multiplier").SetValue(FormatMultiplier());
+        else if (CanEdit)
+        {
+            SingleComposer.GetTextInput("multiplier").SetValue(FormatMultiplier());
+            ShowUpdateNotifications();
+        }
         BuildRows();
         FilterRows();
         ShowCodeInfo();
@@ -52,6 +59,7 @@ public class StackSizeDialog : GuiDialog
     {
         if (!IsOpened() || !CanEdit) return;
         ShowStatus(Text(reply.TextKey, reply.AffectedCount), !reply.Success);
+        if (!reply.Success) ShowUpdateNotifications(); // The click already moved the switch.
     }
 
     public override void OnGuiOpened()
@@ -112,6 +120,12 @@ public class StackSizeDialog : GuiDialog
                 .AddSmallButton(Text("remove"), OnRemove, Row(0, 240, 30, 98))
                 .AddSmallButton(Text("save"), OnSave, Row(260, 240, 30, 98))
                 .AddDynamicText("", normal, Row(0, Width, 40, 138), "status");
+            if (updateNotifications != null)
+            {
+                composer
+                    .AddSwitch(OnUpdateNotifications, Row(0, 24, 24, 184), "updates", 24, 4)
+                    .AddStaticText(Text("updates"), normal, Row(34, Width - 34, 25, 186));
+            }
         }
         else
         {
@@ -127,6 +141,7 @@ public class StackSizeDialog : GuiDialog
         SingleComposer.GetTextInput("multiplier").SetValue(FormatMultiplier());
         SingleComposer.GetNumberInput("size").IntMode = true;
         SetEditFields(code, size);
+        ShowUpdateNotifications();
     }
 
     private bool CanEdit => readOnlyReason == "";
@@ -248,6 +263,13 @@ public class StackSizeDialog : GuiDialog
         status.Font.Color = isError ? GuiStyle.ErrorTextColor : GuiStyle.SuccessTextColor;
         status.SetNewText(text, forceRedraw: true);
     }
+
+    private void ShowUpdateNotifications()
+    {
+        if (updateNotifications != null) SingleComposer.GetSwitch("updates").SetValue(updateNotifications.Value);
+    }
+
+    private void OnUpdateNotifications(bool enabled) => sendChange(new ChangeRequest { Change = StackSizeChange.SetUpdateNotifications, Enabled = enabled });
 
     private bool OnApplyMultiplier()
     {

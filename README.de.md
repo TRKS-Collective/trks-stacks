@@ -66,10 +66,10 @@ Betritt ein Admin den Server, zeigt eine farbige Liste die installierten TRKS-Mo
 
 ```
 TRKS Mods: installiert & aktiv
-» TRKS Stacks v0.2.1 (aktuell) | GitHub | ModDB
+» TRKS Stacks v0.2.2 (aktuell) | GitHub | ModDB
 ```
 
-Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Beides lässt sich in den Einstellungen abschalten.
+Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
 
 Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
 
@@ -95,7 +95,7 @@ Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Änderungen in der Dat
 | `Multiplier` | `2` | Faktor für alles, was schon stapelbar ist. `1` lässt die Originalgrößen. |
 | `StackSizes` | leer | Feste Größen nach Code. Sie ersetzen den Faktor. `*` steht für beliebigen Text. |
 | `JoinMessage` | `true` | Zeigt Admins die Chatmeldung. |
-| `UpdateCheck` | `true` | Sucht auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |
+| `UpdateCheck` | `true` | Sucht auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Auch im Fenster umschaltbar. Nur zusammen mit `JoinMessage` aktiv. |
 
 - Ein genauer Code schlägt einen mit `*`. Passen mehrere mit `*`, zählt der oberste. Das Fenster setzt neue Einträge nach oben.
 - Ohne Angabe vor dem Doppelpunkt ist `game:` gemeint. Items anderer Mods brauchen deren Mod-ID, `*:ingot-*` gilt für alle Mods.

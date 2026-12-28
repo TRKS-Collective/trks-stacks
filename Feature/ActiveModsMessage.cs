@@ -60,6 +60,13 @@ public class ActiveModsMessage
         }
     }
 
+    /// <summary>Back to the installed mods only, for when the update check is turned off.</summary>
+    public void ForgetPublishedMods()
+    {
+        mods.RemoveAll(mod => !IsInstalled(mod));
+        foreach (var mod in mods) mod[NewestVersion] = "";
+    }
+
     private string DescribeAll(string language)
     {
         var text = new StringBuilder($"{Colored(Orange, "<strong>TRKS Mods:</strong>")}{Colored(Cyan, " " + Text(language, "active"))}");

@@ -66,10 +66,10 @@ When an admin joins, a coloured list shows the installed TRKS mods with version,
 
 ```
 TRKS Mods: installed & active
-» TRKS Stacks v0.2.1 (up to date) | GitHub | ModDB
+» TRKS Stacks v0.2.2 (up to date) | GitHub | ModDB
 ```
 
-For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Both can be turned off in the settings.
+For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window, without a restart. The whole message can be turned off in the settings.
 
 The message, the window and the answers of the commands follow the language of each player, in English or German.
 
@@ -95,7 +95,7 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file 
 | `Multiplier` | `2` | Factor for everything that is already stackable. `1` keeps the original sizes. |
 | `StackSizes` | empty | Fixed sizes by code. They replace the multiplier. `*` stands for any text. |
 | `JoinMessage` | `true` | Shows the chat message for admins. |
-| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB. Only active together with `JoinMessage`. |
+| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB. Can be switched in the window. Only active together with `JoinMessage`. |
 
 - An exact code beats one with `*`. If several with `*` match, the topmost counts. The window puts new entries at the top.
 - Without a prefix, `game:` is assumed. Items of other mods need their mod id, `*:ingot-*` matches all mods.

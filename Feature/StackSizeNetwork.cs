@@ -34,13 +34,17 @@ public class SettingsMessage
     /// <summary>Only filled in the first message, these never change while the server runs.</summary>
     [ProtoMember(5, IsPacked = true)] public int[]? OriginalBlockSizes { get; set; }
     [ProtoMember(6, IsPacked = true)] public int[]? OriginalItemSizes { get; set; }
+
+    /// <summary>State of the switch for update notifications, or null if the server does not offer it.</summary>
+    [ProtoMember(7)] public bool? UpdateNotifications { get; set; }
 }
 
 public enum StackSizeChange
 {
     SetMultiplier = 1,
     SetSize = 2,
-    RemoveSize = 3
+    RemoveSize = 3,
+    SetUpdateNotifications = 4
 }
 
 /// <summary>Client to server: one change. The server checks the permission and the values.</summary>
@@ -51,6 +55,7 @@ public class ChangeRequest
     [ProtoMember(2)] public string Code { get; set; } = "";
     [ProtoMember(3)] public int Size { get; set; }
     [ProtoMember(4)] public double Multiplier { get; set; }
+    [ProtoMember(5)] public bool Enabled { get; set; }
 }
 
 /// <summary>Server to client: result of a change. The text is a key in the language files.</summary>

@@ -17,7 +17,7 @@ namespace TrksStacks.Feature;
 public record PublishedMod(string ModId, string Name, string Version, string GitHubLink, string ModDbLink);
 
 /// <summary>
-/// Looks up all published TRKS mods on GitHub and their pages in the Mod DB, at server start and then once per hour.
+/// Looks up all published TRKS mods on GitHub and their pages in the Mod DB, when it is started and then once per hour.
 /// A repository counts as a mod when it has a release with a tag like v1.2.3 and a file like modid_1.2.3.zip.
 /// Runs in the background. If a site cannot be reached, nothing happens and it tries again later.
 /// </summary>
@@ -39,7 +39,7 @@ public sealed class UpdateCheck : IDisposable
     private readonly ICoreServerAPI api;
     private readonly ILogger logger;
     private readonly Action<List<PublishedMod>> onResult;
-    private readonly CancellationTokenSource stop = new();
+    private CancellationTokenSource? stop;
 
     /// <param name="onResult">Runs on the main thread.</param>
     public UpdateCheck(ICoreServerAPI api, ILogger logger, Action<List<PublishedMod>> onResult)
@@ -47,14 +47,30 @@ public sealed class UpdateCheck : IDisposable
         this.api = api;
         this.logger = logger;
         this.onResult = onResult;
-
-        // One check covers all TRKS mods, so only the first installed one starts it.
-        if (api.ObjectCache.TryAdd(SharedKey, true)) Task.Run(Run);
     }
 
-    public void Dispose() => stop.Cancel();
+    public void Start()
+    {
+        // One check covers all TRKS mods, so only the first one that starts it runs.
+        if (stop != null || !api.ObjectCache.TryAdd(SharedKey, true)) return;
+        stop = new CancellationTokenSource();
+        var token = stop.Token;
+        Task.Run(() => Run(token));
+    }
 
-    private async Task Run()
+    /// <summary>No result arrives after this. Returns false if this check was not running.</summary>
+    public bool Stop()
+    {
+        if (stop == null) return false;
+        stop.Cancel();
+        stop = null;
+        api.ObjectCache.Remove(SharedKey);
+        return true;
+    }
+
+    public void Dispose() => Stop();
+
+    private async Task Run(CancellationToken token)
     {
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("TRKS-Mods");
@@ -62,39 +78,42 @@ public sealed class UpdateCheck : IDisposable
         {
             while (true)
             {
-                await CheckOnce(http);
-                await Task.Delay(Interval, stop.Token);
+                await CheckOnce(http, token);
+                await Task.Delay(Interval, token);
             }
         }
         catch (OperationCanceledException)
         {
-            // The server stops.
+            // The server stops or an admin turned the check off.
         }
     }
 
-    private async Task CheckOnce(HttpClient http)
+    private async Task CheckOnce(HttpClient http, CancellationToken token)
     {
         var mods = new List<PublishedMod>();
         try
         {
-            using var repositories = await GetJson(http, $"{GitHubApi}/orgs/{Organization}/repos?per_page=100");
+            using var repositories = await GetJson(http, $"{GitHubApi}/orgs/{Organization}/repos?per_page=100", token);
             foreach (var repository in repositories.RootElement.EnumerateArray())
             {
                 string name = repository.GetProperty("name").GetString() ?? "";
                 if (repository.GetProperty("fork").GetBoolean() || repository.GetProperty("archived").GetBoolean() || !RepositoryPattern.IsMatch(name)) continue;
 
-                using var releases = await GetJson(http, $"{GitHubApi}/repos/{Organization}/{name}/releases?per_page=30");
+                using var releases = await GetJson(http, $"{GitHubApi}/repos/{Organization}/{name}/releases?per_page=30", token);
                 if (FindNewest(releases) is not var (modId, version)) continue;
-                mods.Add(new PublishedMod(modId, DisplayName(name), version, $"https://github.com/{Organization}/{name}", await FindModDbPage(http, modId)));
+                mods.Add(new PublishedMod(modId, DisplayName(name), version, $"https://github.com/{Organization}/{name}", await FindModDbPage(http, modId, token)));
             }
         }
-        catch (Exception e) when (!stop.IsCancellationRequested)
+        catch (Exception e) when (!token.IsCancellationRequested)
         {
             logger.VerboseDebug("Update check failed, next try in one hour: {0}", e.Message);
         }
 
         // Also after an error, because the mods found until then are still correct.
-        api.Event.EnqueueMainThreadTask(() => onResult(mods), SharedKey);
+        api.Event.EnqueueMainThreadTask(() =>
+        {
+            if (!token.IsCancellationRequested) onResult(mods);
+        }, SharedKey);
     }
 
     // Pre-releases count too, because the mods target pre-releases of the game.
@@ -115,24 +134,24 @@ public sealed class UpdateCheck : IDisposable
         return newest;
     }
 
-    private async Task<string> FindModDbPage(HttpClient http, string modId)
+    private async Task<string> FindModDbPage(HttpClient http, string modId, CancellationToken token)
     {
         try
         {
-            using var answer = await GetJson(http, $"{ModDb}/api/mod/{modId}");
+            using var answer = await GetJson(http, $"{ModDb}/api/mod/{modId}", token);
             if (!answer.RootElement.TryGetProperty("mod", out var mod)) return "";
 
             string alias = mod.GetProperty("urlalias").GetString() ?? "";
             return AliasPattern.IsMatch(alias) ? $"{ModDb}/{alias}" : $"{ModDb}/show/mod/{mod.GetProperty("assetid").GetInt32()}";
         }
-        catch (Exception e) when (!stop.IsCancellationRequested)
+        catch (Exception e) when (!token.IsCancellationRequested)
         {
             logger.VerboseDebug("Could not look up {0} in the Mod DB: {1}", modId, e.Message);
             return "";
         }
     }
 
-    private async Task<JsonDocument> GetJson(HttpClient http, string address) => JsonDocument.Parse(await http.GetStringAsync(address, stop.Token));
+    private async Task<JsonDocument> GetJson(HttpClient http, string address, CancellationToken token) => JsonDocument.Parse(await http.GetStringAsync(address, token));
 
     // "trks-stacks" becomes "TRKS Stacks". Only used for mods that are not installed.
     private static string DisplayName(string repository)

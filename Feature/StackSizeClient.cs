@@ -63,7 +63,7 @@ public class StackSizeClient : IDisposable
         feature.Apply(config);
 
         dialog ??= new StackSizeDialog(api, feature, request => channel!.SendPacket(request), HotkeyCode);
-        dialog.ShowSettings(config, message.ReadOnlyReason);
+        dialog.ShowSettings(config, message.ReadOnlyReason, message.UpdateNotifications);
     }
 
     private bool ToggleDialog()

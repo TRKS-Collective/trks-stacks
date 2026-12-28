@@ -23,6 +23,9 @@ public class StackSizeServer
     private readonly HashSet<string> playersWithMod = new();
     private IServerNetworkChannel? channel;
 
+    /// <summary>Optional: lets admins switch update notifications in the window. The mod changes its own setting in Set.</summary>
+    public (Func<bool> Get, Action<bool> Set)? UpdateNotifications { get; set; }
+
     /// <param name="saveConfig">Writes the settings file, or null if changes in game are not possible.</param>
     public StackSizeServer(ICoreServerAPI api, StackSizeConfig config, ILogger logger, Action? saveConfig)
     {
@@ -91,11 +94,13 @@ public class StackSizeServer
 
         double oldMultiplier = config.Multiplier;
         var oldSizes = config.StackSizes;
+        bool? oldNotifications = UpdateNotifications?.Get();
         var reply = request.Change switch
         {
             StackSizeChange.SetMultiplier => SetMultiplier(request.Multiplier),
             StackSizeChange.SetSize => SetSize(request.Code, request.Size),
             StackSizeChange.RemoveSize => RemoveSize(request.Code),
+            StackSizeChange.SetUpdateNotifications when UpdateNotifications != null => SetUpdateNotifications(request.Enabled),
             _ => Failed("error-code")
         };
         if (!reply.Success) return reply;
@@ -110,11 +115,17 @@ public class StackSizeServer
             logger.Error(e);
             config.Multiplier = oldMultiplier;
             config.StackSizes = oldSizes;
+            if (request.Change == StackSizeChange.SetUpdateNotifications) UpdateNotifications?.Set(oldNotifications == true);
             return Failed("error-save");
         }
 
-        logger.Audit("{0} changed the stack sizes: {1} {2}", player.PlayerName, request.Change,
-            request.Change == StackSizeChange.SetMultiplier ? request.Multiplier : $"{request.Code} {request.Size}");
+        object value = request.Change switch
+        {
+            StackSizeChange.SetMultiplier => request.Multiplier,
+            StackSizeChange.SetUpdateNotifications => request.Enabled,
+            _ => $"{request.Code} {request.Size}"
+        };
+        logger.Audit("{0} changed the settings: {1} {2}", player.PlayerName, request.Change, value);
         return reply;
     }
 
@@ -152,6 +163,12 @@ public class StackSizeServer
         return Done("done-remove");
     }
 
+    private ChangeReply SetUpdateNotifications(bool enabled)
+    {
+        UpdateNotifications!.Value.Set(enabled);
+        return Done(enabled ? "done-updates-on" : "done-updates-off");
+    }
+
     // The settings file may contain the same code in another spelling, for example without "game:".
     private Dictionary<string, int> WithoutCode(AssetLocation code)
         => (config.StackSizes ?? new())
@@ -167,6 +184,7 @@ public class StackSizeServer
             Codes = sizes.Keys.ToList(),
             Sizes = sizes.Values.ToList(),
             ReadOnlyReason = ReadOnlyReason(player),
+            UpdateNotifications = UpdateNotifications?.Get(),
             OriginalBlockSizes = withOriginals ? feature.OriginalBlockSizes : null,
             OriginalItemSizes = withOriginals ? feature.OriginalItemSizes : null
         }, player);

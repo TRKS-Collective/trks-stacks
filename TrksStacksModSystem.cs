@@ -32,11 +32,22 @@ public class TrksStacksModSystem : ModSystem
 
     public override void StartServerSide(ICoreServerAPI api)
     {
+        if (config.JoinMessage) StartModList(api);
         server?.Start();
-        if (!config.JoinMessage) return;
+    }
 
+    private void StartModList(ICoreServerAPI api)
+    {
         var message = new ActiveModsMessage(api, Mod.Info!, Repository);
-        if (config.UpdateCheck) updateCheck = new UpdateCheck(api, Mod.Logger, message.SetPublishedMods);
+        updateCheck = new UpdateCheck(api, Mod.Logger, message.SetPublishedMods);
+        if (config.UpdateCheck) updateCheck.Start();
+
+        if (server != null) server.UpdateNotifications = (() => config.UpdateCheck, enabled =>
+        {
+            config.UpdateCheck = enabled;
+            if (enabled) updateCheck.Start();
+            else if (updateCheck.Stop()) message.ForgetPublishedMods();
+        });
     }
 
     public override void StartClientSide(ICoreClientAPI api)
@@ -74,6 +85,6 @@ public class TrksStacksConfig : StackSizeConfig
     /// <summary>Shows the list of TRKS mods with their versions and links in chat when an admin joins.</summary>
     public bool JoinMessage { get; set; } = true;
 
-    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the Mod DB and shows them in the same message.</summary>
+    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the Mod DB and shows them in the same message. Can be switched in the window.</summary>
     public bool UpdateCheck { get; set; } = true;
 }

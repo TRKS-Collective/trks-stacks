@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- New switch "Show update notifications" in the window, for admins only. It works without a restart and is saved as `UpdateCheck` in the settings file.
+
 ## 0.2.1
 
 - The chat message is now a list in the TRKS colours: every installed TRKS mod with version, update status and links to GitHub and the ModDB, and published TRKS mods you do not have yet.
