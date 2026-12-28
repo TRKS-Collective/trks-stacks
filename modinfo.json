@@ -3,10 +3,11 @@
   "modid": "trksstacks",
   "name": "TRKS Stacks",
   "authors": ["TRKS-Collective"],
-  "description": "Raises stack sizes by a factor, with your own values for single items or groups.",
+  "description": "Raises stack sizes by a factor, with your own values for single items or groups. Editable in game.",
   "website": "https://github.com/TRKS-Collective/trks-stacks",
-  "version": "0.1.0",
-  "side": "Server",
+  "version": "0.2.1",
+  "side": "Universal",
+  "requiredOnClient": false,
   "dependencies": {
     "game": "1.23.0-pre.5"
   }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.1
+
+- The chat message is now a list in the TRKS colours: every installed TRKS mod with version, update status and links to GitHub and the ModDB, and published TRKS mods you do not have yet.
+- `/stacks` opens the window too, and explains what to do if the mod is missing in your own game.
+- The chat message follows the language of each player (English or German).
+
+## 0.2.0
+
+- New window to change stack sizes in game (`Ctrl+K` or `.stacks`), for admins only. Changes are active without a restart.
+- New chat message for admins: active TRKS mods, their versions and available updates.
+- The mod can now be installed on the client too, which is only needed for the window. Players can still join without it.
+- New settings `JoinMessage` and `UpdateCheck`. Settings from 0.1.0 are kept.
+
 ## 0.1.0
 
 First release, built for Vintage Story 1.23.0-pre.5.

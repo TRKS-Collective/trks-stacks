@@ -10,7 +10,7 @@
   <a href="https://github.com/TRKS-Collective/trks-stacks/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-stacks?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
   <a href="https://github.com/TRKS-Collective/trks-stacks/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-stacks/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
-  <img src="https://img.shields.io/badge/Side-Server_only-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server only">
+  <img src="https://img.shields.io/badge/Side-Server_%2B_client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server and client">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
 </p>
@@ -27,13 +27,13 @@
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Your own sizes</h3>
-      <p>Fixed sizes for single items or whole groups with <code>*</code>.</p>
+      <p>Fixed sizes for single items or whole groups with <code>*</code>, changed in game in a window.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server side only</h3>
-      <p>Players do not have to install anything. Works in single player too.</p>
+      <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server and client</h3>
+      <p>Install it on the server, and also in your own game to use the window. Other players can still join without it. Works in single player.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> Safe by design</h3>
@@ -44,13 +44,38 @@
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
 
-1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-stacks/releases) and put it into the `Mods` folder: `VintagestoryData/Mods` in single player, otherwise the `Mods` folder of the server.
+1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-stacks/releases) and put it into the `Mods` folder: `VintagestoryData/Mods` in single player. For a server, put it into the `Mods` folder of the server **and** into the one of your own game.
 2. Start the game or server once. The settings file is created.
-3. Change the values if you like and restart.
+3. Join and press `Ctrl+K` to change sizes. Players who do not use the window can join without the mod.
+
+## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Change sizes in game
+
+Press `Ctrl+K` or type `.stacks` or `/stacks` in the chat. The key can be changed in the controls of the game. The window needs the mod in your own game too, `/stacks` tells you if it is missing there.
+
+- Change the factor for everything, or pick an item from the list and give it its own size.
+- Type a code with `*` to change a whole group, for example `game:ingot-*`. The window shows how many items it affects.
+- Changes are active right away and are saved in the settings file.
+- Only admins can change values, more precisely players with the `controlserver` privilege. Everyone else can only look.
+
+> [!NOTE]
+> Players without the mod see the old maximum in their inventory after a change until the server restarts. The server already uses the new one.
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Chat message for admins
+
+When an admin joins, a coloured list shows the installed TRKS mods with version, available update and links to GitHub and the ModDB. Published TRKS mods that are not installed are listed below:
+
+```
+TRKS Mods: installed & active
+» TRKS Stacks v0.2.1 (up to date) | GitHub | ModDB
+```
+
+For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Both can be turned off in the settings.
+
+The message, the window and the answers of the commands follow the language of each player, in English or German.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksstacks.json` in the data folder. Changes apply after a server restart, in single player after reloading the world.
+The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file apply after a server restart, in single player after reloading the world.
 
 ```json
 {
@@ -59,7 +84,9 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes apply after 
     "game:stick": 256,
     "game:ingot-*": 64,
     "game:ore-*": 512
-  }
+  },
+  "JoinMessage": true,
+  "UpdateCheck": true
 }
 ```
 
@@ -67,8 +94,10 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes apply after 
 |---|---|---|
 | `Multiplier` | `2` | Factor for everything that is already stackable. `1` keeps the original sizes. |
 | `StackSizes` | empty | Fixed sizes by code. They replace the multiplier. `*` stands for any text. |
+| `JoinMessage` | `true` | Shows the chat message for admins. |
+| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB. Only active together with `JoinMessage`. |
 
-- An exact code beats one with `*`. If several with `*` match, the topmost counts.
+- An exact code beats one with `*`. If several with `*` match, the topmost counts. The window puts new entries at the top.
 - Without a prefix, `game:` is assumed. Items of other mods need their mod id, `*:ingot-*` matches all mods.
 - Typos and invalid values are reported as warnings in the server log.
 
@@ -88,20 +117,27 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes apply after 
 
 ## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Use it in another mod
 
-1. Copy the `Feature` folder into the other mod's project.
-2. Start it in `AssetsFinalize` of your own `ModSystem`, on the server only:
+1. Copy the folders `Feature` and `assets/trksstacks` into the other mod's project and take over the references from `TrksStacks.csproj`.
+2. Start it in your own `ModSystem`:
 
 ```csharp
 using TrksStacks.Feature;
 
+private StackSizeServer? stacks;
+
 public override void AssetsFinalize(ICoreAPI api)
 {
-    if (api.Side != EnumAppSide.Server) return;
-    new StackSizeFeature(api, new StackSizeConfig(), Mod.Logger).Apply();
+    if (api is not ICoreServerAPI sapi) return;
+    stacks = new StackSizeServer(sapi, config.Stacks, Mod.Logger, () => sapi.StoreModConfig(config, "mymod.json"));
+    stacks.Apply();
 }
+
+public override void StartServerSide(ICoreServerAPI api) => stacks?.Start();
+
+public override void StartClientSide(ICoreClientAPI api) => new StackSizeClient(api, Mod.Logger).Start();
 ```
 
-`StackSizeConfig` can become a property of the other mod's config.
+Here `config.Stacks` is a `StackSizeConfig` in the other mod's config. The chat message (`ActiveModsMessage.cs` and `UpdateCheck.cs`) works on its own and fits into every TRKS mod. Copy `assets/trks` for it too. Several TRKS mods share one message.
 
 > [!IMPORTANT]
 > Remove the standalone `trksstacks` mod afterwards, otherwise the multiplier is applied twice.

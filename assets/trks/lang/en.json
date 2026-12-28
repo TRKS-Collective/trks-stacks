@@ -1,0 +1,6 @@
+{
+  "active": "installed & active",
+  "up-to-date": "(up to date)",
+  "update": "(update available: v{0})",
+  "not-installed": "Also available:"
+}

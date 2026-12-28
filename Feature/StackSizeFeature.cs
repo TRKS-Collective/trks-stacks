@@ -7,100 +7,134 @@ using Vintagestory.API.Util;
 namespace TrksStacks.Feature;
 
 /// <summary>
-/// Changes the maximum stack size of items and blocks.
-/// Not a ModSystem on purpose: any mod can create it in AssetsFinalize on the server and call Apply().
-/// The server sends the sizes to every client on join, so clients do not need the mod.
+/// Calculates and sets the maximum stack size of items and blocks.
+/// It remembers the original sizes, so Apply() can run again at any time with new settings.
+/// Server and client both use it, which keeps their results equal.
 /// </summary>
 public class StackSizeFeature
 {
     // Same as the default limit of an item slot, a larger stack would not fit anywhere.
-    private const int UpperLimit = 999999;
+    public const int UpperLimit = 999999;
+    public const double UpperMultiplier = 10000;
 
-    private readonly ICoreAPI api;
-    private readonly StackSizeConfig config;
+    private readonly IWorldAccessor world;
     private readonly ILogger logger;
+    private List<Rule> rules = new();
 
-    public StackSizeFeature(ICoreAPI api, StackSizeConfig config, ILogger logger)
+    /// <summary>Original sizes, the index is the block id or item id.</summary>
+    public int[] OriginalBlockSizes { get; }
+    public int[] OriginalItemSizes { get; }
+
+    /// <summary>For the server, in AssetsFinalize: takes the current sizes as the original ones.</summary>
+    public StackSizeFeature(IWorldAccessor world, ILogger logger)
+        : this(world, logger, SizesOf(world.Blocks), SizesOf(world.Items))
     {
-        this.api = api;
-        this.config = config;
-        this.logger = logger;
     }
 
-    /// <summary>Call once per server start, in AssetsFinalize. Later changes would not reach the clients.</summary>
-    public void Apply()
+    /// <summary>For the client: the server has already changed the sizes, so it also sends the original ones.</summary>
+    public StackSizeFeature(IWorldAccessor world, ILogger logger, int[] originalBlockSizes, int[] originalItemSizes)
     {
-        double multiplier = ValidMultiplier();
-        var rules = ValidRules();
+        this.world = world;
+        this.logger = logger;
+        OriginalBlockSizes = originalBlockSizes;
+        OriginalItemSizes = originalItemSizes;
+    }
+
+    /// <summary>Sets all sizes. Returns how many items and blocks differ from their original size.</summary>
+    public int Apply(StackSizeConfig config, bool logProblems = false)
+    {
+        double multiplier = IsValidMultiplier(config.Multiplier) ? config.Multiplier : 1;
+        if (logProblems && multiplier != config.Multiplier) logger.Warning("Multiplier {0} is not valid, using 1.", config.Multiplier);
+        rules = ReadRules(config, logProblems);
         var usedRules = new HashSet<Rule>();
         int changed = 0;
 
-        foreach (var collectible in api.World.Collectibles)
+        foreach (var collectible in Collectibles())
         {
-            if (collectible?.Code == null) continue;
-
-            var rule = FindRule(rules, collectible.Code);
+            int original = OriginalSize(collectible);
+            var rule = FindRule(collectible.Code);
             if (rule != null) usedRules.Add(rule);
+
             if (IsProtected(collectible))
             {
-                if (rule is { IsExact: true })
+                if (logProblems && rule is { IsExact: true })
                 {
-                    logger.Warning("Stack size of {0} stays at {1}: liquids and tools, weapons or armor with durability cannot be changed.", collectible.Code, collectible.MaxStackSize);
+                    logger.Warning("Stack size of {0} stays at {1}: liquids and tools, weapons or armor with durability cannot be changed.", collectible.Code, original);
                 }
                 continue;
             }
 
-            int size = rule?.Size ?? Multiply(collectible.MaxStackSize, multiplier);
-            if (size == collectible.MaxStackSize) continue;
-
-            collectible.MaxStackSize = size;
-            changed++;
+            collectible.MaxStackSize = rule?.Size ?? Multiply(original, multiplier);
+            if (collectible.MaxStackSize != original) changed++;
         }
 
-        foreach (var rule in rules.Where(rule => !usedRules.Contains(rule)))
+        if (logProblems)
         {
-            logger.Warning("Stack size entry \"{0}\" has no effect: no item or block uses it. Check the spelling.", rule.Code);
+            foreach (var rule in rules.Where(rule => !usedRules.Contains(rule)))
+            {
+                logger.Warning("Stack size entry \"{0}\" has no effect: no item or block uses it. Check the spelling.", rule.Code);
+            }
         }
-        logger.Notification("Changed the stack size of {0} items and blocks (multiplier {1}, {2} own values).", changed, multiplier, rules.Count);
+        return changed;
+    }
+
+    /// <summary>All items and blocks whose size an entry with this code would change.</summary>
+    public List<CollectibleObject> FindChangeable(string code)
+    {
+        var rule = new Rule(new AssetLocation(code), 1);
+        return Collectibles().Where(collectible => rule.Matches(collectible.Code) && !IsProtected(collectible)).ToList();
+    }
+
+    public bool HasOwnValue(CollectibleObject collectible) => FindRule(collectible.Code) != null;
+
+    public int OriginalSize(CollectibleObject collectible)
+    {
+        var sizes = collectible.ItemClass == EnumItemClass.Block ? OriginalBlockSizes : OriginalItemSizes;
+        return collectible.Id < sizes.Length ? sizes[collectible.Id] : collectible.MaxStackSize;
     }
 
     // Liquids are limited by their container in litres. Stacked tools would share one durability value,
     // so the whole stack would vanish when it breaks. Armor parts have durability too, but stack in the base game.
-    private static bool IsProtected(CollectibleObject collectible)
-        => collectible.MatterState == EnumMatterState.Liquid || (collectible.Durability > 1 && collectible.MaxStackSize <= 1);
+    public bool IsProtected(CollectibleObject collectible)
+        => collectible.MatterState == EnumMatterState.Liquid || (collectible.Durability > 1 && OriginalSize(collectible) <= 1);
+
+    public static bool IsValidMultiplier(double multiplier) => multiplier is > 0 and <= UpperMultiplier;
+
+    public static bool IsValidSize(int size) => size is >= 1 and <= UpperLimit;
+
+    public static bool IsGroup(string code) => code.Contains('*');
+
+    private IEnumerable<CollectibleObject> Collectibles() => world.Collectibles.Where(collectible => collectible?.Code != null);
 
     // A size of 1 usually has a reason, for example filled meal bowls. Only an own value changes it.
     private static int Multiply(int original, double multiplier)
         => original <= 1 ? original : (int)Math.Clamp(Math.Round(original * multiplier), 1, UpperLimit);
 
-    private static Rule? FindRule(List<Rule> rules, AssetLocation code)
-        => rules.Find(rule => rule.IsExact && rule.Code.Equals(code))
-           ?? rules.Find(rule => !rule.IsExact && WildcardUtil.Match(rule.Code, code));
+    private Rule? FindRule(AssetLocation code)
+        => rules.Find(rule => rule.IsExact && rule.Matches(code)) ?? rules.Find(rule => !rule.IsExact && rule.Matches(code));
 
-    private double ValidMultiplier()
+    private List<Rule> ReadRules(StackSizeConfig config, bool logProblems)
     {
-        if (config.Multiplier > 0 && double.IsFinite(config.Multiplier)) return config.Multiplier;
-        logger.Warning("Multiplier {0} is not valid, using 1.", config.Multiplier);
-        return 1;
-    }
-
-    private List<Rule> ValidRules()
-    {
-        var rules = new List<Rule>();
+        var result = new List<Rule>();
         foreach (var (code, size) in config.StackSizes ?? new())
         {
-            if (string.IsNullOrWhiteSpace(code) || size < 1 || size > UpperLimit)
+            if (string.IsNullOrWhiteSpace(code) || !IsValidSize(size))
             {
-                logger.Warning("Ignoring stack size entry \"{0}\": {1}. The size must be between 1 and {2}.", code, size, UpperLimit);
+                if (logProblems) logger.Warning("Ignoring stack size entry \"{0}\": {1}. The size must be between 1 and {2}.", code, size, UpperLimit);
                 continue;
             }
-            rules.Add(new Rule(new AssetLocation(code.Trim()), size));
+            result.Add(new Rule(new AssetLocation(code.Trim()), size));
         }
-        return rules;
+        return result;
     }
+
+    private static int[] SizesOf<T>(IList<T> collectibles) where T : CollectibleObject
+        => collectibles.Select(collectible => collectible?.MaxStackSize ?? 0).ToArray();
 
     private sealed record Rule(AssetLocation Code, int Size)
     {
-        public bool IsExact { get; } = !Code.ToString().Contains('*');
+        public bool IsExact { get; } = !IsGroup(Code.ToString());
+
+        public bool Matches(AssetLocation code) => IsExact ? Code.Equals(code) : WildcardUtil.Match(Code, code);
     }
 }

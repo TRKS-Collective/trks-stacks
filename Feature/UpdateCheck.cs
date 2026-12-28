@@ -1,0 +1,141 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using Vintagestory.API.Common;
+using Vintagestory.API.Config;
+using Vintagestory.API.Server;
+
+namespace TrksStacks.Feature;
+
+/// <summary>A TRKS mod that has a release on GitHub. The Mod DB link is empty if it has no page there.</summary>
+public record PublishedMod(string ModId, string Name, string Version, string GitHubLink, string ModDbLink);
+
+/// <summary>
+/// Looks up all published TRKS mods on GitHub and their pages in the Mod DB, at server start and then once per hour.
+/// A repository counts as a mod when it has a release with a tag like v1.2.3 and a file like modid_1.2.3.zip.
+/// Runs in the background. If a site cannot be reached, nothing happens and it tries again later.
+/// </summary>
+public sealed class UpdateCheck : IDisposable
+{
+    private const string Organization = "TRKS-Collective";
+    private const string GitHubApi = "https://api.github.com";
+    private const string ModDb = "https://mods.vintagestory.at";
+    private const string SharedKey = "trks-update-check";
+
+    private static readonly TimeSpan Interval = TimeSpan.FromHours(1);
+
+    // The patterns also keep any markup out of the chat, because these texts come from outside.
+    private static readonly Regex VersionPattern = new(@"^v?(\d{1,5}\.\d{1,5}\.\d{1,5}(-(dev|pre|rc)\.\d{1,5})?)\z", RegexOptions.CultureInvariant);
+    private static readonly Regex ZipPattern = new(@"^([a-z][a-z0-9]{0,60})_[^/]*\.zip\z", RegexOptions.CultureInvariant);
+    private static readonly Regex RepositoryPattern = new(@"^[A-Za-z0-9._-]{1,100}\z", RegexOptions.CultureInvariant);
+    private static readonly Regex AliasPattern = new(@"^[A-Za-z0-9_-]{1,100}\z", RegexOptions.CultureInvariant);
+
+    private readonly ICoreServerAPI api;
+    private readonly ILogger logger;
+    private readonly Action<List<PublishedMod>> onResult;
+    private readonly CancellationTokenSource stop = new();
+
+    /// <param name="onResult">Runs on the main thread.</param>
+    public UpdateCheck(ICoreServerAPI api, ILogger logger, Action<List<PublishedMod>> onResult)
+    {
+        this.api = api;
+        this.logger = logger;
+        this.onResult = onResult;
+
+        // One check covers all TRKS mods, so only the first installed one starts it.
+        if (api.ObjectCache.TryAdd(SharedKey, true)) Task.Run(Run);
+    }
+
+    public void Dispose() => stop.Cancel();
+
+    private async Task Run()
+    {
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("TRKS-Mods");
+        try
+        {
+            while (true)
+            {
+                await CheckOnce(http);
+                await Task.Delay(Interval, stop.Token);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // The server stops.
+        }
+    }
+
+    private async Task CheckOnce(HttpClient http)
+    {
+        var mods = new List<PublishedMod>();
+        try
+        {
+            using var repositories = await GetJson(http, $"{GitHubApi}/orgs/{Organization}/repos?per_page=100");
+            foreach (var repository in repositories.RootElement.EnumerateArray())
+            {
+                string name = repository.GetProperty("name").GetString() ?? "";
+                if (repository.GetProperty("fork").GetBoolean() || repository.GetProperty("archived").GetBoolean() || !RepositoryPattern.IsMatch(name)) continue;
+
+                using var releases = await GetJson(http, $"{GitHubApi}/repos/{Organization}/{name}/releases?per_page=30");
+                if (FindNewest(releases) is not var (modId, version)) continue;
+                mods.Add(new PublishedMod(modId, DisplayName(name), version, $"https://github.com/{Organization}/{name}", await FindModDbPage(http, modId)));
+            }
+        }
+        catch (Exception e) when (!stop.IsCancellationRequested)
+        {
+            logger.VerboseDebug("Update check failed, next try in one hour: {0}", e.Message);
+        }
+
+        // Also after an error, because the mods found until then are still correct.
+        api.Event.EnqueueMainThreadTask(() => onResult(mods), SharedKey);
+    }
+
+    // Pre-releases count too, because the mods target pre-releases of the game.
+    private static (string ModId, string Version)? FindNewest(JsonDocument releases)
+    {
+        (string ModId, string Version)? newest = null;
+        foreach (var release in releases.RootElement.EnumerateArray())
+        {
+            var version = VersionPattern.Match(release.GetProperty("tag_name").GetString() ?? "");
+            var zip = release.GetProperty("assets").EnumerateArray()
+                .Select(file => ZipPattern.Match(file.GetProperty("name").GetString() ?? ""))
+                .FirstOrDefault(match => match.Success);
+            if (release.GetProperty("draft").GetBoolean() || !version.Success || zip == null) continue;
+
+            string number = version.Groups[1].Value;
+            if (newest == null || GameVersion.IsNewerVersionThan(number, newest.Value.Version)) newest = (zip.Groups[1].Value, number);
+        }
+        return newest;
+    }
+
+    private async Task<string> FindModDbPage(HttpClient http, string modId)
+    {
+        try
+        {
+            using var answer = await GetJson(http, $"{ModDb}/api/mod/{modId}");
+            if (!answer.RootElement.TryGetProperty("mod", out var mod)) return "";
+
+            string alias = mod.GetProperty("urlalias").GetString() ?? "";
+            return AliasPattern.IsMatch(alias) ? $"{ModDb}/{alias}" : $"{ModDb}/show/mod/{mod.GetProperty("assetid").GetInt32()}";
+        }
+        catch (Exception e) when (!stop.IsCancellationRequested)
+        {
+            logger.VerboseDebug("Could not look up {0} in the Mod DB: {1}", modId, e.Message);
+            return "";
+        }
+    }
+
+    private async Task<JsonDocument> GetJson(HttpClient http, string address) => JsonDocument.Parse(await http.GetStringAsync(address, stop.Token));
+
+    // "trks-stacks" becomes "TRKS Stacks". Only used for mods that are not installed.
+    private static string DisplayName(string repository)
+        => string.Join(' ', repository.Split('-', StringSplitOptions.RemoveEmptyEntries)
+            .Select(word => word.Equals("trks", StringComparison.OrdinalIgnoreCase) ? "TRKS" : CultureInfo.InvariantCulture.TextInfo.ToTitleCase(word)));
+}
