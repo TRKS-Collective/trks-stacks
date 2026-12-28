@@ -13,11 +13,14 @@ using Vintagestory.API.Server;
 
 namespace TrksStacks.Feature;
 
-/// <summary>A TRKS mod that has a release on GitHub. The Mod DB link is empty if it has no page there.</summary>
-public record PublishedMod(string ModId, string Name, string Version, string GitHubLink, string ModDbLink);
+/// <summary>
+/// A TRKS mod that has a release on GitHub. The downloads lead directly to the zip of this version.
+/// The ModDB values are empty if it has no page there, or not this version.
+/// </summary>
+public record PublishedMod(string ModId, string Name, string Version, string GitHubLink, string GitHubDownload, string ModDbLink, string ModDbDownload);
 
 /// <summary>
-/// Looks up all published TRKS mods on GitHub and their pages in the Mod DB, when it is started and then once per hour.
+/// Looks up all published TRKS mods on GitHub and their pages in the ModDB, when it is started and then once per hour.
 /// A repository counts as a mod when it has a release with a tag like v1.2.3 and a file like modid_1.2.3.zip.
 /// Runs in the background. If a site cannot be reached, nothing happens and it tries again later.
 /// </summary>
@@ -32,9 +35,11 @@ public sealed class UpdateCheck : IDisposable
 
     // The patterns also keep any markup out of the chat, because these texts come from outside.
     private static readonly Regex VersionPattern = new(@"^v?(\d{1,5}\.\d{1,5}\.\d{1,5}(-(dev|pre|rc)\.\d{1,5})?)\z", RegexOptions.CultureInvariant);
-    private static readonly Regex ZipPattern = new(@"^([a-z][a-z0-9]{0,60})_[^/]*\.zip\z", RegexOptions.CultureInvariant);
+    private static readonly Regex ZipPattern = new(@"^([a-z][a-z0-9]{0,60})_[A-Za-z0-9._-]{1,60}\.zip\z", RegexOptions.CultureInvariant);
     private static readonly Regex RepositoryPattern = new(@"^[A-Za-z0-9._-]{1,100}\z", RegexOptions.CultureInvariant);
     private static readonly Regex AliasPattern = new(@"^[A-Za-z0-9_-]{1,100}\z", RegexOptions.CultureInvariant);
+
+    private static readonly Regex DownloadPattern = new("^" + Regex.Escape(ModDb) + @"/download/\d{1,10}/[A-Za-z0-9._%+-]{1,100}\z", RegexOptions.CultureInvariant);
 
     private readonly ICoreServerAPI api;
     private readonly ILogger logger;
@@ -100,8 +105,11 @@ public sealed class UpdateCheck : IDisposable
                 if (repository.GetProperty("fork").GetBoolean() || repository.GetProperty("archived").GetBoolean() || !RepositoryPattern.IsMatch(name)) continue;
 
                 using var releases = await GetJson(http, $"{GitHubApi}/repos/{Organization}/{name}/releases?per_page=30", token);
-                if (FindNewest(releases) is not var (modId, version)) continue;
-                mods.Add(new PublishedMod(modId, DisplayName(name), version, $"https://github.com/{Organization}/{name}", await FindModDbPage(http, modId, token)));
+                if (FindNewest(releases) is not var (modId, version, tag, file)) continue;
+
+                string link = $"https://github.com/{Organization}/{name}";
+                var (modDbLink, modDbDownload) = await FindInModDb(http, modId, version, token);
+                mods.Add(new PublishedMod(modId, DisplayName(name), version, link, $"{link}/releases/download/{tag}/{file}", modDbLink, modDbDownload));
             }
         }
         catch (Exception e) when (!token.IsCancellationRequested)
@@ -117,9 +125,9 @@ public sealed class UpdateCheck : IDisposable
     }
 
     // Pre-releases count too, because the mods target pre-releases of the game.
-    private static (string ModId, string Version)? FindNewest(JsonDocument releases)
+    private static (string ModId, string Version, string Tag, string File)? FindNewest(JsonDocument releases)
     {
-        (string ModId, string Version)? newest = null;
+        (string ModId, string Version, string Tag, string File)? newest = null;
         foreach (var release in releases.RootElement.EnumerateArray())
         {
             var version = VersionPattern.Match(release.GetProperty("tag_name").GetString() ?? "");
@@ -129,25 +137,30 @@ public sealed class UpdateCheck : IDisposable
             if (release.GetProperty("draft").GetBoolean() || !version.Success || zip == null) continue;
 
             string number = version.Groups[1].Value;
-            if (newest == null || GameVersion.IsNewerVersionThan(number, newest.Value.Version)) newest = (zip.Groups[1].Value, number);
+            if (newest == null || GameVersion.IsNewerVersionThan(number, newest.Value.Version)) newest = (zip.Groups[1].Value, number, version.Value, zip.Value);
         }
         return newest;
     }
 
-    private async Task<string> FindModDbPage(HttpClient http, string modId, CancellationToken token)
+    private async Task<(string Link, string Download)> FindInModDb(HttpClient http, string modId, string version, CancellationToken token)
     {
         try
         {
             using var answer = await GetJson(http, $"{ModDb}/api/mod/{modId}", token);
-            if (!answer.RootElement.TryGetProperty("mod", out var mod)) return "";
+            if (!answer.RootElement.TryGetProperty("mod", out var mod)) return ("", "");
 
             string alias = mod.GetProperty("urlalias").GetString() ?? "";
-            return AliasPattern.IsMatch(alias) ? $"{ModDb}/{alias}" : $"{ModDb}/show/mod/{mod.GetProperty("assetid").GetInt32()}";
+            string link = AliasPattern.IsMatch(alias) ? $"{ModDb}/{alias}" : $"{ModDb}/show/mod/{mod.GetProperty("assetid").GetInt32()}";
+            string download = mod.GetProperty("releases").EnumerateArray()
+                .Where(release => release.GetProperty("modversion").GetString() == version)
+                .Select(release => release.GetProperty("mainfile").GetString() ?? "")
+                .FirstOrDefault(DownloadPattern.IsMatch) ?? "";
+            return (link, download);
         }
         catch (Exception e) when (!token.IsCancellationRequested)
         {
-            logger.VerboseDebug("Could not look up {0} in the Mod DB: {1}", modId, e.Message);
-            return "";
+            logger.VerboseDebug("Could not look up {0} in the ModDB: {1}", modId, e.Message);
+            return ("", "");
         }
     }
 

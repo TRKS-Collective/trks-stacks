@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- If an update is available, the (GitHub) and (ModDB) links in the chat message lead directly to the download of the new version.
+- The ModDB page of the mod is always linked, also when the update check is off.
+
 ## 0.2.2
 
 - New switch "Show update notifications" in the window, for admins only. It works without a restart and is saved as `UpdateCheck` in the settings file.

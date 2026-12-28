@@ -11,6 +11,7 @@ public class TrksStacksModSystem : ModSystem
 {
     private const string ConfigFile = "trksstacks.json";
     private const string Repository = "https://github.com/TRKS-Collective/trks-stacks";
+    private const string ModDbPage = "https://mods.vintagestory.at/trkscollectivestacks";
 
     private TrksStacksConfig config = new();
     private bool configReadable = true;
@@ -38,7 +39,7 @@ public class TrksStacksModSystem : ModSystem
 
     private void StartModList(ICoreServerAPI api)
     {
-        var message = new ActiveModsMessage(api, Mod.Info!, Repository);
+        var message = new ActiveModsMessage(api, Mod.Info!, Repository, ModDbPage);
         updateCheck = new UpdateCheck(api, Mod.Logger, message.SetPublishedMods);
         if (config.UpdateCheck) updateCheck.Start();
 
@@ -85,6 +86,6 @@ public class TrksStacksConfig : StackSizeConfig
     /// <summary>Shows the list of TRKS mods with their versions and links in chat when an admin joins.</summary>
     public bool JoinMessage { get; set; } = true;
 
-    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the Mod DB and shows them in the same message. Can be switched in the window.</summary>
+    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the ModDB and shows them in the same message. Can be switched in the window.</summary>
     public bool UpdateCheck { get; set; } = true;
 }

@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/Seite-Server_%2B_Client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server und Client">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+  <a href="https://mods.vintagestory.at/trkscollectivestacks"><img src="https://img.shields.io/badge/ModDB-TRKS_Stacks-0ea5d9?style=for-the-badge&amp;labelColor=2b3040" alt="ModDB: TRKS Stacks"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> | <b>Deutsch</b></p>
@@ -44,7 +45,7 @@
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
-1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-stacks/releases) herunterladen und in den `Mods`-Ordner legen, im Einzelspieler unter `VintagestoryData/Mods`. Für einen Server kommt sie in den `Mods`-Ordner des Servers **und** in den deines eigenen Spiels.
+1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-stacks/releases) oder in der [ModDB](https://mods.vintagestory.at/trkscollectivestacks) herunterladen und in den `Mods`-Ordner legen, im Einzelspieler unter `VintagestoryData/Mods`. Für einen Server kommt sie in den `Mods`-Ordner des Servers **und** in den deines eigenen Spiels.
 2. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
 3. Beitreten und mit `Strg+K` die Größen ändern. Mitspieler, die das Fenster nicht nutzen, können ohne die Mod beitreten.
 
@@ -62,11 +63,11 @@ Drücke `Strg+K` oder gib im Chat `.stacks` oder `/stacks` ein. Die Taste lässt
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Chatmeldung für Admins
 
-Betritt ein Admin den Server, zeigt eine farbige Liste die installierten TRKS-Mods mit Version, verfügbarem Update und Links zu GitHub und zur ModDB. Darunter stehen veröffentlichte TRKS-Mods, die noch nicht installiert sind:
+Betritt ein Admin den Server, zeigt eine farbige Liste die installierten TRKS-Mods mit Version, verfügbarem Update und Links zu GitHub und zur ModDB. Gibt es ein Update, lädt ein Klick auf einen der Links die neue Version im Browser herunter. Darunter stehen veröffentlichte TRKS-Mods, die noch nicht installiert sind:
 
 ```
 TRKS Mods: installiert & aktiv
-» TRKS Stacks v0.2.2 (aktuell) | GitHub | ModDB
+» TRKS Stacks v0.2.3 (aktuell) (GitHub) (ModDB)
 ```
 
 Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
