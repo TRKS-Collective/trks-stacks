@@ -57,10 +57,29 @@ Press `Ctrl+K` or type `/stacks` in the chat. The key can be changed in the cont
 - Change the factor for everything, or pick an item from the list and give it its own size.
 - Type a code with `*` to change a whole group, for example `game:ingot-*`. The window shows how many items it affects.
 - Changes are active right away and are saved in the settings file.
+- No window at hand? `/op-stacks` does the same in the chat and in the server console.
 - Only admins can change values, more precisely players with the `controlserver` privilege. Everyone else can only look.
 
 > [!NOTE]
 > Players without the mod see the old maximum in their inventory after a change until the server restarts. The server already uses the new one.
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Commands
+
+| Command | Who | What it does |
+|---|---|---|
+| `/stacks` | Everyone | Opens the window. Needs the mod in your own game too. |
+| `/op-stacks list` | Admins | Shows the factor and all own values. |
+| `/op-stacks info {code}` | Admins | Shows the current and the original size of an item, or how many items a group has. |
+| `/op-stacks factor {number}` | Admins | Changes the factor, for example `2.5`. |
+| `/op-stacks set {code} {size}` | Admins | Gives an item or a group its own size, for example `game:ingot-* 128`. |
+| `/op-stacks remove {code}` | Admins | Removes an own value, the factor counts again. |
+| `/op-stacks updates {on\|off}` | Admins | Switches the update notifications. |
+| `/reload stacks` | Admins | Reads the settings file again without a restart. |
+| `/help stacks` | Everyone | Lists the commands you may use. |
+
+- Admins are players with the `controlserver` privilege. `/op-stacks` and `/reload stacks` also work in the server console, and without the mod in your own game.
+- If you have the mod in your own game, every command also works with a dot, `.stacks` is the same as `/stacks`.
+- You do not need any other mod. With [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) 0.6.1 or newer the chat also completes the commands, item codes included, with `Tab`.
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Chat message for admins
 
@@ -68,16 +87,16 @@ When an admin joins, a coloured list shows the installed TRKS mods with version,
 
 ```
 TRKS Mods: installed & active
-» TRKS Stacks v0.2.4 (up to date) (GitHub) (ModDB)
+» TRKS Stacks v0.2.5 (up to date) (GitHub) (ModDB)
 ```
 
-For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window, without a restart. The whole message can be turned off in the settings.
+For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window or with `/op-stacks updates off`, without a restart. The whole message can be turned off in the settings.
 
 The message, the window and the answers of the commands follow the language of each player, in English or German.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file apply after a server restart, in single player after reloading the world.
+The file is `ModConfig/trksstacks.json` in the data folder. After changing the file, type `/reload stacks`. Only `JoinMessage` needs a restart. If the file has a mistake, the old settings stay active and the answer says what is wrong.
 
 ```json
 {
@@ -97,11 +116,12 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file 
 | `Multiplier` | `2` | Factor for everything that is already stackable. `1` keeps the original sizes. |
 | `StackSizes` | empty | Fixed sizes by code. They replace the multiplier. `*` stands for any text. |
 | `JoinMessage` | `true` | Shows the chat message for admins. |
-| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB. Can be switched in the window. Only active together with `JoinMessage`. |
+| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB. Can be switched in the window and with `/op-stacks updates`. Only active together with `JoinMessage`. |
 
 - An exact code beats one with `*`. If several with `*` match, the topmost counts. The window puts new entries at the top.
 - Without a prefix, `game:` is assumed. Items of other mods need their mod id, `*:ingot-*` matches all mods.
-- Typos and invalid values are reported as warnings in the server log.
+- Typos and invalid values are reported as warnings in the server log, and `/reload stacks` says how many there are.
+- Reload before you change something in game, because a change in game writes the whole file again.
 
 > [!TIP]
 > Type `.edi` in the chat to see the code of an item in its tooltip.
@@ -119,7 +139,7 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file 
 
 ## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Use it in another mod
 
-1. Copy the folders `Feature` and `assets/trksstacks` into the other mod's project and take over the references from `TrksStacks.csproj`.
+1. Copy the folders `Feature`, `Shared` and `assets/trksstacks` into the other mod's project and take over the references from `TrksStacks.csproj`. `Shared/PlayerText.cs` and `Shared/CommandHelp.cs` use the constant `LangDomain` of `TrksStacksModSystem`, replace it with `"trksstacks"`.
 2. Start it in your own `ModSystem`:
 
 ```csharp
@@ -139,7 +159,7 @@ public override void StartServerSide(ICoreServerAPI api) => stacks?.Start();
 public override void StartClientSide(ICoreClientAPI api) => new StackSizeClient(api, Mod.Logger).Start();
 ```
 
-Here `config.Stacks` is a `StackSizeConfig` in the other mod's config. The chat message (`ActiveModsMessage.cs` and `UpdateCheck.cs`) works on its own and fits into every TRKS mod. Copy `assets/trks` for it too. Several TRKS mods share one message.
+Here `config.Stacks` is a `StackSizeConfig` in the other mod's config. For `/op-stacks` also call `new StackSizeAdmin(api, stacks).Start()` in `StartServerSide`. The chat message (`ActiveModsMessage.cs` and `UpdateCheck.cs`) works on its own and fits into every TRKS mod. Copy `assets/trks` for it too. Several TRKS mods share one message.
 
 > [!IMPORTANT]
 > Remove the standalone `trksstacks` mod afterwards, otherwise the multiplier is applied twice.

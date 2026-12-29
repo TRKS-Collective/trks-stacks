@@ -11,7 +11,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
-namespace TrksStacks.Feature;
+namespace TrksStacks.Shared;
 
 /// <summary>
 /// A TRKS mod that has a release on GitHub. The downloads lead directly to the zip of this version.
@@ -21,7 +21,7 @@ public record PublishedMod(string ModId, string Name, string Version, string Git
 
 /// <summary>
 /// Looks up all published TRKS mods on GitHub and their pages in the ModDB, when it is started and then once per hour.
-/// A repository counts as a mod when it has a release with a tag like v1.2.3 and a file like trks_essentials_v1.2.3.zip.
+/// A repository counts as a mod when it has a release with a tag like v1.2.3 and a file like trks_stacks_v1.2.3.zip.
 /// The part before the version is the mod id. Underscores in it do not count, because mod ids cannot have any.
 /// Runs in the background. If a site cannot be reached, nothing happens and it tries again later.
 /// </summary>

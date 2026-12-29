@@ -6,7 +6,7 @@ using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 using Vintagestory.API.Util;
 
-namespace TrksStacks.Feature;
+namespace TrksStacks.Shared;
 
 /// <summary>
 /// Coloured chat message with all TRKS mods when an admin joins: version and links to GitHub and the ModDB.

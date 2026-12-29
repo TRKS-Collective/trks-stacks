@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.5
+
+The commands now work the same way as in TRKS Essentials and TRKS Guilds.
+
+- `/op-stacks` for admins: `list`, `info`, `factor`, `set`, `remove` and `updates`. It does everything the window can, also from the server console and without the mod in your own game.
+- `/reload stacks` for admins: reads the settings file again without a restart. After a mistake in the file was fixed, changes in game are possible again too.
+- `/help stacks` lists all commands.
+- `.stacks` with a dot works again if you have the mod in your own game, also without TRKS Essentials. So do `.op-stacks` and `.reload`.
+- With TRKS Essentials 0.6.1 or newer, `Tab` completes the new commands, item codes included.
+
 ## 0.2.4
 
 - The zip is now called `trks_stacks_v0.2.4.zip`. The update check understands the old and the new names of all TRKS mods.

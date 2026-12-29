@@ -37,6 +37,9 @@ public class SettingsMessage
 
     /// <summary>State of the switch for update notifications, or null if the server does not offer it.</summary>
     [ProtoMember(7)] public bool? UpdateNotifications { get; set; }
+
+    /// <summary>Commands of the mod without the slash, they also work with a dot in the chat.</summary>
+    [ProtoMember(8)] public List<string> Commands { get; set; } = new();
 }
 
 public enum StackSizeChange

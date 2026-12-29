@@ -57,10 +57,29 @@ Drücke `Strg+K` oder gib im Chat `/stacks` ein. Die Taste lässt sich in der St
 - Ändere den Faktor für alles, oder wähle ein Item aus der Liste und gib ihm eine eigene Größe.
 - Tippe einen Code mit `*` ein, um eine ganze Gruppe zu ändern, zum Beispiel `game:ingot-*`. Das Fenster zeigt, wie viele Items betroffen sind.
 - Änderungen gelten sofort und werden in der Datei mit den Einstellungen gespeichert.
+- Kein Fenster zur Hand? `/op-stacks` kann dasselbe im Chat und in der Server-Konsole.
 - Nur Admins können Werte ändern, genauer Spieler mit dem Recht `controlserver`. Alle anderen können nur nachsehen.
 
 > [!NOTE]
 > Mitspieler ohne die Mod sehen nach einer Änderung bis zum nächsten Neustart des Servers noch die alte Grenze in ihrem Inventar. Der Server rechnet schon mit der neuen.
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Befehle
+
+| Befehl | Für wen | Was er macht |
+|---|---|---|
+| `/stacks` | Alle | Öffnet das Fenster. Braucht die Mod auch in deinem eigenen Spiel. |
+| `/op-stacks list` | Admins | Zeigt den Faktor und alle eigenen Werte. |
+| `/op-stacks info {Code}` | Admins | Zeigt die aktuelle und die ursprüngliche Größe eines Items, oder wie viele Items eine Gruppe hat. |
+| `/op-stacks factor {Zahl}` | Admins | Ändert den Faktor, zum Beispiel `2.5`. |
+| `/op-stacks set {Code} {Größe}` | Admins | Gibt einem Item oder einer Gruppe eine eigene Größe, zum Beispiel `game:ingot-* 128`. |
+| `/op-stacks remove {Code}` | Admins | Entfernt einen eigenen Wert, dann zählt wieder der Faktor. |
+| `/op-stacks updates {on\|off}` | Admins | Schaltet die Update-Hinweise ein oder aus. |
+| `/reload stacks` | Admins | Liest die Datei mit den Einstellungen ohne Neustart neu ein. |
+| `/help stacks` | Alle | Zeigt die Befehle, die du nutzen darfst. |
+
+- Admins sind Spieler mit dem Recht `controlserver`. `/op-stacks` und `/reload stacks` gehen auch in der Server-Konsole und ohne die Mod im eigenen Spiel.
+- Hast du die Mod in deinem Spiel, geht jeder Befehl auch mit Punkt, `.stacks` ist dasselbe wie `/stacks`.
+- Eine andere Mod brauchst du nicht. Mit [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) ab 0.6.1 ergänzt der Chat die Befehle samt Item-Codes mit `Tab`.
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Chatmeldung für Admins
 
@@ -68,16 +87,16 @@ Betritt ein Admin den Server, zeigt eine farbige Liste die installierten TRKS-Mo
 
 ```
 TRKS Mods: installiert & aktiv
-» TRKS Stacks v0.2.4 (aktuell) (GitHub) (ModDB)
+» TRKS Stacks v0.2.5 (aktuell) (GitHub) (ModDB)
 ```
 
-Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
+Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** oder mit `/op-stacks updates off` ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
 
 Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
-Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Änderungen in der Datei gelten nach einem Neustart des Servers, im Einzelspieler nach dem erneuten Laden der Welt.
+Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung in der Datei gibst du `/reload stacks` ein. Nur `JoinMessage` braucht einen Neustart. Hat die Datei einen Fehler, gelten die alten Einstellungen weiter und die Antwort sagt, was nicht stimmt.
 
 ```json
 {
@@ -97,11 +116,12 @@ Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Änderungen in der Dat
 | `Multiplier` | `2` | Faktor für alles, was schon stapelbar ist. `1` lässt die Originalgrößen. |
 | `StackSizes` | leer | Feste Größen nach Code. Sie ersetzen den Faktor. `*` steht für beliebigen Text. |
 | `JoinMessage` | `true` | Zeigt Admins die Chatmeldung. |
-| `UpdateCheck` | `true` | Sucht auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Auch im Fenster umschaltbar. Nur zusammen mit `JoinMessage` aktiv. |
+| `UpdateCheck` | `true` | Sucht auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Auch im Fenster und mit `/op-stacks updates` umschaltbar. Nur zusammen mit `JoinMessage` aktiv. |
 
 - Ein genauer Code schlägt einen mit `*`. Passen mehrere mit `*`, zählt der oberste. Das Fenster setzt neue Einträge nach oben.
 - Ohne Angabe vor dem Doppelpunkt ist `game:` gemeint. Items anderer Mods brauchen deren Mod-ID, `*:ingot-*` gilt für alle Mods.
-- Tippfehler und ungültige Werte stehen als Warnung im Server-Log.
+- Tippfehler und ungültige Werte stehen als Warnung im Server-Log, und `/reload stacks` nennt ihre Anzahl.
+- Lies die Datei neu ein, bevor du etwas im Spiel änderst. Eine Änderung im Spiel schreibt die ganze Datei neu.
 
 > [!TIP]
 > Gib im Chat `.edi` ein, dann zeigt der Tooltip den Code eines Items.
@@ -119,7 +139,7 @@ Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Änderungen in der Dat
 
 ## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> In eine andere Mod einbauen
 
-1. Die Ordner `Feature` und `assets/trksstacks` in das Projekt der anderen Mod kopieren und die Verweise aus `TrksStacks.csproj` übernehmen.
+1. Die Ordner `Feature`, `Shared` und `assets/trksstacks` in das Projekt der anderen Mod kopieren und die Verweise aus `TrksStacks.csproj` übernehmen. `Shared/PlayerText.cs` und `Shared/CommandHelp.cs` nutzen die Konstante `LangDomain` aus `TrksStacksModSystem`, dort `"trksstacks"` einsetzen.
 2. Im eigenen `ModSystem` starten:
 
 ```csharp
@@ -139,7 +159,7 @@ public override void StartServerSide(ICoreServerAPI api) => stacks?.Start();
 public override void StartClientSide(ICoreClientAPI api) => new StackSizeClient(api, Mod.Logger).Start();
 ```
 
-`config.Stacks` ist hier eine `StackSizeConfig` in der Config der anderen Mod. Die Chatmeldung (`ActiveModsMessage.cs` und `UpdateCheck.cs`) funktioniert unabhängig davon und passt in jede TRKS-Mod. Dafür auch `assets/trks` kopieren. Mehrere TRKS-Mods teilen sich eine Meldung.
+`config.Stacks` ist hier eine `StackSizeConfig` in der Config der anderen Mod. Für `/op-stacks` zusätzlich `new StackSizeAdmin(api, stacks).Start()` in `StartServerSide` aufrufen. Die Chatmeldung (`ActiveModsMessage.cs` und `UpdateCheck.cs`) funktioniert unabhängig davon und passt in jede TRKS-Mod. Dafür auch `assets/trks` kopieren. Mehrere TRKS-Mods teilen sich eine Meldung.
 
 > [!IMPORTANT]
 > Die einzelne `trksstacks`-Mod danach entfernen, sonst wird der Faktor doppelt angewendet.
