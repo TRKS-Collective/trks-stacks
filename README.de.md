@@ -46,12 +46,13 @@
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
 1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-stacks/releases) oder in der [ModDB](https://mods.vintagestory.at/trkscollectivestacks) herunterladen und in den `Mods`-Ordner legen, im Einzelspieler unter `VintagestoryData/Mods`. Für einen Server kommt sie in den `Mods`-Ordner des Servers **und** in den deines eigenen Spiels.
-2. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
-3. Beitreten und mit `Strg+K` die Größen ändern. Mitspieler, die das Fenster nicht nutzen, können ohne die Mod beitreten.
+2. Beim Aktualisieren die alte Zip löschen. Seit 0.2.4 hat die Datei einen neuen Namen (`trks_stacks_v...`) und ersetzt die alte deshalb nicht von selbst.
+3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
+4. Beitreten und mit `Strg+K` die Größen ändern. Mitspieler, die das Fenster nicht nutzen, können ohne die Mod beitreten.
 
 ## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Größen im Spiel ändern
 
-Drücke `Strg+K` oder gib im Chat `.stacks` oder `/stacks` ein. Die Taste lässt sich in der Steuerung des Spiels ändern. Das Fenster braucht die Mod auch in deinem eigenen Spiel, `/stacks` sagt dir, wenn sie dort fehlt.
+Drücke `Strg+K` oder gib im Chat `/stacks` ein. Die Taste lässt sich in der Steuerung des Spiels ändern. Das Fenster braucht die Mod auch in deinem eigenen Spiel, `/stacks` sagt dir, wenn sie dort fehlt.
 
 - Ändere den Faktor für alles, oder wähle ein Item aus der Liste und gib ihm eine eigene Größe.
 - Tippe einen Code mit `*` ein, um eine ganze Gruppe zu ändern, zum Beispiel `game:ingot-*`. Das Fenster zeigt, wie viele Items betroffen sind.
@@ -67,7 +68,7 @@ Betritt ein Admin den Server, zeigt eine farbige Liste die installierten TRKS-Mo
 
 ```
 TRKS Mods: installiert & aktiv
-» TRKS Stacks v0.2.3 (aktuell) (GitHub) (ModDB)
+» TRKS Stacks v0.2.4 (aktuell) (GitHub) (ModDB)
 ```
 
 Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.

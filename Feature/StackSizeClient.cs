@@ -41,11 +41,6 @@ public class StackSizeClient : IDisposable
 
         api.Input.RegisterHotKey(HotkeyCode, Text("hotkey"), GlKeys.K, HotkeyType.GUIOrOtherControls, ctrlPressed: true);
         api.Input.SetHotKeyHandler(HotkeyCode, _ => ToggleDialog());
-        api.ChatCommands.Create("stacks").WithDescription(Text("command")).HandleWith(_ =>
-        {
-            ToggleDialog();
-            return TextCommandResult.Success();
-        });
     }
 
     public void Dispose() => dialog?.Dispose();

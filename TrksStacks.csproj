@@ -6,7 +6,7 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksstacks</OutputPath>
-    <Version>0.2.3</Version>
+    <Version>0.2.4</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,10 +28,10 @@
     <Content Include="modinfo.json;modicon.png;assets/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <!-- Release builds also produce Releases/trksstacks_<version>.zip, ready for the Mods folder. -->
+  <!-- Release builds also produce Releases/trks_stacks_v<version>.zip, ready for the Mods folder. -->
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <MakeDir Directories="Releases" />
-    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="Releases/trksstacks_$(Version).zip" Overwrite="true" />
+    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="Releases/trks_stacks_v$(Version).zip" Overwrite="true" />
   </Target>
 
 </Project>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- The zip is now called `trks_stacks_v0.2.4.zip`. The update check understands the old and the new names of all TRKS mods.
+- `.stacks` with a dot is gone. `/stacks` and `Ctrl+K` open the same window.
+
 ## 0.2.3
 
 - If an update is available, the (GitHub) and (ModDB) links in the chat message lead directly to the download of the new version.

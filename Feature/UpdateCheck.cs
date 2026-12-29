@@ -21,7 +21,8 @@ public record PublishedMod(string ModId, string Name, string Version, string Git
 
 /// <summary>
 /// Looks up all published TRKS mods on GitHub and their pages in the ModDB, when it is started and then once per hour.
-/// A repository counts as a mod when it has a release with a tag like v1.2.3 and a file like modid_1.2.3.zip.
+/// A repository counts as a mod when it has a release with a tag like v1.2.3 and a file like trks_essentials_v1.2.3.zip.
+/// The part before the version is the mod id. Underscores in it do not count, because mod ids cannot have any.
 /// Runs in the background. If a site cannot be reached, nothing happens and it tries again later.
 /// </summary>
 public sealed class UpdateCheck : IDisposable
@@ -35,7 +36,7 @@ public sealed class UpdateCheck : IDisposable
 
     // The patterns also keep any markup out of the chat, because these texts come from outside.
     private static readonly Regex VersionPattern = new(@"^v?(\d{1,5}\.\d{1,5}\.\d{1,5}(-(dev|pre|rc)\.\d{1,5})?)\z", RegexOptions.CultureInvariant);
-    private static readonly Regex ZipPattern = new(@"^([a-z][a-z0-9]{0,60})_[A-Za-z0-9._-]{1,60}\.zip\z", RegexOptions.CultureInvariant);
+    private static readonly Regex ZipPattern = new(@"^([a-z][a-z0-9_]{0,60})_v?\d{1,5}\.[A-Za-z0-9.-]{1,60}\.zip\z", RegexOptions.CultureInvariant);
     private static readonly Regex RepositoryPattern = new(@"^[A-Za-z0-9._-]{1,100}\z", RegexOptions.CultureInvariant);
     private static readonly Regex AliasPattern = new(@"^[A-Za-z0-9_-]{1,100}\z", RegexOptions.CultureInvariant);
 
@@ -137,7 +138,7 @@ public sealed class UpdateCheck : IDisposable
             if (release.GetProperty("draft").GetBoolean() || !version.Success || zip == null) continue;
 
             string number = version.Groups[1].Value;
-            if (newest == null || GameVersion.IsNewerVersionThan(number, newest.Value.Version)) newest = (zip.Groups[1].Value, number, version.Value, zip.Value);
+            if (newest == null || GameVersion.IsNewerVersionThan(number, newest.Value.Version)) newest = (zip.Groups[1].Value.Replace("_", ""), number, version.Value, zip.Value);
         }
         return newest;
     }
