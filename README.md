@@ -48,11 +48,11 @@
 1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-stacks/releases) or the [ModDB](https://mods.vintagestory.at/trkscollectivestacks) and put it into the `Mods` folder: `VintagestoryData/Mods` in single player. For a server, put it into the `Mods` folder of the server **and** into the one of your own game.
 2. When you update, delete the old zip. Since 0.2.4 the file has a new name (`trks_stacks_v...`), so it does not replace the old one by itself.
 3. Start the game or server once. The settings file is created.
-4. Join and press `Ctrl+K` to change sizes. Players who do not use the window can join without the mod.
+4. Join and press `Ctrl+Shift+L` to change sizes. Players who do not use the window can join without the mod.
 
 ## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Change sizes in game
 
-Press `Ctrl+K` or type `/stacks` in the chat. The key can be changed in the controls of the game. The window needs the mod in your own game too, `/stacks` tells you if it is missing there.
+Press `Ctrl+Shift+L` or type `/stacks` in the chat. The key can be changed in the controls of the game. The window needs the mod in your own game too, `/stacks` tells you if it is missing there.
 
 - Change the factor for everything, or pick an item from the list and give it its own size.
 - Type a code with `*` to change a whole group, for example `game:ingot-*`. The window shows how many items it affects.
@@ -87,7 +87,7 @@ When an admin joins, a coloured list shows the installed TRKS mods with version,
 
 ```
 TRKS Mods: installed & active
-» TRKS Stacks v0.2.5 (up to date) (GitHub) (ModDB)
+» TRKS Stacks v0.2.6 (up to date) (GitHub) (ModDB)
 ```
 
 For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window or with `/op-stacks updates off`, without a restart. The whole message can be turned off in the settings.

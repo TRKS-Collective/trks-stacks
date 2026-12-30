@@ -63,5 +63,5 @@
   "syntax-op-stacks": "list|info|factor|set|remove|updates",
   "help-reload": "Für Admins: liest die Einstellungen ohne Neustart neu ein",
   "syntax-reload": "mod",
-  "help-keys": "Strg+K öffnet das Fenster, und .stacks geht genauso wie /stacks. Für beides brauchst du die Mod auch in deinem Spiel."
+  "help-keys": "Strg+Umschalt+L öffnet das Fenster, und .stacks geht genauso wie /stacks. Für beides brauchst du die Mod auch in deinem Spiel."
 }

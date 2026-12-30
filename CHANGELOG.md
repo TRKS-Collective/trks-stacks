@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6
+
+- The window now opens with `Ctrl+Shift+L` instead of `Ctrl+K`, which another mod uses too. A key you chose yourself stays. `/stacks` works as before.
+- The key opens the window even if another mod uses the same one.
+- The update to this version and later ones works without a restart of the whole game: leave the world, replace the zip, join again.
+
 ## 0.2.5
 
 The commands now work the same way as in TRKS Essentials and TRKS Guilds.

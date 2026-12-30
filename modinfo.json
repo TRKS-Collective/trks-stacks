@@ -5,7 +5,7 @@
   "authors": ["TRKS-Collective"],
   "description": "Raises stack sizes by a factor, with your own values for single items or groups. Editable in game.",
   "website": "https://github.com/TRKS-Collective/trks-stacks",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "side": "Universal",
   "requiredOnClient": false,
   "dependencies": {
