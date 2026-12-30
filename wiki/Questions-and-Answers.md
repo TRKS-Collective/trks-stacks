@@ -19,6 +19,9 @@ Oversized stacks are kept. You just cannot add to them.
 **There are two zips after an update.**
 Delete the old one. The file has a new name since 0.2.4, so it does not replace the old one by itself.
 
+**Is the mod available in my language?**
+It comes in English and German. You can [ask for another language](https://github.com/TRKS-Collective/trks-stacks/issues/new/choose) or [translate it yourself](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.md), without any coding.
+
 ## Still stuck?
 
 The quickest way to reach us is our [Discord](https://discord.gg/jAdVBVCfq). You can also open an [issue on GitHub](https://github.com/TRKS-Collective/trks-stacks/issues). Please tell us the version of the mod and of the game, and what the server log says.

@@ -96,7 +96,7 @@ TRKS Mods: installed & active
 
 For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window or with `/op-trks stacks updates off`, without a restart. The whole message can be turned off in the settings.
 
-The message, the window and the answers of the commands follow the language of each player, in English or German.
+The message, the window and the answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
@@ -194,6 +194,10 @@ dotnet build -c Release
 ```
 
 The finished zip is in `Releases/`.
+
+## <img src="docs/icons/translate.svg" width="24" height="24" align="top" alt=""> Languages
+
+The mod comes in English and German. You can [ask for another language](https://github.com/TRKS-Collective/trks-stacks/issues/new/choose) or [translate it yourself](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.md), without any coding. The texts are in [`assets/trksstacks/lang`](https://github.com/TRKS-Collective/trks-stacks/tree/main/assets/trksstacks/lang).
 
 ## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Contact
 
