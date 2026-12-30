@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -30,7 +31,7 @@ public sealed class UpdateCheck : IDisposable
     private const string Organization = "TRKS-Collective";
     private const string GitHubApi = "https://api.github.com";
     private const string ModDb = "https://mods.vintagestory.at";
-    private const string ResultKey = "trks-update-result";
+    private const string ResultKey = "trks-update-result", ModDbKey = "trks-update-moddb";
 
     /// <summary>In the object cache while a check of any TRKS mod runs.</summary>
     public const string SharedKey = "trks-update-check";
@@ -38,7 +39,7 @@ public sealed class UpdateCheck : IDisposable
     // Asks the running check to look right away. Gets what to do with the result and returns false if that is not possible yet.
     private const string AskKey = "trks-update-now";
 
-    private static readonly TimeSpan Interval = TimeSpan.FromHours(1);
+    public static readonly TimeSpan Interval = TimeSpan.FromHours(1);
 
     // GitHub only answers a limited number of questions per hour.
     private const int MinAskIntervalMs = 60_000;
@@ -57,6 +58,7 @@ public sealed class UpdateCheck : IDisposable
     private readonly SemaphoreSlim wake = new(0);
     private readonly List<Action<bool>> waiting = new(); // only used on the main thread
     private long? lastAskMs;
+    private bool isModDbReached;
     private CancellationTokenSource? stop;
 
     /// <param name="onResult">Runs on the main thread.</param>
@@ -70,6 +72,9 @@ public sealed class UpdateCheck : IDisposable
 
     /// <summary>False if the last check failed. Null before the first one is done, or if an older TRKS mod runs it.</summary>
     public static bool? LastResult(ICoreServerAPI api) => api.ObjectCache.TryGetValue(ResultKey, out object? result) ? result as bool? : null;
+
+    /// <summary>False if the last check could not ask the ModDB. An older TRKS mod that runs the check does not say it.</summary>
+    public static bool IsModDbReached(ICoreServerAPI api) => !api.ObjectCache.TryGetValue(ModDbKey, out object? isReached) || isReached is not false;
 
     public void Start()
     {
@@ -91,6 +96,7 @@ public sealed class UpdateCheck : IDisposable
         api.ObjectCache.Remove(AskKey);
         api.ObjectCache.Remove(SharedKey);
         api.ObjectCache.Remove(ResultKey);
+        api.ObjectCache.Remove(ModDbKey);
         return true;
     }
 
@@ -150,6 +156,7 @@ public sealed class UpdateCheck : IDisposable
     {
         var mods = new List<PublishedMod>();
         bool success = true;
+        isModDbReached = true;
         try
         {
             using var repositories = await GetJson(http, $"{GitHubApi}/orgs/{Organization}/repos?per_page=100", token);
@@ -178,6 +185,7 @@ public sealed class UpdateCheck : IDisposable
             if (token.IsCancellationRequested) return;
             onResult(mods);
             api.ObjectCache[ResultKey] = success;
+            api.ObjectCache[ModDbKey] = isModDbReached;
             waiting.ForEach(onDone => onDone(success));
             waiting.Clear();
         }, SharedKey);
@@ -218,6 +226,8 @@ public sealed class UpdateCheck : IDisposable
         }
         catch (Exception e) when (!token.IsCancellationRequested)
         {
+            // A mod without a page there is no failure.
+            if (e is not HttpRequestException { StatusCode: HttpStatusCode.NotFound }) isModDbReached = false;
             logger.VerboseDebug("Could not look up {0} in the ModDB: {1}", modId, e.Message);
             return ("", "");
         }

@@ -55,7 +55,12 @@ public class ActiveModsMessage
     }
 
     /// <summary>Updates that the shared check has found until now, whichever TRKS mod runs it.</summary>
-    public static List<AvailableUpdate> FindUpdates(ICoreServerAPI api) => SharedList(api).Where(mod => IsInstalled(mod) && HasUpdate(mod)).Select(mod => new AvailableUpdate
+    public static List<AvailableUpdate> FindUpdates(ICoreServerAPI api) => SharedList(api).Where(mod => IsInstalled(mod) && HasUpdate(mod)).Select(ToUpdate).ToList();
+
+    /// <summary>The newest version of every TRKS mod that the check has found, whether it is installed or not, and whether it is an update or not.</summary>
+    public static List<AvailableUpdate> FindPublished(ICoreServerAPI api) => SharedList(api).Where(mod => mod[NewestVersion] != "").Select(ToUpdate).ToList();
+
+    private static AvailableUpdate ToUpdate(string[] mod) => new()
     {
         ModId = mod[ModId],
         Name = mod[Name],
@@ -63,7 +68,7 @@ public class ActiveModsMessage
         Newest = mod[NewestVersion],
         GitHubDownload = mod[GitHubDownload],
         ModDbLink = mod[ModDbDownload] != "" ? mod[ModDbDownload] : mod[ModDbLink]
-    }).ToList();
+    };
 
     /// <summary>False until the first result of the check, or if it found none of the installed mods.</summary>
     public static bool HasNewestVersions(ICoreServerAPI api) => SharedList(api).Exists(mod => IsInstalled(mod) && mod[NewestVersion] != "");
