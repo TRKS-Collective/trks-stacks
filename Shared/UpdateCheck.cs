@@ -106,7 +106,7 @@ public sealed class UpdateCheck : IDisposable
         return true;
     }
 
-    /// <summary>A real check for /op-debug, whichever TRKS mod runs it.</summary>
+    /// <summary>A real check for /op-trks debug, whichever TRKS mod runs it.</summary>
     private static (bool Success, string Text) CheckNow(ICoreServerAPI api, IServerPlayer? player, string language)
     {
         string Text(string key, params object[] args) => PlayerText.In(language, key, args);

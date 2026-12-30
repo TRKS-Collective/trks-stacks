@@ -14,7 +14,6 @@ namespace TrksStacks.Feature;
 /// </summary>
 public class StackSizeServer
 {
-    public const string Command = "stacks";
 
     private const int MaxCodeLength = 200;
 
@@ -30,7 +29,7 @@ public class StackSizeServer
     public (Func<bool> Get, Action<bool> Set)? UpdateNotifications { get; set; }
 
     /// <summary>Commands of the mod without the slash, so players who installed it can use them with a dot too.</summary>
-    public IReadOnlyList<string> Commands { get; set; } = [Command];
+    public System.Func<IEnumerable<string>> Commands { get; set; } = () => [];
 
     public StackSizeConfig Config => config;
 
@@ -73,14 +72,10 @@ public class StackSizeServer
         channel.SetMessageHandler<ChangeRequest>(OnChangeRequest);
         api.Event.PlayerDisconnect += player => playersWithMod.Remove(player.PlayerUID);
 
-        api.ChatCommands.Create(Command)
-            .WithDescription(Lang.Get("trksstacks:command"))
-            .RequiresPrivilege(Privilege.chat)
-            .HandleWith(OnCommand);
     }
 
     // The window is part of the client, so the server can only open it for players who installed the mod.
-    private TextCommandResult OnCommand(TextCommandCallingArgs args)
+    public TextCommandResult OnCommand(TextCommandCallingArgs args)
     {
         if (args.Caller.Player is not IServerPlayer player) return TextCommandResult.Error(Lang.Get("trksstacks:error-console"));
         if (!playersWithMod.Contains(player.PlayerUID)) return TextCommandResult.Success(Lang.GetL(player.LanguageCode, "trksstacks:error-noclient"));
@@ -217,7 +212,7 @@ public class StackSizeServer
             Sizes = sizes.Values.ToList(),
             ReadOnlyReason = ReadOnlyReason(player),
             UpdateNotifications = UpdateNotifications?.Get(),
-            Commands = [.. Commands],
+            Commands = [.. Commands()],
             OriginalBlockSizes = withOriginals ? feature.OriginalBlockSizes : null,
             OriginalItemSizes = withOriginals ? feature.OriginalItemSizes : null
         }, player);
