@@ -91,7 +91,7 @@ When an admin joins, a coloured list shows the installed TRKS mods with version,
 
 ```
 TRKS Mods: installed & active
-» TRKS Stacks v0.2.6 (up to date) (GitHub) (ModDB)
+» TRKS Stacks v0.3.0 (up to date) (GitHub) (ModDB)
 ```
 
 For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window or with `/op-trks stacks updates off`, without a restart. The whole message can be turned off in the settings.

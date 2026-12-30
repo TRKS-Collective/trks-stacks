@@ -91,7 +91,7 @@ Betritt ein Admin den Server, zeigt eine farbige Liste die installierten TRKS-Mo
 
 ```
 TRKS Mods: installiert & aktiv
-» TRKS Stacks v0.2.6 (aktuell) (GitHub) (ModDB)
+» TRKS Stacks v0.3.0 (aktuell) (GitHub) (ModDB)
 ```
 
 Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** oder mit `/op-trks stacks updates off` ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.

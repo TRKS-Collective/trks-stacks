@@ -71,7 +71,13 @@ Spieler können Sprachen anfragen oder selbst übersetzen. Die Anleitung für si
 
 ## Versionen und Zips
 
-- Versionsnummern steigen langsam, 1.0.0 ist noch weit weg.
+- Versionsnummern folgen [Semantic Versioning 2.0.0](https://semver.org/lang/de/), also `Major.Minor.Patch`:
+  - **Patch** (0.6.1 → 0.6.2): nur Fehlerbehebungen.
+  - **Minor** (0.6.1 → 0.7.0): neue Funktionen, auch kleine. Vor 1.0.0 auch alles, was nicht mehr zum Alten passt, zum Beispiel ein umbenannter Befehl. Patch beginnt wieder bei 0.
+  - **Major** (→ 1.0.0): erst, wenn Alex und Kjano die Mod als stabil ansehen. Danach steigt Major, wenn etwas nicht mehr zum Alten passt.
+- Nach 0.9.0 kommt 0.10.0, nicht 1.0.0.
+- Die Nummer steigt nur einmal pro Release. Bis dahin sammeln sich alle Änderungen unter ihr. Kommt zu Fehlerbehebungen eine neue Funktion dazu, wird aus dem geplanten Patch ein Minor.
+- Eine veröffentlichte Version wird nie mehr geändert. Jede Korrektur bekommt eine neue Nummer.
 - Die Version steht gleich in `modinfo.json`, in der `.csproj` und als Überschrift in `CHANGELOG.md`.
 - Die Zip heißt `trks_<mod>_vX.Y.Z.zip`, der Tag auf GitHub `vX.Y.Z`. Sonst findet die Update-Prüfung die neue Version nicht.
 - Vor jedem Release noch einmal den neuesten Stand von GitHub holen.

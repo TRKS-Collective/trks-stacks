@@ -8,7 +8,7 @@
 
 TRKS Stacks makes stacks of items and blocks bigger, with one factor for everything and your own values wherever you want them.
 
-> **Version:** This wiki describes 0.2.6. The newest download is still **0.2.4**. What is missing there is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
+> **Version:** This wiki describes 0.3.0. The newest download is still **0.2.4**. What is missing there is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
 
 | Page | What you find there |
 |---|---|
@@ -27,7 +27,7 @@ Download: [GitHub releases](https://github.com/TRKS-Collective/trks-stacks/relea
 
 TRKS Stacks macht Stapel von Items und Blöcken größer, mit einem Faktor für alles und eigenen Werten, wo immer du willst.
 
-> **Version:** Dieses Wiki beschreibt 0.2.6. Zum Herunterladen gibt es bisher **0.2.4**. Was dort noch fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
+> **Version:** Dieses Wiki beschreibt 0.3.0. Zum Herunterladen gibt es bisher **0.2.4**. Was dort noch fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
 
 | Seite | Was du dort findest |
 |---|---|

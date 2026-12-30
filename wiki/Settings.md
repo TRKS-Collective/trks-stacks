@@ -1,4 +1,4 @@
-> **From 0.2.6 on:** `ConsoleReport`, `ConsoleLogo` and `UpdatePopup`. `/op-trks reload stacks` is new too. In 0.2.4 changes in the file count after a restart.
+> **From 0.3.0 on:** `ConsoleReport`, `ConsoleLogo` and `UpdatePopup`. `/op-trks reload stacks` is new too. In 0.2.4 changes in the file count after a restart.
 
 The file is `ModConfig/trksstacks.json` in the data folder. After changing the file, type `/op-trks reload stacks`. Only `JoinMessage`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart. If the file has a mistake, the old settings stay active and the answer says what is wrong.
 

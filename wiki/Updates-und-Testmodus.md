@@ -1,6 +1,6 @@
 ## Welche Version beschreibt dieses Wiki?
 
-Version **0.2.6**. Zum Herunterladen gibt es bisher **0.2.4**. Neu in 0.2.6 und deshalb in 0.2.4 noch nicht enthalten:
+Version **0.3.0**. Zum Herunterladen gibt es bisher **0.2.4**. Neu in 0.3.0 und deshalb in 0.2.4 noch nicht enthalten:
 
 - `Strg+Umschalt+L` öffnet das Fenster statt `Strg+K`
 - `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` und Befehle mit Punkt
@@ -17,14 +17,14 @@ Betritt ein Admin den Server, zeigt eine farbige Liste die installierten TRKS-Mo
 
 ```
 TRKS Mods: installiert & aktiv
-» TRKS Stacks v0.2.6 (aktuell) (GitHub) (ModDB)
+» TRKS Stacks v0.3.0 (aktuell) (GitHub) (ModDB)
 ```
 
 Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** oder mit `/op-trks stacks updates off` ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
 
 Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch und Englisch sind dabei, Texte ohne Übersetzung erscheinen auf Englisch.
 
-Ab 0.2.6 kommen zwei Stellen dazu:
+Ab 0.3.0 kommen zwei Stellen dazu:
 
 - **Popup im Spiel:** Es erscheint einmal pro neuer Version und schließt sich nach einer Minute von selbst. Standardmäßig sehen es nur Admins, im Einzelspieler bist das du. Es braucht eine der TRKS-Mods in deinem eigenen Spiel.
 - **Startmeldung:** Die Konsole eines eigenständigen Servers zeigt alle TRKS-Mods mit Version, fehlende Abhängigkeiten und das Ergebnis der Update-Prüfung.
@@ -33,7 +33,7 @@ Alles davon änderst du unter [Einstellungen](Einstellungen).
 
 ## Testmodus
 
-Ab 0.2.6.
+Ab 0.3.0.
 
 Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
 

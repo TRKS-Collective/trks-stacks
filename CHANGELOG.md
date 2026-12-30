@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.6
+## 0.3.0
 
 - Changed: admin commands of all TRKS mods are now together under `/op-trks`. `/op-stacks` became `/op-trks stacks`, `/reload stacks` became `/op-trks reload stacks`. `/reload` still works for now and tells you the new name.
 - New: `/trks-stacks` lists the commands, and `/trks-stacks open` is the long form of `/stacks`. If another mod already uses `/stacks`, the long one still works.

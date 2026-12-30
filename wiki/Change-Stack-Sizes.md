@@ -12,7 +12,7 @@ Press `Ctrl+Shift+L` or type `/stacks` in the chat. The key can be changed in th
 
 ## Examples
 
-These commands work in the chat and in the server console, from 0.2.6 on.
+These commands work in the chat and in the server console, from 0.3.0 on.
 
 | Goal | Command |
 |---|---|

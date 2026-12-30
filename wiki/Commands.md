@@ -1,4 +1,4 @@
-> **From 0.2.6 on:** `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` and the dot commands. 0.2.4 only has `/stacks`.
+> **From 0.3.0 on:** `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` and the dot commands. 0.2.4 only has `/stacks`.
 
 | Command | Who | What it does |
 |---|---|---|
