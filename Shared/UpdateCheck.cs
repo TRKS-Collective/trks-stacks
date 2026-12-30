@@ -30,7 +30,10 @@ public sealed class UpdateCheck : IDisposable
     private const string Organization = "TRKS-Collective";
     private const string GitHubApi = "https://api.github.com";
     private const string ModDb = "https://mods.vintagestory.at";
-    private const string SharedKey = "trks-update-check";
+    private const string ResultKey = "trks-update-result";
+
+    /// <summary>In the object cache while a check of any TRKS mod runs.</summary>
+    public const string SharedKey = "trks-update-check";
 
     private static readonly TimeSpan Interval = TimeSpan.FromHours(1);
 
@@ -55,6 +58,9 @@ public sealed class UpdateCheck : IDisposable
         this.onResult = onResult;
     }
 
+    /// <summary>False if the last check failed. Null before the first one is done, or if an older TRKS mod runs it.</summary>
+    public static bool? LastResult(ICoreServerAPI api) => api.ObjectCache.TryGetValue(ResultKey, out object? result) ? result as bool? : null;
+
     public void Start()
     {
         // One check covers all TRKS mods, so only the first one that starts it runs.
@@ -71,6 +77,7 @@ public sealed class UpdateCheck : IDisposable
         stop.Cancel();
         stop = null;
         api.ObjectCache.Remove(SharedKey);
+        api.ObjectCache.Remove(ResultKey);
         return true;
     }
 
@@ -97,6 +104,7 @@ public sealed class UpdateCheck : IDisposable
     private async Task CheckOnce(HttpClient http, CancellationToken token)
     {
         var mods = new List<PublishedMod>();
+        bool success = true;
         try
         {
             using var repositories = await GetJson(http, $"{GitHubApi}/orgs/{Organization}/repos?per_page=100", token);
@@ -115,13 +123,16 @@ public sealed class UpdateCheck : IDisposable
         }
         catch (Exception e) when (!token.IsCancellationRequested)
         {
+            success = false;
             logger.VerboseDebug("Update check failed, next try in one hour: {0}", e.Message);
         }
 
         // Also after an error, because the mods found until then are still correct.
         api.Event.EnqueueMainThreadTask(() =>
         {
-            if (!token.IsCancellationRequested) onResult(mods);
+            if (token.IsCancellationRequested) return;
+            onResult(mods);
+            api.ObjectCache[ResultKey] = success;
         }, SharedKey);
     }
 

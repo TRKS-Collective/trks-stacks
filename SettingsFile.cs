@@ -12,7 +12,7 @@ namespace TrksStacks;
 /// <summary>Reads and writes trksstacks.json, at the start, for changes in game and again for "/reload stacks".</summary>
 public class SettingsFile
 {
-    private const string FileName = "trksstacks.json";
+    public const string FileName = "trksstacks.json";
 
     private readonly ICoreServerAPI api;
     private readonly ILogger logger;
@@ -71,6 +71,9 @@ public class SettingsFile
         if (!SizesOf(fresh).SequenceEqual(SizesOf(Current))) changed.Add($"{nameof(Current.StackSizes)} ({SizesOf(fresh).Count})");
         if (fresh.UpdateCheck != Current.UpdateCheck) (setUpdateCheck == null ? waiting : changed).Add(Describe(nameof(Current.UpdateCheck), fresh.UpdateCheck));
         if (fresh.JoinMessage != Current.JoinMessage) waiting.Add(Describe(nameof(Current.JoinMessage), fresh.JoinMessage));
+        if (fresh.ConsoleReport != Current.ConsoleReport) waiting.Add(Describe(nameof(Current.ConsoleReport), fresh.ConsoleReport));
+        if (fresh.ConsoleLogo != Current.ConsoleLogo) waiting.Add($"{nameof(Current.ConsoleLogo)} = {fresh.ConsoleLogo}");
+        if (fresh.UpdatePopup != Current.UpdatePopup) waiting.Add($"{nameof(Current.UpdatePopup)} = {fresh.UpdatePopup}");
 
         // What needs a restart is taken over too, otherwise the next change in game would write the old value back into the file.
         if (fresh.UpdateCheck != Current.UpdateCheck) setUpdateCheck?.Invoke(fresh.UpdateCheck);
@@ -78,6 +81,9 @@ public class SettingsFile
         Current.StackSizes = fresh.StackSizes;
         Current.UpdateCheck = fresh.UpdateCheck;
         Current.JoinMessage = fresh.JoinMessage;
+        Current.ConsoleReport = fresh.ConsoleReport;
+        Current.ConsoleLogo = fresh.ConsoleLogo;
+        Current.UpdatePopup = fresh.UpdatePopup;
         int problems = apply();
         logger.Notification("Settings read again. Changed: {0}. Need a restart: {1}.", ListOf(changed), ListOf(waiting));
 

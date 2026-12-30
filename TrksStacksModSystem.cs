@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TrksStacks.Feature;
 using TrksStacks.Shared;
 using Vintagestory.API.Client;
@@ -35,10 +36,15 @@ public class TrksStacksModSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         if (settings == null || server == null) return;
+        new ConsoleReport(api, Mod, settings.Current.ConsoleReport, settings.Current.ConsoleLogo, ConsoleNotes);
+        UpdatePopup.Start(api, settings.Current.UpdatePopup);
         if (settings.Current.JoinMessage) StartModList(api, settings.Current, server);
         server.Start();
         StartCommands(api, settings, server);
     }
+
+    private IEnumerable<KeyValuePair<string, string>> ConsoleNotes(string language)
+        => settings!.IsReadable ? [] : [new(ConsoleReport.Warning, PlayerText.In(language, "console-config", SettingsFile.FileName))];
 
     private void StartCommands(ICoreServerAPI api, SettingsFile settings, StackSizeServer server)
     {
@@ -71,6 +77,7 @@ public class TrksStacksModSystem : ModSystem
     {
         client = new StackSizeClient(api, Mod.Logger);
         client.Start();
+        UpdatePopup.Start(api);
     }
 
     public override void Dispose()
@@ -88,4 +95,13 @@ public class TrksStacksConfig : StackSizeConfig
 
     /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the ModDB and shows them in the same message. Can be switched in the window and with /op-stacks updates.</summary>
     public bool UpdateCheck { get; set; } = true;
+
+    /// <summary>Shows the TRKS logo and the state of all TRKS mods in the console of a dedicated server. False in one TRKS mod switches it off for all.</summary>
+    public bool ConsoleReport { get; set; } = true;
+
+    /// <summary>The logo in it: "auto" takes simple characters if the console cannot show the real logo, "full" and "plain" force one of them, "off" leaves it out.</summary>
+    public string ConsoleLogo { get; set; } = "auto";
+
+    /// <summary>Who sees a popup in the game when there is a new version: "admins", "all" or "off". It is the same popup for all TRKS mods, so "off" in one of them counts for all.</summary>
+    public string UpdatePopup { get; set; } = "admins";
 }

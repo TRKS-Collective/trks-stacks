@@ -1,12 +1,25 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using ProtoBuf;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 using Vintagestory.API.Util;
 
 namespace TrksStacks.Shared;
+
+/// <summary>A new version of an installed TRKS mod. Unknown links are "".</summary>
+[ProtoContract]
+public class AvailableUpdate
+{
+    [ProtoMember(1)] public string ModId { get; set; } = "";
+    [ProtoMember(2)] public string Name { get; set; } = "";
+    [ProtoMember(3)] public string Installed { get; set; } = "";
+    [ProtoMember(4)] public string Newest { get; set; } = "";
+    [ProtoMember(5)] public string GitHubDownload { get; set; } = "";
+    [ProtoMember(6)] public string ModDbLink { get; set; } = "";
+}
 
 /// <summary>
 /// Coloured chat message with all TRKS mods when an admin joins: version and links to GitHub and the ModDB.
@@ -33,12 +46,26 @@ public class ActiveModsMessage
     public ActiveModsMessage(ICoreServerAPI api, ModInfo mod, string gitHubLink, string modDbLink)
     {
         this.api = api;
-        mods = ObjectCacheUtil.GetOrCreate(api, SharedListKey, () => new List<string[]>());
+        mods = SharedList(api);
         mods.Add(new[] { mod.ModID!, mod.Name!, mod.Version!, "", gitHubLink, modDbLink, "", "" });
         if (mods.Count > 1) return; // The first mod already sends the message for everyone.
 
         api.Event.PlayerNowPlaying += player => SendToAdmin(player, DescribeAll(player.LanguageCode));
     }
+
+    /// <summary>Updates that the shared check has found until now, whichever TRKS mod runs it.</summary>
+    public static List<AvailableUpdate> FindUpdates(ICoreServerAPI api) => SharedList(api).Where(mod => IsInstalled(mod) && HasUpdate(mod)).Select(mod => new AvailableUpdate
+    {
+        ModId = mod[ModId],
+        Name = mod[Name],
+        Installed = mod[InstalledVersion],
+        Newest = mod[NewestVersion],
+        GitHubDownload = mod[GitHubDownload],
+        ModDbLink = mod[ModDbDownload] != "" ? mod[ModDbDownload] : mod[ModDbLink]
+    }).ToList();
+
+    /// <summary>False until the first result of the check, or if it found none of the installed mods.</summary>
+    public static bool HasNewestVersions(ICoreServerAPI api) => SharedList(api).Exists(mod => IsInstalled(mod) && mod[NewestVersion] != "");
 
     /// <summary>Takes the result of the update check. Call it on the main thread.</summary>
     public void SetPublishedMods(IEnumerable<PublishedMod> publishedMods)
@@ -70,6 +97,8 @@ public class ActiveModsMessage
         mods.RemoveAll(mod => !IsInstalled(mod));
         foreach (var mod in mods) mod[NewestVersion] = "";
     }
+
+    private static List<string[]> SharedList(ICoreServerAPI api) => ObjectCacheUtil.GetOrCreate(api, SharedListKey, () => new List<string[]>());
 
     private string DescribeAll(string language)
     {
