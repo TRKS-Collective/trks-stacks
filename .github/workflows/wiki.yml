@@ -1,0 +1,34 @@
+# Publishes the folder "wiki" to the GitHub wiki of this repository.
+# Runs only after a merge to main. Pages edited in the browser are replaced.
+name: TRKS Wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ["wiki/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: wiki
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" out
+          git -C out rm -rq --ignore-unmatch .
+          cp -R wiki/. out/
+          cd out
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="TRKS Wiki" -c user.email="github-actions[bot]@users.noreply.github.com" commit -m "Update from ${GITHUB_SHA::7}"
+          git push
