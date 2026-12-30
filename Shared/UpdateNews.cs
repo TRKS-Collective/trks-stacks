@@ -34,7 +34,7 @@ public class UpdateNews
 
     public static bool IsRunning(ICoreServerAPI api) => api.ObjectCache.ContainsKey(UpdateCheck.SharedKey);
 
-    /// <summary>An invented new version of every installed TRKS mod, for the tests of /op-debug. The links lead to real pages.</summary>
+    /// <summary>An invented new version of every installed TRKS mod, for the tests of /op-trks debug. The links lead to real pages.</summary>
     public static List<AvailableUpdate> Samples(ICoreServerAPI api) => api.ModLoader.Mods
         .Where(mod => mod.Info!.ModID!.StartsWith("trks", StringComparison.Ordinal))
         .OrderBy(mod => mod.Info!.Name)

@@ -10,44 +10,39 @@ using Answer = (bool Success, string Text);
 namespace TrksStacks.Shared;
 
 /// <summary>
-/// "/reload {mod}" reads the settings file of a TRKS mod again while the server runs. It cannot replace the mod itself, because
-/// the game loads the code of a mod only once. All TRKS mods share the command: the first one that starts creates it, the
-/// others only add their name to the list.
+/// "/op-trks reload {mod}" reads the settings file of a TRKS mod again while the server runs. It cannot replace the mod itself, because
+/// the game loads the code of a mod only once.
 /// </summary>
 public static class ReloadCommand
 {
-    public const string Command = "reload";
+    public const string Area = "reload";
+
+    // The name before /op-trks. Remove it in the version after the next release.
+    private const string OldCommand = "reload";
 
     // Every TRKS mod has its own copy of this class, so the shared list only uses types of .NET.
     private const string SharedKey = "trks-reload";
 
-    /// <param name="modName">What admins type behind /reload.</param>
     /// <param name="reload">Gets the language of the answer.</param>
-    /// <returns>False if another mod owns the command.</returns>
-    public static bool Register(ICoreServerAPI api, ILogger logger, string modName, System.Func<string, Answer> reload)
+    /// <returns>False if another mod owns /op-trks.</returns>
+    public static bool Register(ModCommands commands, System.Func<string, Answer> reload)
     {
-        var mods = ObjectCacheUtil.GetOrCreate(api, SharedKey, () => new SortedDictionary<string, System.Func<string, Answer>>(StringComparer.OrdinalIgnoreCase));
-        bool isFirst = mods.Count == 0;
-        mods[modName] = reload;
+        var mods = ObjectCacheUtil.GetOrCreate(commands.Api, SharedKey, () => new SortedDictionary<string, System.Func<string, Answer>>(StringComparer.OrdinalIgnoreCase));
+        mods[commands.Name] = reload;
 
-        var command = api.ChatCommands.Get(Command);
-        if (isFirst)
-        {
-            if (command != null)
-            {
-                logger.Warning("/{0} is not available for the TRKS mods, because another mod already uses it.", Command);
-                mods.Clear();
-                return false;
-            }
-            command = api.ChatCommands.Create(Command)
-                .WithDescription(PlayerText.In(Lang.CurrentLocale, "reload-description"))
-                .RequiresPrivilege(Privilege.controlserver)
-                .HandleWith(args => Run(mods, args));
-        }
+        IEnumerable<KeyValuePair<string, string>> Words(IServerPlayer player, string[] arguments) => arguments.Length > 0 ? [] : mods.Keys.Select(name => KeyValuePair.Create(name, ""));
+        IChatCommand SetUp(IChatCommand command, OnCommandDelegate handler) => command
+            .WithDescription(PlayerText.In(Lang.CurrentLocale, "reload-description"))
+            .RequiresPrivilege(Privilege.controlserver)
+            .WithArgs(new WordArgParser("mod", false, [.. mods.Keys]))
+            .HandleWith(handler);
 
-        // The names are also what the chat offers for completion.
-        command?.WithArgs(new WordArgParser("mod", false, [.. mods.Keys]));
-        return command != null;
+        commands.AddShortcut(OldCommand, $"{AdminCommands.Command} {Area}",
+            () => SetUp(commands.Api.ChatCommands.Create(OldCommand), ModCommands.Renamed(args => Run(mods, args), $"/{AdminCommands.Command} {Area}")), Words, isOptional: true);
+
+        if (commands.AddAdmin(Area, Words) is not { } command) return false;
+        SetUp(command, args => Run(mods, args));
+        return true;
     }
 
     private static TextCommandResult Run(SortedDictionary<string, System.Func<string, Answer>> mods, TextCommandCallingArgs args)

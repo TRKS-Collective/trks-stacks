@@ -12,9 +12,10 @@ Jede TRKS-Mod hat diese Teile, vom ersten Release an:
 - [ ] **Update-Prüfung** bei GitHub und in der ModDB (`UpdateCheck`)
 - [ ] **Update-Popup** im Spiel, auf dem Server und beim Spieler gestartet (`UpdatePopup`)
 - [ ] **Chatmeldung** für Admins mit allen TRKS-Mods (`ActiveModsMessage`)
-- [ ] **Testmodus** `/op-debug` (`DebugCommand`). Neue Funktionen, die man schwer ausprobieren kann, bekommen dort mit `DebugCommand.Add` einen eigenen Test. Ein Test zeigt nur Beispiele und speichert nichts.
-- [ ] **`/reload {mod}`** liest die Einstellungen neu (`ReloadCommand`)
-- [ ] **`/help {mod}`** listet alle Befehle (`CommandHelp`)
+- [ ] **Testmodus** `/op-trks debug` (`DebugCommand`). Neue Funktionen, die man schwer ausprobieren kann, bekommen dort mit `DebugCommand.Add` einen eigenen Test. Ein Test zeigt nur Beispiele und speichert nichts.
+- [ ] **Hauptbefehl** `/trks-{mod}` mit allen Befehlen der Mod und ihren Kurzbefehlen (`ModCommands`)
+- [ ] **`/op-trks reload {mod}`** liest die Einstellungen neu (`ReloadCommand`)
+- [ ] **`/help {mod}`** und `/trks-{mod}` listen alle Befehle (`CommandHelp`)
 - [ ] **Einstellungen** mit diesen Namen und Standardwerten: `JoinMessage` = `true`, `UpdateCheck` = `true`, `ConsoleReport` = `true`, `ConsoleLogo` = `"auto"`, `UpdatePopup` = `"admins"`
 
 Eine neue Mod startet aus der Vorlage `trks-mod-template`. Dort ist alles davon schon drin.
@@ -51,7 +52,9 @@ Jeder Push erscheint auf unserem Discord. Sammle kleine Änderungen und schreib 
 - Code und Kommentare sind auf Englisch.
 - Alle sichtbaren Texte gibt es auf Deutsch und Englisch, mit denselben Schlüsseln in `de.json` und `en.json`.
 - Befehle gibt es nur auf Englisch, zum Beispiel `/guild`.
-- Admin-Befehle heißen `/op-{mod}`, zum Beispiel `/op-guild`.
+- Jeder Befehl gehört zum Hauptbefehl der Mod, zum Beispiel `/trks-essentials home`, und hat dazu einen Kurzbefehl, zum Beispiel `/home`. Beides legt `ModCommands` an. Es prüft auch, ob eine andere Mod den kurzen Namen schon hat. Dann fehlt nur dieser Kurzbefehl.
+- Admin-Befehle liegen unter `/op-trks {mod}`, zum Beispiel `/op-trks guilds list`.
+- Befehle nie direkt mit `api.ChatCommands.Create` anlegen.
 - Beschreibungen sagen klar, ob etwas auf dem Server, beim Spieler oder auf beiden Seiten läuft.
 - Kontakt läuft zuerst über [Discord](https://discord.gg/jAdVBVCfq), dann über [GitHub](https://github.com/TRKS-Collective). Die Website ist [trks-collective.dev](https://trks-collective.dev).
 

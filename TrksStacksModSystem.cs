@@ -3,6 +3,7 @@ using TrksStacks.Feature;
 using TrksStacks.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace TrksStacks;
@@ -19,6 +20,7 @@ public class TrksStacksModSystem : ModSystem
     private SettingsFile? settings;
     private StackSizeServer? server;
     private StackSizeClient? client;
+    private ModCommands? commands;
     private UpdateCheck? updateCheck;
 
     // Late, so changes other mods make to stack sizes are already in place.
@@ -44,20 +46,26 @@ public class TrksStacksModSystem : ModSystem
     }
 
     private IEnumerable<KeyValuePair<string, string>> ConsoleNotes(string language)
-        => settings!.IsReadable ? [] : [new(ConsoleReport.Warning, PlayerText.In(language, "console-config", SettingsFile.FileName))];
+        => [.. settings!.IsReadable ? new KeyValuePair<string, string>[0] : [new(ConsoleReport.Warning, PlayerText.In(language, "console-config", SettingsFile.FileName))], .. commands?.ConsoleNotes(language) ?? []];
 
     private void StartCommands(ICoreServerAPI api, SettingsFile settings, StackSizeServer server)
     {
-        var admin = new StackSizeAdmin(api, server);
-        admin.Start();
-        SharedCommands.Add(api, StackSizeServer.Command, (_, _) => []);
-        SharedCommands.Add(api, StackSizeAdmin.Command, admin.Suggest);
+        commands = new ModCommands(api, Mod.Logger, HelpTopic);
+        commands.Add("open", "stacks")
+            .WithDescription(Lang.Get("trksstacks:command"))
+            .RequiresPrivilege(Privilege.chat)
+            .HandleWith(server.OnCommand);
 
-        bool canReload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, server.UpdateNotifications?.Set, () => server.Refresh(settings.Save)));
-        bool canDebug = DebugCommand.Register(api, Mod.Logger);
-        string[] commands = [StackSizeServer.Command, StackSizeAdmin.Command, .. canReload ? new[] { ReloadCommand.Command } : [], .. canDebug ? new[] { DebugCommand.Command } : []];
-        server.Commands = commands;
-        new CommandHelp(api, Mod.Info!, HelpTopic, commands).Start(Mod.Logger);
+        var admin = new StackSizeAdmin(api, server);
+        if (commands.AddAdmin(StackSizeAdmin.Area, admin.Suggest) is { } command)
+        {
+            admin.Register(command);
+            AdminCommands.ListSubcommands(command, StackSizeAdmin.Area, (language, name) => PlayerText.In(language, $"admin-{name}-description"));
+        }
+        ReloadCommand.Register(commands, language => settings.Reload(language, server.UpdateNotifications?.Set, () => server.Refresh(settings.Save)));
+        DebugCommand.Register(commands);
+        server.Commands = () => commands.Names;
+        new CommandHelp(commands, Mod.Info!).Start();
     }
 
     private void StartModList(ICoreServerAPI api, TrksStacksConfig config, StackSizeServer server)
@@ -94,7 +102,7 @@ public class TrksStacksConfig : StackSizeConfig
     /// <summary>Shows the list of TRKS mods with their versions and links in chat when an admin joins.</summary>
     public bool JoinMessage { get; set; } = true;
 
-    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the ModDB and shows them in the same message. Can be switched in the window and with /op-stacks updates.</summary>
+    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the ModDB and shows them in the same message. Can be switched in the window and with /op-trks stacks updates.</summary>
     public bool UpdateCheck { get; set; } = true;
 
     /// <summary>Shows the TRKS logo and the state of all TRKS mods in the console of a dedicated server. False in one TRKS mod switches it off for all.</summary>

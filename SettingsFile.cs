@@ -9,7 +9,7 @@ using Answer = (bool Success, string Text);
 
 namespace TrksStacks;
 
-/// <summary>Reads and writes trksstacks.json, at the start, for changes in game and again for "/reload stacks".</summary>
+/// <summary>Reads and writes trksstacks.json, at the start, for changes in game and again for "/op-trks reload stacks".</summary>
 public class SettingsFile
 {
     public const string FileName = "trksstacks.json";

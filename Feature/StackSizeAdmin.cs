@@ -12,12 +12,11 @@ using Answer = (bool Success, string Text);
 namespace TrksStacks.Feature;
 
 /// <summary>
-/// /op-stacks lets server admins do everything the window can, also from the server console and without the mod in their own game.
-/// All TRKS mods name their admin commands like this: /op- and the name of the feature.
+/// "/op-trks stacks" lets server admins do everything the window can, also from the server console and without the mod in their own game.
 /// </summary>
 public class StackSizeAdmin
 {
-    public const string Command = "op-stacks";
+    public const string Area = "stacks";
 
     private const string On = "on", Off = "off";
     private const int MaxListed = 30;
@@ -33,12 +32,11 @@ public class StackSizeAdmin
         this.server = server;
     }
 
-    public void Start()
+    /// <param name="command">Gets all subcommands. It has to be for admins only.</param>
+    public void Register(IChatCommand command)
     {
         var parsers = api.ChatCommands.Parsers;
-        var command = api.ChatCommands.Create(Command)
-            .WithDescription(PlayerText.In(Lang.CurrentLocale, "admin-description"))
-            .RequiresPrivilege(Privilege.controlserver);
+        command.WithDescription(PlayerText.In(Lang.CurrentLocale, "admin-description")).RequiresPrivilege(Privilege.controlserver);
 
         void Add(string name, ICommandArgumentParser[] arguments, System.Func<string, string, string[], Answer> action)
             => command.BeginSubCommand(name)

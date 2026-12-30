@@ -12,13 +12,13 @@ using Run = System.Func<Vintagestory.API.Server.IServerPlayer?, string, System.C
 namespace TrksStacks.Shared;
 
 /// <summary>
-/// "/op-debug" lets admins try things on demand that otherwise need a new version or other players. It is off until an admin types
-/// "/op-debug on", and off again after a restart. All TRKS mods share the command and add their own tests.
+/// "/op-trks debug" lets admins try things on demand that otherwise need a new version or other players. It is off until an admin types
+/// "/op-trks debug on", and off again after a restart. All TRKS mods share the command and add their own tests.
 /// A test only shows samples that are marked as such. It must never change or save anything of the world, the players or the settings.
 /// </summary>
 public static class DebugCommand
 {
-    public const string Command = "op-debug";
+    public const string Area = "debug";
 
     // Goes in front of every sample.
     public const string Mark = "[Test] ";
@@ -28,23 +28,16 @@ public static class DebugCommand
     // Every TRKS mod has its own copy of this class, so the shared values only use types of the game and of .NET.
     private const string TestsKey = "trks-debug", StateKey = "trks-debug-on";
 
-    /// <summary>Creates the command, or joins the one of another TRKS mod.</summary>
-    /// <returns>False if a mod of somebody else owns the command.</returns>
-    public static bool Register(ICoreServerAPI api, ILogger logger)
+    /// <returns>False if a mod of somebody else owns /op-trks.</returns>
+    public static bool Register(ModCommands commands)
     {
-        if (api.ChatCommands.Get(Command) != null)
-        {
-            if (SharedCommands.All(api).ContainsKey(Command)) return true;
-            logger.Warning("/{0} is not available for the TRKS mods, because another mod already uses it.", Command);
-            return false;
-        }
-
-        api.ChatCommands.Create(Command)
-            .WithDescription(PlayerText.In(Lang.CurrentLocale, "help-" + Command))
+        var api = commands.Api;
+        if (commands.AddAdmin(Area, (player, arguments) => arguments.Length > 0 ? [] : Words(api, player.LanguageCode)) is not { } command) return false;
+        command
+            .WithDescription(PlayerText.In(Lang.CurrentLocale, "help-op-" + Area))
             .RequiresPrivilege(Privilege.controlserver)
             .WithArgs(api.ChatCommands.Parsers.OptionalWord("test"))
-            .HandleWith(args => Handle(api, logger, args));
-        SharedCommands.Add(api, Command, (player, arguments) => arguments.Length > 0 ? [] : Words(api, player.LanguageCode));
+            .HandleWith(args => Handle(api, commands.Logger, args));
         return true;
     }
 
@@ -105,7 +98,7 @@ public static class DebugCommand
     private static string List(ICoreServerAPI api, string language)
     {
         var text = new StringBuilder();
-        foreach (var (name, test) in Tests(api)) text.Append($"/{Command} {name}: {test.Key(language)}\n");
+        foreach (var (name, test) in Tests(api)) text.Append($"/{AdminCommands.Command} {Area} {name}: {test.Key(language)}\n");
         return text.ToString().TrimEnd();
     }
 }

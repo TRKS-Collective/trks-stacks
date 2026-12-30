@@ -2,9 +2,11 @@
 
 ## 0.2.6
 
+- Changed: admin commands of all TRKS mods are now together under `/op-trks`. `/op-stacks` became `/op-trks stacks`, `/reload stacks` became `/op-trks reload stacks`. `/reload` still works for now and tells you the new name.
+- New: `/trks-stacks` lists the commands, and `/trks-stacks open` is the long form of `/stacks`. If another mod already uses `/stacks`, the long one still works.
 - New: start message in the console of a dedicated server. It shows the TRKS logo, every installed TRKS mod with its version and whether it runs, missing dependencies, the result of the update check, and links to our Discord, GitHub and website. All TRKS mods share one message. Consoles that cannot show the logo get a plain one.
 - New: a popup in the game when there is an update, with links to GitHub and the ModDB. It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs one of the TRKS mods in your own game.
-- New: test mode for admins. `/op-debug on` switches it on until the next restart, then `/op-debug popup`, `chat`, `console` and `check` show the popup and the messages on demand. Samples are marked and nothing is saved.
+- New: test mode for admins. `/op-trks debug on` switches it on until the next restart, then `/op-trks debug popup`, `chat`, `console` and `check` show the popup and the messages on demand. Samples are marked and nothing is saved.
 - New settings: `ConsoleReport`, `ConsoleLogo` and `UpdatePopup`. All three need a restart.
 - The window now opens with `Ctrl+Shift+L` instead of `Ctrl+K`, which another mod uses too. A key you chose yourself stays. `/stacks` works as before.
 - The key opens the window even if another mod uses the same one.
