@@ -7,11 +7,23 @@ using Vintagestory.API.Common;
 namespace TrksStacks.Shared;
 
 /// <summary>
-/// A coloured text with the TRKS logo for the server console. It is written past the logger, because that puts date and type in front and
-/// has no colours. The log file gets the same text without colours.
+/// A coloured text for the server console, with sections and the TRKS logo in a frame. It is written past the logger, because that puts date
+/// and type in front and has no colours. The log file gets the same text without colours.
+/// Use the characters in Symbols freely, consoles that cannot show them get simple ones.
 /// </summary>
 public class ConsoleText
 {
+    // The 16 console colours have no orange, dark yellow is the closest one.
+    public const ConsoleColor Orange = ConsoleColor.DarkYellow, Violet = ConsoleColor.Magenta, Cyan = ConsoleColor.Cyan;
+    public const ConsoleColor Main = ConsoleColor.White, Quiet = ConsoleColor.Gray;
+    public const ConsoleColor Good = ConsoleColor.Green, Warning = ConsoleColor.Yellow, Bad = ConsoleColor.Red;
+
+    public const string Check = "✓", Dot = "·";
+    private const string SectionMark = "◆";
+
+    /// <summary>Between the borders of the frame. Rules are as wide as the whole frame.</summary>
+    private const int FrameWidth = 70;
+
     private const string FullLogo =
         """
         ████████╗██████╗ ██╗  ██╗███████╗
@@ -20,10 +32,6 @@ public class ConsoleText
            ██║   ██╔══██╗██╔═██╗ ╚════██║
            ██║   ██║  ██║██║  ██╗███████║
            ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
-
-           C O L L E C T I V E
-           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-           DEVELOPMENT  •  MODDING  •  CREATION
         """;
 
     // The same for consoles that cannot show the characters above.
@@ -34,40 +42,60 @@ public class ConsoleText
           | | | |_) | ' /\___ \
           | | |  _ <| . \ ___) |
           |_| |_| \_\_|\_\____/
-
-           C O L L E C T I V E
-           -----------------------------
-           DEVELOPMENT  |  MODDING  |  CREATION
         """;
 
-    private static readonly ConsoleColor[] LogoColors = [ConsoleColor.Yellow, ConsoleColor.Magenta, ConsoleColor.Cyan];
-
-    private readonly List<List<(string Text, ConsoleColor? Color)>> lines = new();
-
-    public ConsoleText Line()
+    // Every special character that this class or its callers use, and what plain consoles show.
+    private static readonly Dictionary<char, char> Symbols = new()
     {
-        lines.Add(new());
-        return this;
-    }
+        ['╔'] = '+', ['╗'] = '+', ['╚'] = '+', ['╝'] = '+', ['═'] = '=', ['║'] = '|', ['─'] = '-', ['█'] = '#',
+        ['◆'] = '#', ['✓'] = '+', ['•'] = '|', ['·'] = '-'
+    };
+
+    private static readonly ConsoleColor[] LogoColors = [ConsoleColor.Yellow, Violet, Cyan];
+
+    private enum Kind { Text, Framed, FrameTop, FrameBottom, Rule, DoubleRule }
+
+    private sealed record TextLine(Kind Kind, List<(string Text, ConsoleColor? Color)> Parts);
+
+    private readonly List<TextLine> lines = new();
+    private bool hasBanner;
+
+    public ConsoleText Line() => AddLine(Kind.Text);
 
     /// <summary>Adds to the last line.</summary>
     public ConsoleText Add(string text, ConsoleColor? color = null)
     {
-        lines[^1].Add((text, color));
+        lines[^1].Parts.Add((text, color));
         return this;
     }
+
+    /// <summary>The logo in its frame goes above all lines.</summary>
+    public ConsoleText Banner()
+    {
+        hasBanner = true;
+        return this;
+    }
+
+    /// <summary>An empty line if something is above, the heading and a rule below.</summary>
+    public ConsoleText Section(string heading) => (hasBanner || lines.Count > 0 ? Line() : this).Line().Add($" {SectionMark} {heading}", Orange).Rule();
+
+    public ConsoleText Rule(bool isDouble = false) => AddLine(isDouble ? Kind.DoubleRule : Kind.Rule);
+
+    /// <summary>A line with two texts at the left and right end of the rules.</summary>
+    public ConsoleText Ends(string left, ConsoleColor leftColor, string right, ConsoleColor rightColor)
+        => Line().Add($"   {left}".PadRight(Math.Max(left.Length + 5, FrameWidth + 3 - right.Length)), leftColor).Add(right, rightColor);
 
     /// <param name="logo">"full", "plain" or "off". Anything else takes the full logo if the console can show it.</param>
     public void Print(ILogger logger, string? logo)
     {
         // This type goes into server-main.log, but not into the console.
-        logger.StoryEvent("{0}", "TRKS-Collective\n" + Plain(logo switch { "off" => "", "plain" => PlainLogo, _ => FullLogo }));
+        logger.StoryEvent("{0}", "TRKS-Collective\n" + string.Join('\n', Build(logo, logo == "plain", int.MaxValue).Select(line => string.Concat(line.Select(part => part.Text)))));
 
         Encoding? original = null;
         try
         {
-            if (logo is not ("off" or "plain") && !CanShow(FullLogo) && !TryUseUtf8(force: logo == "full", out original) && logo != "full") logo = "plain";
-            Write(logo switch { "off" => "", "plain" => PlainLogo, _ => FullLogo });
+            bool isPlain = logo == "plain" || !CanShowSymbols() && !TryUseUtf8(force: logo == "full", out original) && logo != "full";
+            Write(Build(logo, isPlain, WindowWidth()));
         }
         catch (Exception e)
         {
@@ -80,9 +108,16 @@ public class ConsoleText
         }
     }
 
-    private static bool CanShow(string text)
+    private ConsoleText AddLine(Kind kind)
+    {
+        lines.Add(new(kind, new()));
+        return this;
+    }
+
+    private static bool CanShowSymbols()
     {
         var encoding = Console.OutputEncoding;
+        string text = string.Concat(Symbols.Keys);
         return encoding.GetString(encoding.GetBytes(text)) == text;
     }
 
@@ -101,7 +136,63 @@ public class ConsoleText
         return true;
     }
 
-    private void Write(string logo)
+    /// <summary>Hosting panels and services often do not say how wide they are. Then there is no limit.</summary>
+    private static int WindowWidth()
+    {
+        try
+        {
+            return Console.IsOutputRedirected || Console.WindowWidth <= 0 ? int.MaxValue : Console.WindowWidth;
+        }
+        catch (Exception)
+        {
+            return int.MaxValue;
+        }
+    }
+
+    private static List<TextLine> BannerLines(string logo)
+    {
+        var banner = new List<TextLine>();
+        void Add(string text, ConsoleColor color) => banner.Add(new(Kind.Framed, [(text == "" ? "" : "   " + text, color)]));
+
+        string[] letters = logo.ReplaceLineEndings("\n").Split('\n');
+        banner.Add(new(Kind.FrameTop, []));
+        Add("", Quiet);
+        // The letters go through the colours of the logo from top to bottom.
+        for (int i = 0; i < letters.Length; i++) Add(letters[i], LogoColors[i * LogoColors.Length / letters.Length]);
+        Add("", Quiet);
+        Add("C O L L E C T I V E", Main);
+        Add("DEVELOPMENT  •  MODDING  •  CREATION", Quiet);
+        Add("", Quiet);
+        Add("VINTAGE STORY  /  SERVER MOD ECOSYSTEM", Quiet);
+        banner.Add(new(Kind.FrameBottom, []));
+        return banner;
+    }
+
+    /// <summary>All lines as they appear. A window that is too narrow for the frame gets the logo without it and shorter rules.</summary>
+    private IEnumerable<List<(string Text, ConsoleColor? Color)>> Build(string? logo, bool isPlain, int width)
+    {
+        var all = hasBanner && logo != "off" ? BannerLines(isPlain ? PlainLogo : FullLogo).Concat(lines) : lines;
+
+        // Some consoles start a new line when the last column is used.
+        bool hasFrame = width > FrameWidth + 3;
+        int ruleWidth = Math.Min(FrameWidth + 2, Math.Max(width - 2, 1));
+        foreach (var (kind, parts) in all)
+        {
+            if (kind is Kind.FrameTop or Kind.FrameBottom && !hasFrame) continue;
+            List<(string Text, ConsoleColor? Color)> line = kind switch
+            {
+                Kind.FrameTop => [($" ╔{new string('═', FrameWidth)}╗", Orange)],
+                Kind.FrameBottom => [($" ╚{new string('═', FrameWidth)}╝", Orange)],
+                Kind.Framed when hasFrame => [(" ║", Orange), .. parts, (new string(' ', FrameWidth - parts.Sum(part => part.Text.Length)) + "║", Orange)],
+                Kind.Rule => [(" " + new string('─', ruleWidth), ConsoleColor.DarkGray)],
+                Kind.DoubleRule => [(" " + new string('═', ruleWidth), Orange)],
+                _ => parts
+            };
+            yield return isPlain ? line.Select(part => (string.Concat(part.Text.Select(letter => Symbols.GetValueOrDefault(letter, letter))), part.Color)).ToList() : line;
+        }
+    }
+
+    private static void Write(IEnumerable<List<(string Text, ConsoleColor? Color)>> lines)
     {
         // The console is locked by this object, so no line of another thread gets in between.
         lock (Console.Out)
@@ -109,18 +200,14 @@ public class ConsoleText
             try
             {
                 Console.WriteLine();
-                string[] logoLines = SplitLines(logo);
-                int letters = Array.IndexOf(logoLines, "");
-                for (int i = 0; i < logoLines.Length; i++)
-                {
-                    // The letters go through the colours of the logo from top to bottom.
-                    Write(logoLines[i], i < letters ? LogoColors[i * LogoColors.Length / letters] : i == letters + 1 ? ConsoleColor.White : ConsoleColor.Gray);
-                    Console.WriteLine();
-                }
-                if (logo != "") Console.WriteLine();
                 foreach (var line in lines)
                 {
-                    foreach (var (text, color) in line) Write(text, color);
+                    foreach (var (text, color) in line)
+                    {
+                        if (color == null) Console.ResetColor();
+                        else Console.ForegroundColor = color.Value;
+                        Console.Write(text);
+                    }
                     Console.WriteLine();
                 }
                 Console.WriteLine();
@@ -131,15 +218,4 @@ public class ConsoleText
             }
         }
     }
-
-    private static void Write(string text, ConsoleColor? color)
-    {
-        if (color == null) Console.ResetColor();
-        else Console.ForegroundColor = color.Value;
-        Console.Write(text);
-    }
-
-    private string Plain(string logo) => string.Join('\n', SplitLines(logo).Append("").Concat(lines.Select(line => string.Concat(line.Select(part => part.Text)))));
-
-    private static string[] SplitLines(string text) => text == "" ? [] : text.ReplaceLineEndings("\n").Split('\n');
 }
