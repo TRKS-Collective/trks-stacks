@@ -25,7 +25,7 @@ public class AvailableUpdate
 /// Coloured chat message with all TRKS mods when an admin joins: version and links to GitHub and the ModDB.
 /// If an update is available, the links lead directly to the download of the new version.
 /// Published TRKS mods that are not installed are listed below. Admins also get a line when an update appears while they play.
-/// Independent of the other features: copy this file, UpdateCheck.cs and assets/trks into any TRKS mod.
+/// Independent of the other features: copy this file, UpdateCheck.cs, UpdateNews.cs, DebugCommand.cs and assets/trks into any TRKS mod.
 /// The mods share a list of plain strings, so they need no reference to each other and only one message appears.
 /// </summary>
 public class ActiveModsMessage
@@ -50,7 +50,8 @@ public class ActiveModsMessage
         mods.Add(new[] { mod.ModID!, mod.Name!, mod.Version!, "", gitHubLink, modDbLink, "", "" });
         if (mods.Count > 1) return; // The first mod already sends the message for everyone.
 
-        api.Event.PlayerNowPlaying += player => SendToAdmin(player, DescribeAll(player.LanguageCode));
+        api.Event.PlayerNowPlaying += player => SendToAdmin(player, DescribeAll(mods, player.LanguageCode));
+        DebugCommand.Add(api, "chat", "debug-chat", ShowSample);
     }
 
     /// <summary>Updates that the shared check has found until now, whichever TRKS mod runs it.</summary>
@@ -100,7 +101,25 @@ public class ActiveModsMessage
 
     private static List<string[]> SharedList(ICoreServerAPI api) => ObjectCacheUtil.GetOrCreate(api, SharedListKey, () => new List<string[]>());
 
-    private string DescribeAll(string language)
+    private (bool Success, string Text) ShowSample(IServerPlayer? asking, string language)
+    {
+        var receivers = DebugCommand.Receivers(api, asking);
+        if (receivers.Count == 0) return (false, PlayerText.In(language, "debug-nobody"));
+
+        // Copies, so the invented versions stay out of the shared list.
+        var samples = mods.Where(IsInstalled).Select(mod => (string[])mod.Clone()).ToList();
+        foreach (var update in UpdateNews.Samples(api))
+        {
+            if (samples.Find(mod => mod[ModId] == update.ModId) is not { } mod) continue;
+            mod[NewestVersion] = update.Newest;
+            mod[GitHubDownload] = mod[GitHubLink];
+            mod[ModDbDownload] = "";
+        }
+        foreach (var player in receivers) SendToAdmin(player, DebugCommand.Mark + DescribeAll(samples, player.LanguageCode));
+        return (true, PlayerText.In(language, "debug-chat-done", string.Join(", ", receivers.Select(player => player.PlayerName))));
+    }
+
+    private static string DescribeAll(List<string[]> mods, string language)
     {
         var text = new StringBuilder($"{Colored(Orange, "<strong>TRKS Mods:</strong>")}{Colored(Cyan, " " + Text(language, "active"))}");
         foreach (var mod in mods.Where(IsInstalled)) text.Append("\r\n").Append(Describe(mod, language));

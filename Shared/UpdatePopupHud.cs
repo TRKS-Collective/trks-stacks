@@ -18,8 +18,9 @@ public class UpdatePopupHud : HudElement
 
     private readonly Action onSeen;
     private long timer;
+    private bool isTest;
 
-    /// <param name="onSeen">Runs when the popup closes, by the player or by itself.</param>
+    /// <param name="onSeen">Runs when the popup closes, by the player or by itself. Not after a test.</param>
     public UpdatePopupHud(ICoreClientAPI capi, Action onSeen) : base(capi)
     {
         this.onSeen = onSeen;
@@ -30,8 +31,9 @@ public class UpdatePopupHud : HudElement
     public override bool ShouldReceiveKeyboardEvents() => false;
 
     /// <summary>Shows these updates, also in place of older ones.</summary>
-    public void Show(List<AvailableUpdate> updates)
+    public void Show(List<AvailableUpdate> updates, bool test)
     {
+        isTest = test;
         Compose(updates);
         capi.Event.UnregisterCallback(timer);
         timer = capi.Event.RegisterCallback(_ => TryClose(), VisibleMs);
@@ -42,7 +44,7 @@ public class UpdatePopupHud : HudElement
     {
         base.OnGuiClosed();
         capi.Event.UnregisterCallback(timer);
-        onSeen();
+        if (!isTest) onSeen();
     }
 
     private static string Text(string key, params object[] args) => PlayerText.In(Lang.CurrentLocale, "popup-" + key, args);
@@ -62,7 +64,7 @@ public class UpdatePopupHud : HudElement
         SingleComposer?.Dispose();
         SingleComposer = capi.Gui.CreateCompo("trks-updatepopup", window)
             .AddGameOverlay(ElementBounds.Fixed(0, 0, Width, height), GuiStyle.DialogStrongBgColor)
-            .AddRichtext(Colored(Orange, $"<strong>{Text(updates.Count == 1 ? "title" : "title-many")}</strong>"), CairoFont.WhiteSmallishText(), ElementBounds.Fixed(Padding, Padding, inner, 26))
+            .AddRichtext(Colored(Orange, $"<strong>{(isTest ? DebugCommand.Mark : "")}{Text(updates.Count == 1 ? "title" : "title-many")}</strong>"), CairoFont.WhiteSmallishText(), ElementBounds.Fixed(Padding, Padding, inner, 26))
             .AddRichtext(content, font, ElementBounds.Fixed(Padding, listY, inner, listHeight))
             .AddStaticText(Text("mouse", MouseKey()), CairoFont.WhiteDetailText(), ElementBounds.Fixed(Padding, bottom + 5, inner - buttonWidth - 8, buttonHeight))
             .AddSmallButton(Text("close"), TryClose, ElementBounds.Fixed(Width - Padding - buttonWidth, bottom, buttonWidth, buttonHeight))

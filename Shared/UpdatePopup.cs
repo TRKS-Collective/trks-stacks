@@ -19,6 +19,9 @@ public class UpdatePopupReady
 public class UpdatePopupContent
 {
     [ProtoMember(1)] public List<AvailableUpdate> Updates { get; set; } = new();
+
+    /// <summary>The updates are invented. The popup says so, and the player still sees real ones later.</summary>
+    [ProtoMember(2)] public bool IsTest { get; set; }
 }
 
 /// <summary>Client to server: the player had the popup on the screen.</summary>
@@ -30,7 +33,7 @@ public class UpdatePopupSeen
 /// <summary>
 /// Shows admins, or all players if the settings say so, a popup when there are new versions of TRKS mods, once per version. All TRKS mods share one popup, the first one that starts
 /// takes care of it. Players without a TRKS mod in their own game only have the chat message.
-/// To use it in another TRKS mod: copy this file, UpdatePopupHud.cs, UpdateNews.cs and the texts "popup-...".
+/// To use it in another TRKS mod: copy this file, UpdatePopupHud.cs, UpdateNews.cs, DebugCommand.cs and the texts "popup-...".
 /// </summary>
 public class UpdatePopup
 {
@@ -64,6 +67,7 @@ public class UpdatePopup
         {
             foreach (var player in api.World.AllOnlinePlayers.OfType<IServerPlayer>().Where(player => ready.Contains(player.PlayerUID))) Offer(player);
         }).Start();
+        DebugCommand.Add(api, "popup", "debug-popup", ShowSample);
     }
 
     /// <summary>Server part. Call it in StartServerSide.</summary>
@@ -88,12 +92,23 @@ public class UpdatePopup
         channel.SetMessageHandler<UpdatePopupContent>(message =>
         {
             popup ??= new UpdatePopupHud(api, () => channel.SendPacket(new UpdatePopupSeen()));
-            popup.Show(message.Updates);
+            popup.Show(message.Updates, message.IsTest);
         });
         api.Event.LevelFinalize += () =>
         {
             if (channel.Connected) channel.SendPacket(new UpdatePopupReady());
         };
+    }
+
+    private (bool Success, string Text) ShowSample(IServerPlayer? asking, string language)
+    {
+        var receivers = DebugCommand.Receivers(api, asking).Where(player => ready.Contains(player.PlayerUID)).ToList();
+        if (receivers.Count == 0) return (false, PlayerText.In(language, asking != null ? "debug-popup-nomod" : "debug-nobody-mod"));
+
+        var content = new UpdatePopupContent { Updates = UpdateNews.Samples(api), IsTest = true };
+        foreach (var player in receivers) channel.SendPacket(content, player);
+        string text = PlayerText.In(language, "debug-popup-done", string.Join(", ", receivers.Select(player => player.PlayerName)));
+        return (true, Audience(api) == "off" ? $"{text} {PlayerText.In(language, "debug-popup-off")}" : text);
     }
 
     private void Offer(IServerPlayer player)

@@ -54,7 +54,8 @@ public class TrksStacksModSystem : ModSystem
         SharedCommands.Add(api, StackSizeAdmin.Command, admin.Suggest);
 
         bool canReload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, server.UpdateNotifications?.Set, () => server.Refresh(settings.Save)));
-        string[] commands = [StackSizeServer.Command, StackSizeAdmin.Command, .. canReload ? new[] { ReloadCommand.Command } : []];
+        bool canDebug = DebugCommand.Register(api, Mod.Logger);
+        string[] commands = [StackSizeServer.Command, StackSizeAdmin.Command, .. canReload ? new[] { ReloadCommand.Command } : [], .. canDebug ? new[] { DebugCommand.Command } : []];
         server.Commands = commands;
         new CommandHelp(api, Mod.Info!, HelpTopic, commands).Start(Mod.Logger);
     }

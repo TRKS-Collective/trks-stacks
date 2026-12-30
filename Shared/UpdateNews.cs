@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Vintagestory.API.Server;
 
 namespace TrksStacks.Shared;
@@ -32,6 +33,23 @@ public class UpdateNews
     }
 
     public static bool IsRunning(ICoreServerAPI api) => api.ObjectCache.ContainsKey(UpdateCheck.SharedKey);
+
+    /// <summary>An invented new version of every installed TRKS mod, for the tests of /op-debug. The links lead to real pages.</summary>
+    public static List<AvailableUpdate> Samples(ICoreServerAPI api) => api.ModLoader.Mods
+        .Where(mod => mod.Info!.ModID!.StartsWith("trks", StringComparison.Ordinal))
+        .OrderBy(mod => mod.Info!.Name)
+        .Select(mod => new AvailableUpdate
+        {
+            ModId = mod.Info!.ModID!,
+            Name = mod.Info!.Name!,
+            Installed = mod.Info!.Version!,
+            Newest = NextVersion(mod.Info!.Version!),
+            GitHubDownload = "https://github.com/TRKS-Collective"
+        }).ToList();
+
+    // "0.6.2" becomes "0.6.3".
+    private static string NextVersion(string version)
+        => Regex.Replace(version, @"^(\d+\.\d+\.)(\d{1,8}).*$", match => match.Groups[1].Value + (int.Parse(match.Groups[2].Value) + 1));
 
     public void Start()
     {

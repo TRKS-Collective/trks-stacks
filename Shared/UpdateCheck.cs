@@ -35,7 +35,13 @@ public sealed class UpdateCheck : IDisposable
     /// <summary>In the object cache while a check of any TRKS mod runs.</summary>
     public const string SharedKey = "trks-update-check";
 
+    // Asks the running check to look right away. Gets what to do with the result and returns false if that is not possible yet.
+    private const string AskKey = "trks-update-now";
+
     private static readonly TimeSpan Interval = TimeSpan.FromHours(1);
+
+    // GitHub only answers a limited number of questions per hour.
+    private const int MinAskIntervalMs = 60_000;
 
     // The patterns also keep any markup out of the chat, because these texts come from outside.
     private static readonly Regex VersionPattern = new(@"^v?(\d{1,5}\.\d{1,5}\.\d{1,5}(-(dev|pre|rc)\.\d{1,5})?)\z", RegexOptions.CultureInvariant);
@@ -48,6 +54,9 @@ public sealed class UpdateCheck : IDisposable
     private readonly ICoreServerAPI api;
     private readonly ILogger logger;
     private readonly Action<List<PublishedMod>> onResult;
+    private readonly SemaphoreSlim wake = new(0);
+    private readonly List<Action<bool>> waiting = new(); // only used on the main thread
+    private long? lastAskMs;
     private CancellationTokenSource? stop;
 
     /// <param name="onResult">Runs on the main thread.</param>
@@ -56,6 +65,7 @@ public sealed class UpdateCheck : IDisposable
         this.api = api;
         this.logger = logger;
         this.onResult = onResult;
+        DebugCommand.Add(api, "check", "debug-check", (player, language) => CheckNow(api, player, language));
     }
 
     /// <summary>False if the last check failed. Null before the first one is done, or if an older TRKS mod runs it.</summary>
@@ -67,6 +77,7 @@ public sealed class UpdateCheck : IDisposable
         if (stop != null || !api.ObjectCache.TryAdd(SharedKey, true)) return;
         stop = new CancellationTokenSource();
         var token = stop.Token;
+        api.ObjectCache[AskKey] = (System.Func<Action<bool>, bool>)Ask;
         Task.Run(() => Run(token));
     }
 
@@ -76,12 +87,46 @@ public sealed class UpdateCheck : IDisposable
         if (stop == null) return false;
         stop.Cancel();
         stop = null;
+        waiting.Clear();
+        api.ObjectCache.Remove(AskKey);
         api.ObjectCache.Remove(SharedKey);
         api.ObjectCache.Remove(ResultKey);
         return true;
     }
 
     public void Dispose() => Stop();
+
+    private bool Ask(Action<bool> onDone)
+    {
+        long now = api.World.ElapsedMilliseconds;
+        if (now - lastAskMs < MinAskIntervalMs) return false;
+        lastAskMs = now;
+        waiting.Add(onDone);
+        wake.Release();
+        return true;
+    }
+
+    /// <summary>A real check for /op-debug, whichever TRKS mod runs it.</summary>
+    private static (bool Success, string Text) CheckNow(ICoreServerAPI api, IServerPlayer? player, string language)
+    {
+        string Text(string key, params object[] args) => PlayerText.In(language, key, args);
+        void Tell(string text)
+        {
+            if (player == null) api.Logger.Notification("{0}", text);
+            else if (player.ConnectionState == EnumClientState.Playing) player.SendMessage(GlobalConstants.GeneralChatGroup, text, EnumChatType.Notification);
+        }
+
+        if (!api.ObjectCache.ContainsKey(SharedKey)) return (false, Text("debug-check-off"));
+        if (!api.ObjectCache.TryGetValue(AskKey, out object? value) || value is not System.Func<Action<bool>, bool> ask) return (false, Text("debug-check-old"));
+        bool isAsked = ask(success =>
+        {
+            var updates = ActiveModsMessage.FindUpdates(api);
+            foreach (var update in updates) Tell(Text("console-update", update.Name, update.Installed, update.Newest, update.GitHubDownload));
+            if (!success) Tell(Text("console-updates-failed"));
+            else if (updates.Count == 0) Tell(Text("console-updates-none"));
+        });
+        return isAsked ? (true, Text("debug-check-done")) : (false, Text("debug-check-wait"));
+    }
 
     private async Task Run(CancellationToken token)
     {
@@ -92,7 +137,7 @@ public sealed class UpdateCheck : IDisposable
             while (true)
             {
                 await CheckOnce(http, token);
-                await Task.Delay(Interval, token);
+                await wake.WaitAsync(Interval, token);
             }
         }
         catch (OperationCanceledException)
@@ -133,6 +178,8 @@ public sealed class UpdateCheck : IDisposable
             if (token.IsCancellationRequested) return;
             onResult(mods);
             api.ObjectCache[ResultKey] = success;
+            waiting.ForEach(onDone => onDone(success));
+            waiting.Clear();
         }, SharedKey);
     }
 

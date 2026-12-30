@@ -14,8 +14,8 @@ namespace TrksStacks.Shared;
 
 /// <summary>
 /// The start message of all TRKS mods in the console of a dedicated server: logo, every installed TRKS mod with its state, missing
-/// dependencies, and the result of the update check as soon as it is there. Single player never shows it.
-/// To use it in another TRKS mod: copy this file, ConsoleText.cs, UpdateNews.cs and the texts "console-...".
+/// dependencies, the result of the update check as soon as it is there, and where to reach us. Single player never shows it.
+/// To use it in another TRKS mod: copy this file, ConsoleText.cs, UpdateNews.cs, DebugCommand.cs and the texts "console-...".
 /// The mods share plain .NET types, so they need no reference to each other. The newest copy of this class on the server prints for all.
 /// </summary>
 public class ConsoleReport
@@ -33,10 +33,19 @@ public class ConsoleReport
     private const string IdPrefix = "trks", Author = "TRKS-Collective";
     private static readonly string[] OlderMods = ["afkmod"];
 
+    // Below the message. The first one is the best way to reach us.
+    private static readonly (string Name, string Address)[] Links =
+    [
+        ("Discord", "https://discord.gg/jAdVBVCfq"),
+        ("GitHub", "https://github.com/TRKS-Collective"),
+        ("Website", "https://trks-collective.dev")
+    ];
+
     private readonly ICoreServerAPI api;
     private readonly ILogger logger;
     private readonly Dictionary<string, Notes> notes;
     private readonly Dictionary<string, string> settings;
+    private UpdateNews? news;
 
     private sealed record ModFile(string FileName, string Id, string Name, string Version, List<ModDependency> Dependencies);
 
@@ -61,7 +70,15 @@ public class ConsoleReport
         if (printers.Count > 1) return;
 
         // All mods have started then, whatever the order was.
-        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => printers.MaxBy(printer => printer.Key).Value());
+        void PrintNewest() => printers.MaxBy(printer => printer.Key).Value();
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, PrintNewest);
+        DebugCommand.Add(api, "console", "debug-console", (_, language) =>
+        {
+            if (settings.GetValueOrDefault(ReportSetting) == "off") return (false, PlayerText.In(language, "debug-console-off"));
+            PrintNewest();
+            foreach (var update in UpdateNews.Samples(api)) api.Logger.Notification("{0}{1}", DebugCommand.Mark, Describe(update));
+            return (true, PlayerText.In(language, "debug-console-done"));
+        });
     }
 
     private static string Text(string key, params object[] args) => PlayerText.In(Lang.CurrentLocale, "console-" + key, args);
@@ -74,14 +91,32 @@ public class ConsoleReport
             var text = new ConsoleText();
             AddMods(text);
             text.Line().Add("   ").Add(Text("updates") + " ", ConsoleColor.Yellow).Add(Text(UpdateNews.IsRunning(api) ? "updates-running" : "updates-off"));
+            AddLinks(text);
             text.Print(api.Logger, settings.GetValueOrDefault(LogoSetting));
-            if (UpdateNews.IsRunning(api)) new UpdateNews(api, PrintUpdates, PrintFirstResult).Start();
+
+            if (!UpdateNews.IsRunning(api)) return;
+            if (news != null)
+            {
+                // A test prints the message again. The check goes on by itself, so only repeat what is known.
+                if (UpdateCheck.LastResult(api) is { } success) PrintFirstResult(success, ActiveModsMessage.FindUpdates(api));
+                return;
+            }
+            news = new UpdateNews(api, PrintUpdates, PrintFirstResult);
+            news.Start();
         }
         catch (Exception e)
         {
             // It is only a message. The server must start in any case.
             logger.Warning("Could not show the start message: {0}", e.Message);
         }
+    }
+
+    private static void AddLinks(ConsoleText text)
+    {
+        text.Line();
+        text.Line().Add("   ").Add(Text("credits", Author), ConsoleColor.White);
+        int width = Links.Max(link => link.Name.Length);
+        foreach (var (name, address) in Links) text.Line().Add($"   {name.PadRight(width)}  ", ConsoleColor.Magenta).Add(address, ConsoleColor.Cyan);
     }
 
     private void AddMods(ConsoleText text)
@@ -139,8 +174,11 @@ public class ConsoleReport
     // As ordinary log lines, because the server is already running and other lines are around them.
     private void PrintUpdates(List<AvailableUpdate> updates)
     {
-        foreach (var update in updates) api.Logger.Notification("{0}", Text("update", update.Name, update.Installed, update.Newest, update.GitHubDownload != "" ? update.GitHubDownload : update.ModDbLink));
+        foreach (var update in updates) api.Logger.Notification("{0}", Describe(update));
     }
+
+    private static string Describe(AvailableUpdate update)
+        => Text("update", update.Name, update.Installed, update.Newest, update.GitHubDownload != "" ? update.GitHubDownload : update.ModDbLink);
 
     private static bool IsOurs(string modId, IEnumerable<string>? authors)
         => modId.StartsWith(IdPrefix, StringComparison.Ordinal) || OlderMods.Contains(modId) || authors?.Contains(Author) == true;
