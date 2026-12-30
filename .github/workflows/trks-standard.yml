@@ -1,0 +1,12 @@
+name: TRKS Standard
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standard:
+    uses: TRKS-Collective/.github/.github/workflows/trks-standard-check.yml@main
