@@ -1,4 +1,4 @@
-> **Ab 0.2.6:** `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` und die Befehle mit Punkt. In 0.2.4 gibt es nur `/stacks`.
+> **Ab 0.3.0:** `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` und die Befehle mit Punkt. In 0.2.4 gibt es nur `/stacks`.
 
 | Befehl | Für wen | Was er macht |
 |---|---|---|

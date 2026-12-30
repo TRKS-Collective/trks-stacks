@@ -1,6 +1,6 @@
 ## Which version does this wiki describe?
 
-Version **0.2.6**. The newest public download is **0.2.4**. New in 0.2.6, so not in 0.2.4 yet:
+Version **0.3.0**. The newest public download is **0.2.4**. New in 0.3.0, so not in 0.2.4 yet:
 
 - The window opens with `Ctrl+Shift+L` instead of `Ctrl+K`
 - `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` and commands with a dot
@@ -17,14 +17,14 @@ When an admin joins, a coloured list shows the installed TRKS mods with version,
 
 ```
 TRKS Mods: installed & active
-» TRKS Stacks v0.2.6 (up to date) (GitHub) (ModDB)
+» TRKS Stacks v0.3.0 (up to date) (GitHub) (ModDB)
 ```
 
 For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window or with `/op-trks stacks updates off`, without a restart. The whole message can be turned off in the settings.
 
 The message, the window and the answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.
 
-From 0.2.6 on there are two more places:
+From 0.3.0 on there are two more places:
 
 - **Popup in the game:** It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs one of the TRKS mods in your own game.
 - **Start message:** The console of a dedicated server shows all TRKS mods with their versions, missing dependencies and the result of the update check.
@@ -33,7 +33,7 @@ You can change all of this under [Settings](Settings).
 
 ## Test mode
 
-From 0.2.6 on.
+From 0.3.0 on.
 
 With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode.
 

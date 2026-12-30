@@ -12,7 +12,7 @@ Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich 
 
 ## Beispiele
 
-Diese Befehle gehen im Chat und in der Server-Konsole, ab 0.2.6.
+Diese Befehle gehen im Chat und in der Server-Konsole, ab 0.3.0.
 
 | Ziel | Befehl |
 |---|---|

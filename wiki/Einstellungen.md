@@ -1,4 +1,4 @@
-> **Ab 0.2.6:** `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`. Auch `/op-trks reload stacks` ist neu. In 0.2.4 gelten Änderungen in der Datei nach einem Neustart.
+> **Ab 0.3.0:** `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`. Auch `/op-trks reload stacks` ist neu. In 0.2.4 gelten Änderungen in der Datei nach einem Neustart.
 
 Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung in der Datei gibst du `/op-trks reload stacks` ein. Nur `JoinMessage`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart. Hat die Datei einen Fehler, gelten die alten Einstellungen weiter und die Antwort sagt, was nicht stimmt.
 

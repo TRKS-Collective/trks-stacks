@@ -6,7 +6,7 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksstacks</OutputPath>
-    <Version>0.2.6</Version>
+    <Version>0.3.0</Version>
     <!-- The game cannot load a second dll with the same name. With the version in it, an update works without a restart of the game. -->
     <AssemblyName>TrksStacks-$(Version)</AssemblyName>
   </PropertyGroup>
