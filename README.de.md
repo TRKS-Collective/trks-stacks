@@ -96,7 +96,7 @@ TRKS Mods: installiert & aktiv
 
 Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** oder mit `/op-trks stacks updates off` ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
 
-Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
+Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch und Englisch sind dabei, Texte ohne Übersetzung erscheinen auf Englisch.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
@@ -194,6 +194,10 @@ dotnet build -c Release
 ```
 
 Die fertige Zip liegt danach in `Releases/`.
+
+## <img src="docs/icons/translate.svg" width="24" height="24" align="top" alt=""> Sprachen
+
+Die Mod gibt es auf Deutsch und Englisch. Du kannst eine [weitere Sprache anfragen](https://github.com/TRKS-Collective/trks-stacks/issues/new/choose) oder [selbst übersetzen](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.de.md), ganz ohne Programmieren. Die Texte liegen in [`assets/trksstacks/lang`](https://github.com/TRKS-Collective/trks-stacks/tree/main/assets/trksstacks/lang).
 
 ## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Kontakt
 

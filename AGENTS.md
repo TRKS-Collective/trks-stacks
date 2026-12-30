@@ -51,12 +51,23 @@ Jeder Push erscheint auf unserem Discord. Sammle kleine Änderungen und schreib 
 
 - Code und Kommentare sind auf Englisch.
 - Alle sichtbaren Texte gibt es auf Deutsch und Englisch, mit denselben Schlüsseln in `de.json` und `en.json`.
+- Weitere Sprachen sind Übersetzungen und dürfen unvollständig sein, siehe unten.
 - Befehle gibt es nur auf Englisch, zum Beispiel `/guild`.
 - Jeder Befehl gehört zum Hauptbefehl der Mod, zum Beispiel `/trks-essentials home`, und hat dazu einen Kurzbefehl, zum Beispiel `/home`. Beides legt `ModCommands` an. Es prüft auch, ob eine andere Mod den kurzen Namen schon hat. Dann fehlt nur dieser Kurzbefehl.
 - Admin-Befehle liegen unter `/op-trks {mod}`, zum Beispiel `/op-trks guilds list`.
 - Befehle nie direkt mit `api.ChatCommands.Create` anlegen.
 - Beschreibungen sagen klar, ob etwas auf dem Server, beim Spieler oder auf beiden Seiten läuft.
 - Kontakt läuft zuerst über [Discord](https://discord.gg/jAdVBVCfq), dann über [GitHub](https://github.com/TRKS-Collective). Die Website ist [trks-collective.dev](https://trks-collective.dev).
+
+### Übersetzungen
+
+Spieler können Sprachen anfragen oder selbst übersetzen. Die Anleitung für sie ist [TRANSLATING.md](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.md), das Formular öffnet sich bei jeder Mod unter „New issue“.
+
+- Die Datei heißt nach dem Kürzel des Spiels, zum Beispiel `ru.json` oder `pt-br.json`. Andere Namen wie `russian.json` lädt das Spiel nicht.
+- Fehlt ein Text, zeigt das Spiel ihn auf Englisch. Deshalb keine englischen Texte als Platzhalter in eine Übersetzung schreiben.
+- Ändert sich der Sinn eines englischen Textes, lösche den Schlüssel in allen Übersetzungen, die du nicht selbst anpassen kannst.
+- Texte immer im Code über Schlüssel holen und mit Platzhaltern wie `{0}` füllen. Nie Sätze aus Teilen zusammensetzen, die Wortstellung ist in jeder Sprache anders.
+- Gemeinsame Texte einer neuen Sprache gehören in den Standard, damit sie für jede Mod nur einmal übersetzt werden.
 
 ## Versionen und Zips
 

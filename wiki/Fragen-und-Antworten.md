@@ -19,6 +19,9 @@ Zu große Stapel bleiben erhalten. Du kannst sie nur nicht weiter auffüllen.
 **Nach einem Update liegen zwei Zips im Ordner.**
 Lösche die alte. Die Datei hat seit 0.2.4 einen neuen Namen und ersetzt die alte deshalb nicht von selbst.
 
+**Gibt es die Mod in meiner Sprache?**
+Es gibt sie auf Deutsch und Englisch. Du kannst eine [weitere Sprache anfragen](https://github.com/TRKS-Collective/trks-stacks/issues/new/choose) oder [selbst übersetzen](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.de.md), ganz ohne Programmieren.
+
 ## Nichts davon hilft?
 
 Am schnellsten erreichst du uns auf unserem [Discord](https://discord.gg/jAdVBVCfq). Du kannst auch ein [Issue auf GitHub](https://github.com/TRKS-Collective/trks-stacks/issues) eröffnen. Schreib uns bitte die Version der Mod und des Spiels dazu und was im Server-Log steht.
