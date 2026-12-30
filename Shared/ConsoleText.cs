@@ -184,12 +184,18 @@ public class ConsoleText
                 Kind.FrameTop => [($" ╔{new string('═', FrameWidth)}╗", Orange)],
                 Kind.FrameBottom => [($" ╚{new string('═', FrameWidth)}╝", Orange)],
                 Kind.Framed when hasFrame => [(" ║", Orange), .. parts, (new string(' ', FrameWidth - parts.Sum(part => part.Text.Length)) + "║", Orange)],
-                Kind.Rule => [(" " + new string('─', ruleWidth), ConsoleColor.DarkGray)],
+                Kind.Rule => [(" " + new string('─', ruleWidth), Quiet)],
                 Kind.DoubleRule => [(" " + new string('═', ruleWidth), Orange)],
                 _ => parts
             };
             yield return isPlain ? line.Select(part => (string.Concat(part.Text.Select(letter => Symbols.GetValueOrDefault(letter, letter))), part.Color)).ToList() : line;
         }
+    }
+
+    private static void Blank()
+    {
+        Console.ResetColor();
+        Console.Write(' ');
     }
 
     private static void Write(IEnumerable<List<(string Text, ConsoleColor? Color)>> lines)
@@ -199,9 +205,12 @@ public class ConsoleText
         {
             try
             {
+                Blank();
                 Console.WriteLine();
                 foreach (var line in lines)
                 {
+                    // Some hosting panels leave out lines without any character.
+                    if (line.Count == 0) Blank();
                     foreach (var (text, color) in line)
                     {
                         if (color == null) Console.ResetColor();
@@ -210,6 +219,7 @@ public class ConsoleText
                     }
                     Console.WriteLine();
                 }
+                Blank();
                 Console.WriteLine();
             }
             finally
