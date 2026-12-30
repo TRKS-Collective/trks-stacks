@@ -25,6 +25,9 @@ public class StackSizeFeature
     public int[] OriginalBlockSizes { get; }
     public int[] OriginalItemSizes { get; }
 
+    /// <summary>How many settings had no effect when they were last applied with logProblems.</summary>
+    public int ProblemCount { get; private set; }
+
     /// <summary>For the server, in AssetsFinalize: takes the current sizes as the original ones.</summary>
     public StackSizeFeature(IWorldAccessor world, ILogger logger)
         : this(world, logger, SizesOf(world.Blocks), SizesOf(world.Items))
@@ -43,8 +46,9 @@ public class StackSizeFeature
     /// <summary>Sets all sizes. Returns how many items and blocks differ from their original size.</summary>
     public int Apply(StackSizeConfig config, bool logProblems = false)
     {
+        ProblemCount = 0;
         double multiplier = IsValidMultiplier(config.Multiplier) ? config.Multiplier : 1;
-        if (logProblems && multiplier != config.Multiplier) logger.Warning("Multiplier {0} is not valid, using 1.", config.Multiplier);
+        if (logProblems && multiplier != config.Multiplier) ReportProblem("Multiplier {0} is not valid, using 1.", config.Multiplier);
         rules = ReadRules(config, logProblems);
         var usedRules = new HashSet<Rule>();
         int changed = 0;
@@ -59,7 +63,7 @@ public class StackSizeFeature
             {
                 if (logProblems && rule is { IsExact: true })
                 {
-                    logger.Warning("Stack size of {0} stays at {1}: liquids and tools, weapons or armor with durability cannot be changed.", collectible.Code, original);
+                    ReportProblem("Stack size of {0} stays at {1}: liquids and tools, weapons or armor with durability cannot be changed.", collectible.Code, original);
                 }
                 continue;
             }
@@ -72,7 +76,7 @@ public class StackSizeFeature
         {
             foreach (var rule in rules.Where(rule => !usedRules.Contains(rule)))
             {
-                logger.Warning("Stack size entry \"{0}\" has no effect: no item or block uses it. Check the spelling.", rule.Code);
+                ReportProblem("Stack size entry \"{0}\" has no effect: no item or block uses it. Check the spelling.", rule.Code);
             }
         }
         return changed;
@@ -104,6 +108,12 @@ public class StackSizeFeature
 
     public static bool IsGroup(string code) => code.Contains('*');
 
+    private void ReportProblem(string text, params object[] args)
+    {
+        ProblemCount++;
+        logger.Warning(text, args);
+    }
+
     private IEnumerable<CollectibleObject> Collectibles() => world.Collectibles.Where(collectible => collectible?.Code != null);
 
     // A size of 1 usually has a reason, for example filled meal bowls. Only an own value changes it.
@@ -120,7 +130,7 @@ public class StackSizeFeature
         {
             if (string.IsNullOrWhiteSpace(code) || !IsValidSize(size))
             {
-                if (logProblems) logger.Warning("Ignoring stack size entry \"{0}\": {1}. The size must be between 1 and {2}.", code, size, UpperLimit);
+                if (logProblems) ReportProblem("Ignoring stack size entry \"{0}\": {1}. The size must be between 1 and {2}.", code, size, UpperLimit);
                 continue;
             }
             result.Add(new Rule(new AssetLocation(code.Trim()), size));

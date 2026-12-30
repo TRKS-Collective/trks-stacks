@@ -12,7 +12,9 @@
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
   <img src="https://img.shields.io/badge/Side-Server_%2B_client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server and client">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
+  <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Join_us-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Join us"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+  <a href="https://trks-collective.dev"><img src="https://img.shields.io/badge/Website-trks--collective.dev-0ea5d9?style=for-the-badge&amp;labelColor=2b3040" alt="Website: trks-collective.dev"></a>
   <a href="https://mods.vintagestory.at/trkscollectivestacks"><img src="https://img.shields.io/badge/ModDB-TRKS_Stacks-0ea5d9?style=for-the-badge&amp;labelColor=2b3040" alt="ModDB: TRKS Stacks"></a>
 </p>
 
@@ -48,19 +50,38 @@
 1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-stacks/releases) or the [ModDB](https://mods.vintagestory.at/trkscollectivestacks) and put it into the `Mods` folder: `VintagestoryData/Mods` in single player. For a server, put it into the `Mods` folder of the server **and** into the one of your own game.
 2. When you update, delete the old zip. Since 0.2.4 the file has a new name (`trks_stacks_v...`), so it does not replace the old one by itself.
 3. Start the game or server once. The settings file is created.
-4. Join and press `Ctrl+K` to change sizes. Players who do not use the window can join without the mod.
+4. Join and press `Ctrl+Shift+L` to change sizes. Players who do not use the window can join without the mod.
 
 ## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Change sizes in game
 
-Press `Ctrl+K` or type `/stacks` in the chat. The key can be changed in the controls of the game. The window needs the mod in your own game too, `/stacks` tells you if it is missing there.
+Press `Ctrl+Shift+L` or type `/stacks` in the chat. The key can be changed in the controls of the game. The window needs the mod in your own game too, `/stacks` tells you if it is missing there.
 
 - Change the factor for everything, or pick an item from the list and give it its own size.
 - Type a code with `*` to change a whole group, for example `game:ingot-*`. The window shows how many items it affects.
 - Changes are active right away and are saved in the settings file.
+- No window at hand? `/op-stacks` does the same in the chat and in the server console.
 - Only admins can change values, more precisely players with the `controlserver` privilege. Everyone else can only look.
 
 > [!NOTE]
 > Players without the mod see the old maximum in their inventory after a change until the server restarts. The server already uses the new one.
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Commands
+
+| Command | Who | What it does |
+|---|---|---|
+| `/stacks` | Everyone | Opens the window. Needs the mod in your own game too. |
+| `/op-stacks list` | Admins | Shows the factor and all own values. |
+| `/op-stacks info {code}` | Admins | Shows the current and the original size of an item, or how many items a group has. |
+| `/op-stacks factor {number}` | Admins | Changes the factor, for example `2.5`. |
+| `/op-stacks set {code} {size}` | Admins | Gives an item or a group its own size, for example `game:ingot-* 128`. |
+| `/op-stacks remove {code}` | Admins | Removes an own value, the factor counts again. |
+| `/op-stacks updates {on\|off}` | Admins | Switches the update notifications. |
+| `/reload stacks` | Admins | Reads the settings file again without a restart. |
+| `/help stacks` | Everyone | Lists the commands you may use. |
+
+- Admins are players with the `controlserver` privilege. `/op-stacks` and `/reload stacks` also work in the server console, and without the mod in your own game.
+- If you have the mod in your own game, every command also works with a dot, `.stacks` is the same as `/stacks`.
+- You do not need any other mod. With [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) 0.6.1 or newer the chat also completes the commands, item codes included, with `Tab`.
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Chat message for admins
 
@@ -68,16 +89,16 @@ When an admin joins, a coloured list shows the installed TRKS mods with version,
 
 ```
 TRKS Mods: installed & active
-» TRKS Stacks v0.2.4 (up to date) (GitHub) (ModDB)
+» TRKS Stacks v0.2.6 (up to date) (GitHub) (ModDB)
 ```
 
-For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window, without a restart. The whole message can be turned off in the settings.
+For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window or with `/op-stacks updates off`, without a restart. The whole message can be turned off in the settings.
 
 The message, the window and the answers of the commands follow the language of each player, in English or German.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file apply after a server restart, in single player after reloading the world.
+The file is `ModConfig/trksstacks.json` in the data folder. After changing the file, type `/reload stacks`. Only `JoinMessage`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart. If the file has a mistake, the old settings stay active and the answer says what is wrong.
 
 ```json
 {
@@ -88,7 +109,10 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file 
     "game:ore-*": 512
   },
   "JoinMessage": true,
-  "UpdateCheck": true
+  "UpdateCheck": true,
+  "ConsoleReport": true,
+  "ConsoleLogo": "auto",
+  "UpdatePopup": "admins"
 }
 ```
 
@@ -97,14 +121,29 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file 
 | `Multiplier` | `2` | Factor for everything that is already stackable. `1` keeps the original sizes. |
 | `StackSizes` | empty | Fixed sizes by code. They replace the multiplier. `*` stands for any text. |
 | `JoinMessage` | `true` | Shows the chat message for admins. |
-| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB. Can be switched in the window. Only active together with `JoinMessage`. |
+| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB. Can be switched in the window and with `/op-stacks updates`. Only active together with `JoinMessage`. |
+| `ConsoleReport` | `true` | Shows the start message in the console of a dedicated server. `false` in one TRKS mod switches it off for all of them. |
+| `ConsoleLogo` | `auto` | The logo in it. `auto` uses simple characters if the console cannot show the real one, `full` and `plain` force one of them, `off` leaves the logo out. |
+| `UpdatePopup` | `admins` | Who sees the popup in the game when there is an update: `admins`, `all` or `off`. `off` in one TRKS mod counts for all of them. Needs `UpdateCheck`. |
 
 - An exact code beats one with `*`. If several with `*` match, the topmost counts. The window puts new entries at the top.
 - Without a prefix, `game:` is assumed. Items of other mods need their mod id, `*:ingot-*` matches all mods.
-- Typos and invalid values are reported as warnings in the server log.
+- Typos and invalid values are reported as warnings in the server log, and `/reload stacks` says how many there are.
+- Reload before you change something in game, because a change in game writes the whole file again.
 
 > [!TIP]
 > Type `.edi` in the chat to see the code of an item in its tooltip.
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Test mode for admins
+
+With `/op-debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-debug off` or a restart of the server ends the test mode.
+
+| Command | What it does |
+|---|---|
+| `/op-debug popup` | The update popup with invented versions. |
+| `/op-debug chat` | The chat message with invented versions. |
+| `/op-debug console` | The start message again in the server console, with invented updates. |
+| `/op-debug check` | Starts a real update check right away, at most once per minute. |
 
 ## <img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> Behavior
 
@@ -119,7 +158,7 @@ The file is `ModConfig/trksstacks.json` in the data folder. Changes in the file 
 
 ## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Use it in another mod
 
-1. Copy the folders `Feature` and `assets/trksstacks` into the other mod's project and take over the references from `TrksStacks.csproj`.
+1. Copy the folders `Feature`, `Shared` and `assets/trksstacks` into the other mod's project and take over the references from `TrksStacks.csproj`. `Shared/PlayerText.cs` and `Shared/CommandHelp.cs` use the constant `LangDomain` of `TrksStacksModSystem`, replace it with `"trksstacks"`.
 2. Start it in your own `ModSystem`:
 
 ```csharp
@@ -139,7 +178,7 @@ public override void StartServerSide(ICoreServerAPI api) => stacks?.Start();
 public override void StartClientSide(ICoreClientAPI api) => new StackSizeClient(api, Mod.Logger).Start();
 ```
 
-Here `config.Stacks` is a `StackSizeConfig` in the other mod's config. The chat message (`ActiveModsMessage.cs` and `UpdateCheck.cs`) works on its own and fits into every TRKS mod. Copy `assets/trks` for it too. Several TRKS mods share one message.
+Here `config.Stacks` is a `StackSizeConfig` in the other mod's config. For `/op-stacks` also call `new StackSizeAdmin(api, stacks).Start()` in `StartServerSide`. The chat message (`ActiveModsMessage.cs` and `UpdateCheck.cs`) works on its own and fits into every TRKS mod. Copy `assets/trks` for it too. Several TRKS mods share one message.
 
 > [!IMPORTANT]
 > Remove the standalone `trksstacks` mod afterwards, otherwise the multiplier is applied twice.
@@ -153,6 +192,10 @@ dotnet build -c Release
 ```
 
 The finished zip is in `Releases/`.
+
+## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Contact
+
+Questions, ideas or a bug? The quickest way to reach us is our [Discord](https://discord.gg/jAdVBVCfq). You can also open an [issue on GitHub](https://github.com/TRKS-Collective/trks-stacks/issues). More about us is on [trks-collective.dev](https://trks-collective.dev).
 
 ## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> License
 

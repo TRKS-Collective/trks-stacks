@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.6
+
+- New: start message in the console of a dedicated server. It shows the TRKS logo, every installed TRKS mod with its version and whether it runs, missing dependencies, the result of the update check, and links to our Discord, GitHub and website. All TRKS mods share one message. Consoles that cannot show the logo get a plain one.
+- New: a popup in the game when there is an update, with links to GitHub and the ModDB. It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs one of the TRKS mods in your own game.
+- New: test mode for admins. `/op-debug on` switches it on until the next restart, then `/op-debug popup`, `chat`, `console` and `check` show the popup and the messages on demand. Samples are marked and nothing is saved.
+- New settings: `ConsoleReport`, `ConsoleLogo` and `UpdatePopup`. All three need a restart.
+- The window now opens with `Ctrl+Shift+L` instead of `Ctrl+K`, which another mod uses too. A key you chose yourself stays. `/stacks` works as before.
+- The key opens the window even if another mod uses the same one.
+- The update to this version and later ones works without a restart of the whole game: leave the world, replace the zip, join again.
+
+## 0.2.5
+
+The commands now work the same way as in TRKS Essentials and TRKS Guilds.
+
+- `/op-stacks` for admins: `list`, `info`, `factor`, `set`, `remove` and `updates`. It does everything the window can, also from the server console and without the mod in your own game.
+- `/reload stacks` for admins: reads the settings file again without a restart. After a mistake in the file was fixed, changes in game are possible again too.
+- `/help stacks` lists all commands.
+- `.stacks` with a dot works again if you have the mod in your own game, also without TRKS Essentials. So do `.op-stacks` and `.reload`.
+- With TRKS Essentials 0.6.1 or newer, `Tab` completes the new commands, item codes included.
+
 ## 0.2.4
 
 - The zip is now called `trks_stacks_v0.2.4.zip`. The update check understands the old and the new names of all TRKS mods.

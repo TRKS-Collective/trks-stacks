@@ -1,20 +1,22 @@
-using System;
+using System.Collections.Generic;
 using TrksStacks.Feature;
+using TrksStacks.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 
 namespace TrksStacks;
 
-/// <summary>Thin wrapper that runs the stack size feature as a standalone mod.</summary>
+/// <summary>Runs the stack size feature as a standalone mod. No other mod is needed, TRKS Essentials only adds chat completion for the commands.</summary>
 public class TrksStacksModSystem : ModSystem
 {
-    private const string ConfigFile = "trksstacks.json";
+    public const string LangDomain = "trksstacks";
+
+    private const string HelpTopic = "stacks";
     private const string Repository = "https://github.com/TRKS-Collective/trks-stacks";
     private const string ModDbPage = "https://mods.vintagestory.at/trkscollectivestacks";
 
-    private TrksStacksConfig config = new();
-    private bool configReadable = true;
+    private SettingsFile? settings;
     private StackSizeServer? server;
     private StackSizeClient? client;
     private UpdateCheck? updateCheck;
@@ -26,24 +28,45 @@ public class TrksStacksModSystem : ModSystem
     {
         if (api is not ICoreServerAPI sapi) return;
 
-        LoadConfig(sapi);
-        server = new StackSizeServer(sapi, config, Mod.Logger, configReadable ? () => sapi.StoreModConfig(config, ConfigFile) : null);
+        settings = new SettingsFile(sapi, Mod.Logger);
+        server = new StackSizeServer(sapi, settings.Current, Mod.Logger, settings.IsReadable ? settings.Save : null);
         server.Apply();
     }
 
     public override void StartServerSide(ICoreServerAPI api)
     {
-        if (config.JoinMessage) StartModList(api);
-        server?.Start();
+        if (settings == null || server == null) return;
+        new ConsoleReport(api, Mod, settings.Current.ConsoleReport, settings.Current.ConsoleLogo, ConsoleNotes);
+        UpdatePopup.Start(api, settings.Current.UpdatePopup);
+        if (settings.Current.JoinMessage) StartModList(api, settings.Current, server);
+        server.Start();
+        StartCommands(api, settings, server);
     }
 
-    private void StartModList(ICoreServerAPI api)
+    private IEnumerable<KeyValuePair<string, string>> ConsoleNotes(string language)
+        => settings!.IsReadable ? [] : [new(ConsoleReport.Warning, PlayerText.In(language, "console-config", SettingsFile.FileName))];
+
+    private void StartCommands(ICoreServerAPI api, SettingsFile settings, StackSizeServer server)
+    {
+        var admin = new StackSizeAdmin(api, server);
+        admin.Start();
+        SharedCommands.Add(api, StackSizeServer.Command, (_, _) => []);
+        SharedCommands.Add(api, StackSizeAdmin.Command, admin.Suggest);
+
+        bool canReload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, server.UpdateNotifications?.Set, () => server.Refresh(settings.Save)));
+        bool canDebug = DebugCommand.Register(api, Mod.Logger);
+        string[] commands = [StackSizeServer.Command, StackSizeAdmin.Command, .. canReload ? new[] { ReloadCommand.Command } : [], .. canDebug ? new[] { DebugCommand.Command } : []];
+        server.Commands = commands;
+        new CommandHelp(api, Mod.Info!, HelpTopic, commands).Start(Mod.Logger);
+    }
+
+    private void StartModList(ICoreServerAPI api, TrksStacksConfig config, StackSizeServer server)
     {
         var message = new ActiveModsMessage(api, Mod.Info!, Repository, ModDbPage);
         updateCheck = new UpdateCheck(api, Mod.Logger, message.SetPublishedMods);
         if (config.UpdateCheck) updateCheck.Start();
 
-        if (server != null) server.UpdateNotifications = (() => config.UpdateCheck, enabled =>
+        server.UpdateNotifications = (() => config.UpdateCheck, enabled =>
         {
             config.UpdateCheck = enabled;
             if (enabled) updateCheck.Start();
@@ -55,28 +78,13 @@ public class TrksStacksModSystem : ModSystem
     {
         client = new StackSizeClient(api, Mod.Logger);
         client.Start();
+        UpdatePopup.Start(api);
     }
 
     public override void Dispose()
     {
         client?.Dispose();
         updateCheck?.Dispose();
-    }
-
-    private void LoadConfig(ICoreAPI api)
-    {
-        try
-        {
-            config = api.LoadModConfig<TrksStacksConfig>(ConfigFile) ?? new TrksStacksConfig();
-            api.StoreModConfig(config, ConfigFile);
-        }
-        catch (Exception e)
-        {
-            // Do not write from here on, so a file with a typo is not overwritten.
-            configReadable = false;
-            Mod.Logger.Error("Could not read {0}, using default settings.", ConfigFile);
-            Mod.Logger.Error(e);
-        }
     }
 }
 
@@ -86,6 +94,15 @@ public class TrksStacksConfig : StackSizeConfig
     /// <summary>Shows the list of TRKS mods with their versions and links in chat when an admin joins.</summary>
     public bool JoinMessage { get; set; } = true;
 
-    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the ModDB and shows them in the same message. Can be switched in the window.</summary>
+    /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the ModDB and shows them in the same message. Can be switched in the window and with /op-stacks updates.</summary>
     public bool UpdateCheck { get; set; } = true;
+
+    /// <summary>Shows the TRKS logo and the state of all TRKS mods in the console of a dedicated server. False in one TRKS mod switches it off for all.</summary>
+    public bool ConsoleReport { get; set; } = true;
+
+    /// <summary>The logo in it: "auto" takes simple characters if the console cannot show the real logo, "full" and "plain" force one of them, "off" leaves it out.</summary>
+    public string ConsoleLogo { get; set; } = "auto";
+
+    /// <summary>Who sees a popup in the game when there is a new version: "admins", "all" or "off". It is the same popup for all TRKS mods, so "off" in one of them counts for all.</summary>
+    public string UpdatePopup { get; set; } = "admins";
 }

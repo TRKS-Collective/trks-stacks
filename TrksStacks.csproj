@@ -6,12 +6,22 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksstacks</OutputPath>
-    <Version>0.2.4</Version>
+    <Version>0.2.6</Version>
+    <!-- The game cannot load a second dll with the same name. With the version in it, an update works without a restart of the game. -->
+    <AssemblyName>TrksStacks-$(Version)</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="VintagestoryAPI">
       <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VINTAGE_STORY)/Lib/Newtonsoft.Json.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="protobuf-net">
@@ -22,11 +32,23 @@
       <HintPath>$(VINTAGE_STORY)/Lib/cairo-sharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(VINTAGE_STORY)/Lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="modinfo.json;modicon.png;assets/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- The dll of an older version would end up in the zip too. -->
+  <Target Name="RemoveOldVersions" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <OldVersions Include="$(OutputPath)/TrksStacks*.dll;$(OutputPath)/TrksStacks*.pdb" Exclude="$(OutputPath)/$(AssemblyName).*" />
+    </ItemGroup>
+    <Delete Files="@(OldVersions)" />
+  </Target>
 
   <!-- Release builds also produce Releases/trks_stacks_v<version>.zip, ready for the Mods folder. -->
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
