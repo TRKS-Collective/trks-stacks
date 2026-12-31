@@ -2,12 +2,13 @@
 
 Version **0.3.0**. The newest public download is **0.2.4**. New in 0.3.0, so not in 0.2.4 yet:
 
+- It needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - The window opens with `Ctrl+Shift+L` instead of `Ctrl+K`
 - `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` and commands with a dot
 - New start message in the console of a dedicated server
 - Update popup in the game
 - Test mode `/op-trks debug`
-- The settings `ConsoleReport`, `ConsoleLogo` and `UpdatePopup`
+- The settings for messages and updates are now in `trkscore.json`, once for all TRKS mods
 
 The full list of changes is in the [changelog](https://github.com/TRKS-Collective/trks-stacks/blob/main/CHANGELOG.md).
 
@@ -20,16 +21,16 @@ TRKS Mods: installed & active
 » TRKS Stacks v0.3.0 (up to date) (GitHub) (ModDB)
 ```
 
-For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. Admins can turn this off with **Show update notifications** in the window or with `/op-trks stacks updates off`, without a restart. The whole message can be turned off in the settings.
+For this the server asks GitHub and the ModDB at start and then once per hour. Without an internet connection the list only shows the installed mods. The message comes from TRKS Core. Admins can switch the search off with `/op-trks updates off`, and the whole message in the [settings of TRKS Core](https://github.com/TRKS-Collective/trks-core#settings).
 
 The message, the window and the answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.
 
 From 0.3.0 on there are two more places:
 
-- **Popup in the game:** It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs one of the TRKS mods in your own game.
+- **Popup in the game:** It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs TRKS Core in your own game.
 - **Start message:** The console of a dedicated server shows all TRKS mods with their versions, missing dependencies and the result of the update check.
 
-You can change all of this under [Settings](Settings).
+You can change all of this in the [settings of TRKS Core](https://github.com/TRKS-Collective/trks-core#settings).
 
 ## Test mode
 

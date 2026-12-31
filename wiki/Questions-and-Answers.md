@@ -1,5 +1,8 @@
+**The mod is missing after the start.**
+Put TRKS Core into the same `Mods` folder. Without it the game leaves TRKS Stacks out, and the log says `trkscore` is missing.
+
 **The window does not open.**
-The mod has to be installed in your own game too, not only on the server. `/stacks` tells you if it is missing. If only the key does nothing, choose another one in the controls of the game.
+TRKS Stacks and TRKS Core have to be installed in your own game too, in the same versions as on the server. With another version the game switches the mod off without telling you. After an update of TRKS Core, restart the whole game. If only the key does nothing, choose another one in the controls of the game.
 
 **I can see the values but not change them.**
 Only players with the `controlserver` privilege can change values.

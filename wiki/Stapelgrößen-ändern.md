@@ -1,4 +1,4 @@
-Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich in der Steuerung des Spiels ändern. Das Fenster braucht die Mod auch in deinem eigenen Spiel, `/stacks` sagt dir, wenn sie dort fehlt.
+Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich in der Steuerung des Spiels ändern. Das Fenster braucht TRKS Stacks und TRKS Core auch in deinem eigenen Spiel, `/stacks` sagt dir, wenn sie dort fehlen.
 
 - Ändere den Faktor für alles, oder wähle ein Item aus der Liste und gib ihm eine eigene Größe.
 - Tippe einen Code mit `*` ein, um eine ganze Gruppe zu ändern, zum Beispiel `game:ingot-*`. Das Fenster zeigt, wie viele Items betroffen sind.

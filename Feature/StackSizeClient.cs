@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using TrksStacks.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -20,7 +19,6 @@ public class StackSizeClient : IDisposable
     private IClientNetworkChannel? channel;
     private StackSizeFeature? feature;
     private StackSizeDialog? dialog;
-    private DotCommands? dotCommands;
 
     public StackSizeClient(ICoreClientAPI api, ILogger logger)
     {
@@ -39,7 +37,6 @@ public class StackSizeClient : IDisposable
         channel.SetMessageHandler<ChangeReply>(reply => dialog?.ShowReply(reply));
         channel.SetMessageHandler<OpenWindow>(_ => dialog?.TryOpen());
 
-        dotCommands = new DotCommands(api);
         api.Event.LevelFinalize += () =>
         {
             if (channel.Connected) channel.SendPacket(new OpenRequest());
@@ -55,7 +52,6 @@ public class StackSizeClient : IDisposable
 
     private void OnSettings(SettingsMessage message)
     {
-        dotCommands!.SetNames(message.Commands);
         if (message.OriginalBlockSizes != null && message.OriginalItemSizes != null)
         {
             feature = new StackSizeFeature(api.World, logger, message.OriginalBlockSizes, message.OriginalItemSizes);
@@ -67,7 +63,7 @@ public class StackSizeClient : IDisposable
         feature.Apply(config);
 
         dialog ??= new StackSizeDialog(api, feature, request => channel!.SendPacket(request), HotkeyCode);
-        dialog.ShowSettings(config, message.ReadOnlyReason, message.UpdateNotifications);
+        dialog.ShowSettings(config, message.ReadOnlyReason);
     }
 
     /// <summary>A key the player chose in an older version stays. Only the old default is replaced.</summary>
