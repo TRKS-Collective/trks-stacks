@@ -1,6 +1,6 @@
 name: TRKS Changelog
 
-# Posts new entries of CHANGELOG.md to our changelog channel on Discord.
+# Posts new entries of CHANGELOG.md and releases to their channels on Discord.
 on:
   release:
     types: [published]
@@ -9,8 +9,12 @@ on:
     branches: [main]
     paths: [CHANGELOG.md]
 
-  # By hand: posts everything that is not released yet.
+  # By hand: posts everything that is not released yet, or an existing release in the release channel.
   workflow_dispatch:
+    inputs:
+      release:
+        description: Only for the release channel, tag of the release (for example v0.2.4)
+        type: string
 
 permissions:
   contents: read
@@ -19,6 +23,10 @@ jobs:
   changelog:
     uses: TRKS-Collective/.github/.github/workflows/discord-changelog.yml@main
 
+    with:
+      release: ${{ inputs.release || '' }}
+
     secrets:
-      DISCORD_CHANGELOG_WEBHOOK_URL: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK_URL }}
+      DISCORD_CHANGELOG_WEBHOOK_URL: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK_URL_2 }}
+      DISCORD_RELEASE_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL_3 }}
       TRKS_LOGO_URL: ${{ secrets.TRKS_LOGO_URL }}
