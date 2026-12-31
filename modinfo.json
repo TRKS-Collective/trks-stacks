@@ -9,6 +9,7 @@
   "side": "Universal",
   "requiredOnClient": false,
   "dependencies": {
-    "game": "1.23.0-pre.5"
+    "game": "1.23.0-pre.5",
+    "trkscore": "0.1.0"
   }
 }

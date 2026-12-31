@@ -1,5 +1,8 @@
+**Die Mod fehlt nach dem Start.**
+Lege TRKS Core in denselben `Mods`-Ordner. Ohne Core lässt das Spiel TRKS Stacks weg, und im Log steht, dass `trkscore` fehlt.
+
 **Das Fenster öffnet sich nicht.**
-Die Mod muss auch in deinem eigenen Spiel installiert sein, nicht nur auf dem Server. `/stacks` sagt dir, wenn sie fehlt. Reagiert nur die Taste nicht, wähle in der Steuerung des Spiels eine andere.
+TRKS Stacks und TRKS Core müssen auch in deinem eigenen Spiel liegen, in denselben Versionen wie auf dem Server. Bei einer anderen Version schaltet das Spiel die Mod ohne Hinweis ab. Nach einem Update von TRKS Core das ganze Spiel neu starten. Reagiert nur die Taste nicht, wähle in der Steuerung des Spiels eine andere.
 
 **Ich sehe die Werte, kann sie aber nicht ändern.**
 Ändern können nur Spieler mit dem Recht `controlserver`.

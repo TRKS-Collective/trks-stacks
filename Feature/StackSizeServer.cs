@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using TrksStacks.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -14,33 +13,29 @@ namespace TrksStacks.Feature;
 /// </summary>
 public class StackSizeServer
 {
-
     private const int MaxCodeLength = 200;
 
     private readonly ICoreServerAPI api;
     private readonly StackSizeConfig config;
     private readonly ILogger logger;
-    private Action? saveConfig;
+    private readonly System.Func<bool> canSave;
+    private readonly Action saveConfig;
     private readonly StackSizeFeature feature;
     private readonly HashSet<string> playersWithMod = new();
     private IServerNetworkChannel? channel;
-
-    /// <summary>Optional: lets admins switch update notifications in the window. The mod changes its own setting in Set.</summary>
-    public (Func<bool> Get, Action<bool> Set)? UpdateNotifications { get; set; }
-
-    /// <summary>Commands of the mod without the slash, so players who installed it can use them with a dot too.</summary>
-    public System.Func<IEnumerable<string>> Commands { get; set; } = () => [];
 
     public StackSizeConfig Config => config;
 
     public StackSizeFeature Feature => feature;
 
-    /// <param name="saveConfig">Writes the settings file, or null if changes in game are not possible.</param>
-    public StackSizeServer(ICoreServerAPI api, StackSizeConfig config, ILogger logger, Action? saveConfig)
+    /// <param name="canSave">False while the settings file has a mistake. Changes in game are not possible then.</param>
+    /// <param name="saveConfig">Writes the settings file.</param>
+    public StackSizeServer(ICoreServerAPI api, StackSizeConfig config, ILogger logger, System.Func<bool> canSave, Action saveConfig)
     {
         this.api = api;
         this.config = config;
         this.logger = logger;
+        this.canSave = canSave;
         this.saveConfig = saveConfig;
         feature = new StackSizeFeature(api.World, logger);
     }
@@ -55,9 +50,8 @@ public class StackSizeServer
     }
 
     /// <summary>Call after the settings were read again. Returns how many of them have no effect.</summary>
-    public int Refresh(Action save)
+    public int Refresh()
     {
-        saveConfig = save;
         Apply();
         int problems = feature.ProblemCount;
         SendSettingsToAll();
@@ -71,7 +65,6 @@ public class StackSizeServer
         channel.SetMessageHandler<OpenRequest>(OnOpenRequest);
         channel.SetMessageHandler<ChangeRequest>(OnChangeRequest);
         api.Event.PlayerDisconnect += player => playersWithMod.Remove(player.PlayerUID);
-
     }
 
     // The window is part of the client, so the server can only open it for players who installed the mod.
@@ -109,17 +102,15 @@ public class StackSizeServer
 
     private ChangeReply TryChange(string who, ChangeRequest request)
     {
-        if (saveConfig == null) return Failed("error-config");
+        if (!canSave()) return Failed("error-config");
 
         double oldMultiplier = config.Multiplier;
         var oldSizes = config.StackSizes;
-        bool? oldNotifications = UpdateNotifications?.Get();
         var reply = request.Change switch
         {
             StackSizeChange.SetMultiplier => SetMultiplier(request.Multiplier),
             StackSizeChange.SetSize => SetSize(request.Code, request.Size),
             StackSizeChange.RemoveSize => RemoveSize(request.Code),
-            StackSizeChange.SetUpdateNotifications when UpdateNotifications != null => SetUpdateNotifications(request.Enabled),
             _ => Failed("error-code")
         };
         if (!reply.Success) return reply;
@@ -134,14 +125,12 @@ public class StackSizeServer
             logger.Error(e);
             config.Multiplier = oldMultiplier;
             config.StackSizes = oldSizes;
-            if (request.Change == StackSizeChange.SetUpdateNotifications) UpdateNotifications?.Set(oldNotifications == true);
             return Failed("error-save");
         }
 
         object value = request.Change switch
         {
             StackSizeChange.SetMultiplier => request.Multiplier,
-            StackSizeChange.SetUpdateNotifications => request.Enabled,
             _ => $"{request.Code} {request.Size}"
         };
         logger.Audit("{0} changed the settings: {1} {2}", who, request.Change, value);
@@ -182,12 +171,6 @@ public class StackSizeServer
         return Done("done-remove");
     }
 
-    private ChangeReply SetUpdateNotifications(bool enabled)
-    {
-        UpdateNotifications!.Value.Set(enabled);
-        return Done(enabled ? "done-updates-on" : "done-updates-off");
-    }
-
     // The settings file may contain the same code in another spelling, for example without "game:".
     private Dictionary<string, int> WithoutCode(AssetLocation code)
         => (config.StackSizes ?? new())
@@ -211,8 +194,6 @@ public class StackSizeServer
             Codes = sizes.Keys.ToList(),
             Sizes = sizes.Values.ToList(),
             ReadOnlyReason = ReadOnlyReason(player),
-            UpdateNotifications = UpdateNotifications?.Get(),
-            Commands = [.. Commands()],
             OriginalBlockSizes = withOriginals ? feature.OriginalBlockSizes : null,
             OriginalItemSizes = withOriginals ? feature.OriginalItemSizes : null
         }, player);
@@ -221,7 +202,7 @@ public class StackSizeServer
     private string ReadOnlyReason(IServerPlayer player)
     {
         if (!MayChange(player)) return "error-permission";
-        return saveConfig == null ? "error-config" : "";
+        return canSave() ? "" : "error-config";
     }
 
     private static bool MayChange(IServerPlayer player) => player.HasPrivilege(Privilege.controlserver);

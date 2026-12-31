@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using TrksStacks.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -18,10 +17,9 @@ public class StackSizeAdmin
 {
     public const string Area = "stacks";
 
-    private const string On = "on", Off = "off";
     private const int MaxListed = 30;
 
-    private static readonly string[] Subcommands = ["list", "info", "factor", "set", "remove", "updates"];
+    private static readonly string[] Subcommands = ["list", "info", "factor", "set", "remove"];
 
     private readonly ICoreServerAPI api;
     private readonly StackSizeServer server;
@@ -55,7 +53,6 @@ public class StackSizeAdmin
         Add("factor", [parsers.Word("number")], (language, who, words) => SetFactor(language, who, words[0]));
         Add("set", [parsers.Word("code"), parsers.Word("size")], (language, who, words) => SetSize(language, who, words[0], words[1]));
         Add("remove", [parsers.Word("code")], (language, who, words) => Change(language, who, new ChangeRequest { Change = StackSizeChange.RemoveSize, Code = words[0] }));
-        Add("updates", [parsers.Word($"{On}|{Off}")], (language, who, words) => SwitchUpdates(language, who, words[0]));
     }
 
     /// <summary>Possible next words with a hint for each, for the chat completion of TRKS Essentials.</summary>
@@ -67,7 +64,6 @@ public class StackSizeAdmin
         {
             "info" or "set" => HeldCode(player).Concat(OwnCodes()).Concat(AllCodes()).DistinctBy(word => word.Key),
             "remove" => OwnCodes(),
-            "updates" => [KeyValuePair.Create(On, ""), KeyValuePair.Create(Off, "")],
             _ => []
         };
     }
@@ -76,7 +72,6 @@ public class StackSizeAdmin
     {
         var sizes = server.Config.StackSizes ?? new();
         var text = new StringBuilder(PlayerText.In(language, "admin-list-factor", Number(server.Config.Multiplier)));
-        if (server.UpdateNotifications is { } notifications) text.Append('\n').Append(PlayerText.In(language, notifications.Get() ? "admin-list-updates-on" : "admin-list-updates-off"));
         text.Append('\n').Append(PlayerText.In(language, sizes.Count == 0 ? "admin-list-none" : "admin-list-own", sizes.Count));
         foreach (var (code, size) in sizes.Take(MaxListed)) text.Append($"\n{code} = {size}");
         if (sizes.Count > MaxListed) text.Append('\n').Append(PlayerText.In(language, "admin-list-more", sizes.Count - MaxListed));
@@ -105,14 +100,6 @@ public class StackSizeAdmin
         => int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out int size)
             ? Change(language, who, new ChangeRequest { Change = StackSizeChange.SetSize, Code = code, Size = size })
             : (false, PlayerText.In(language, "error-size"));
-
-    private Answer SwitchUpdates(string language, string who, string state)
-    {
-        if (server.UpdateNotifications == null) return (false, PlayerText.In(language, "admin-updates-unavailable"));
-        bool isOn = state.Equals(On, StringComparison.OrdinalIgnoreCase);
-        if (!isOn && !state.Equals(Off, StringComparison.OrdinalIgnoreCase)) return (false, PlayerText.In(language, "admin-updates-which"));
-        return Change(language, who, new ChangeRequest { Change = StackSizeChange.SetUpdateNotifications, Enabled = isOn });
-    }
 
     /// <param name="doneKey">Another text for the answer than the window has, with the value in it.</param>
     private Answer Change(string language, string who, ChangeRequest request, string? doneKey = null, string value = "")

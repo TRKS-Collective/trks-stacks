@@ -9,11 +9,17 @@
     <Version>0.3.0</Version>
     <!-- The game cannot load a second dll with the same name. With the version in it, an update works without a restart of the game. -->
     <AssemblyName>TrksStacks-$(Version)</AssemblyName>
+    <TRKS_CORE Condition="'$(TRKS_CORE)' == ''">../trks-core/bin/Release/Mods/trkscore</TRKS_CORE>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="VintagestoryAPI">
       <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- The dll of TRKS Core. Set TRKS_CORE if its folder is not next to this one. -->
+    <Reference Include="TrksCore">
+      <HintPath>$(TRKS_CORE)/TrksCore.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="VintagestoryLib">

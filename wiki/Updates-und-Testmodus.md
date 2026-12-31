@@ -2,12 +2,13 @@
 
 Version **0.3.0**. Zum Herunterladen gibt es bisher **0.2.4**. Neu in 0.3.0 und deshalb in 0.2.4 noch nicht enthalten:
 
+- Sie braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods
 - `Strg+Umschalt+L` öffnet das Fenster statt `Strg+K`
 - `/op-trks stacks`, `/op-trks reload stacks`, `/trks-stacks`, `/help stacks` und Befehle mit Punkt
 - Neue Startmeldung in der Konsole eines eigenständigen Servers
 - Update-Popup im Spiel
 - Testmodus `/op-trks debug`
-- Die Einstellungen `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`
+- Die Einstellungen für Meldungen und Updates stehen jetzt in `trkscore.json`, einmal für alle TRKS-Mods
 
 Alle Änderungen stehen im [Changelog](https://github.com/TRKS-Collective/trks-stacks/blob/main/CHANGELOG.md) (englisch).
 
@@ -20,16 +21,16 @@ TRKS Mods: installiert & aktiv
 » TRKS Stacks v0.3.0 (aktuell) (GitHub) (ModDB)
 ```
 
-Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** oder mit `/op-trks stacks updates off` ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
+Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Die Meldung kommt von TRKS Core. Admins schalten die Suche mit `/op-trks updates off` ab, die ganze Meldung in den [Einstellungen von TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen).
 
 Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch und Englisch sind dabei, Texte ohne Übersetzung erscheinen auf Englisch.
 
 Ab 0.3.0 kommen zwei Stellen dazu:
 
-- **Popup im Spiel:** Es erscheint einmal pro neuer Version und schließt sich nach einer Minute von selbst. Standardmäßig sehen es nur Admins, im Einzelspieler bist das du. Es braucht eine der TRKS-Mods in deinem eigenen Spiel.
+- **Popup im Spiel:** Es erscheint einmal pro neuer Version und schließt sich nach einer Minute von selbst. Standardmäßig sehen es nur Admins, im Einzelspieler bist das du. Es braucht TRKS Core in deinem eigenen Spiel.
 - **Startmeldung:** Die Konsole eines eigenständigen Servers zeigt alle TRKS-Mods mit Version, fehlende Abhängigkeiten und das Ergebnis der Update-Prüfung.
 
-Alles davon änderst du unter [Einstellungen](Einstellungen).
+Alles davon änderst du in den [Einstellungen von TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen).
 
 ## Testmodus
 

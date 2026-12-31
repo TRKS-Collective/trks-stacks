@@ -36,7 +36,7 @@
   <tr>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server und Client</h3>
-      <p>Sie gehört auf den Server und für das Fenster auch in dein eigenes Spiel. Andere Mitspieler können weiterhin ohne sie beitreten. Läuft auch im Einzelspieler.</p>
+      <p>Sie gehört auf den Server und für das Fenster auch in dein eigenes Spiel. Andere Mitspieler können weiterhin ohne sie beitreten. Braucht TRKS Core. Läuft auch im Einzelspieler.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> Sicher gedacht</h3>
@@ -47,14 +47,15 @@
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
-1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-stacks/releases) oder in der [ModDB](https://mods.vintagestory.at/trkscollectivestacks) herunterladen und in den `Mods`-Ordner legen, im Einzelspieler unter `VintagestoryData/Mods`. Für einen Server kommt sie in den `Mods`-Ordner des Servers **und** in den deines eigenen Spiels.
-2. Beim Aktualisieren die alte Zip löschen. Seit 0.2.4 hat die Datei einen neuen Namen (`trks_stacks_v...`) und ersetzt die alte deshalb nicht von selbst.
-3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
-4. Beitreten und mit `Strg+Umschalt+L` die Größen ändern. Mitspieler, die das Fenster nicht nutzen, können ohne die Mod beitreten.
+1. Zwei Zips herunterladen: TRKS Stacks unter [Releases](https://github.com/TRKS-Collective/trks-stacks/releases) oder in der [ModDB](https://mods.vintagestory.at/trkscollectivestacks), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Stacks nicht.
+2. Beide in den `Mods`-Ordner legen, im Einzelspieler unter `VintagestoryData/Mods`. Für einen Server kommen sie in den `Mods`-Ordner des Servers **und** in den deines eigenen Spiels, in denselben Versionen.
+3. Beim Aktualisieren die alten Zips löschen. Seit 0.2.4 hat die Datei einen neuen Namen (`trks_stacks_v...`) und ersetzt die alte deshalb nicht von selbst. Nach einem Update von TRKS Core das ganze Spiel neu starten.
+4. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
+5. Beitreten und mit `Strg+Umschalt+L` die Größen ändern. Mitspieler, die das Fenster nicht nutzen, können ohne beide Mods beitreten.
 
 ## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Größen im Spiel ändern
 
-Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich in der Steuerung des Spiels ändern. Das Fenster braucht die Mod auch in deinem eigenen Spiel, `/stacks` sagt dir, wenn sie dort fehlt.
+Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich in der Steuerung des Spiels ändern. Das Fenster braucht TRKS Stacks und TRKS Core auch in deinem eigenen Spiel, `/stacks` sagt dir, wenn sie dort fehlen.
 
 - Ändere den Faktor für alles, oder wähle ein Item aus der Liste und gib ihm eine eigene Größe.
 - Tippe einen Code mit `*` ein, um eine ganze Gruppe zu ändern, zum Beispiel `game:ingot-*`. Das Fenster zeigt, wie viele Items betroffen sind.
@@ -69,13 +70,12 @@ Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich 
 
 | Befehl | Für wen | Was er macht |
 |---|---|---|
-| `/stacks` | Alle | Öffnet das Fenster. Braucht die Mod auch in deinem eigenen Spiel. |
+| `/stacks` | Alle | Öffnet das Fenster. Braucht beide Mods auch in deinem eigenen Spiel. |
 | `/op-trks stacks list` | Admins | Zeigt den Faktor und alle eigenen Werte. |
 | `/op-trks stacks info {Code}` | Admins | Zeigt die aktuelle und die ursprüngliche Größe eines Items, oder wie viele Items eine Gruppe hat. |
 | `/op-trks stacks factor {Zahl}` | Admins | Ändert den Faktor, zum Beispiel `2.5`. |
 | `/op-trks stacks set {Code} {Größe}` | Admins | Gibt einem Item oder einer Gruppe eine eigene Größe, zum Beispiel `game:ingot-* 128`. |
 | `/op-trks stacks remove {Code}` | Admins | Entfernt einen eigenen Wert, dann zählt wieder der Faktor. |
-| `/op-trks stacks updates {on\|off}` | Admins | Schaltet die Update-Hinweise ein oder aus. |
 | `/op-trks reload stacks` | Admins | Liest die Datei mit den Einstellungen ohne Neustart neu ein. |
 | `/help stacks`, `/trks-stacks` | Alle | Zeigt die Befehle, die du nutzen darfst. |
 
@@ -83,7 +83,8 @@ Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich 
 - Jeder Befehl hat auch einen langen Namen, der mit `/trks-stacks` beginnt: `/trks-stacks open` macht dasselbe wie `/stacks`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir.
 - `/op-trks` listet die Admin-Befehle aller TRKS-Mods auf.
 - Hast du die Mod in deinem Spiel, geht jeder Befehl auch mit Punkt, `.stacks` ist dasselbe wie `/stacks`.
-- Eine andere Mod brauchst du nicht. Mit [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) ab 0.6.1 ergänzt der Chat die Befehle samt Item-Codes mit `Tab`.
+- Die Befehle unter `/op-trks`, die für alle TRKS-Mods gelten, zum Beispiel `/op-trks updates`, gehören zu [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#befehle).
+- Mit [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) ab 0.6.1 ergänzt der Chat die Befehle samt Item-Codes mit `Tab`.
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Chatmeldung für Admins
 
@@ -94,13 +95,13 @@ TRKS Mods: installiert & aktiv
 » TRKS Stacks v0.3.0 (aktuell) (GitHub) (ModDB)
 ```
 
-Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Admins schalten das im Fenster mit **Update-Hinweise anzeigen** oder mit `/op-trks stacks updates off` ab, ohne Neustart. Die ganze Meldung lässt sich in den Einstellungen abschalten.
+Dafür fragt der Server beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach. Ohne Internet zeigt die Liste nur die installierten Mods. Die Meldung kommt von TRKS Core. Admins schalten die Suche mit `/op-trks updates off` ab, die ganze Meldung in den [Einstellungen von TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen).
 
 Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch und Englisch sind dabei, Texte ohne Übersetzung erscheinen auf Englisch.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
-Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung in der Datei gibst du `/op-trks reload stacks` ein. Nur `JoinMessage`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart. Hat die Datei einen Fehler, gelten die alten Einstellungen weiter und die Antwort sagt, was nicht stimmt.
+Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung in der Datei gibst du `/op-trks reload stacks` ein. Hat die Datei einen Fehler, gelten die alten Einstellungen weiter und die Antwort sagt, was nicht stimmt.
 
 ```json
 {
@@ -109,12 +110,7 @@ Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung i
     "game:stick": 256,
     "game:ingot-*": 64,
     "game:ore-*": 512
-  },
-  "JoinMessage": true,
-  "UpdateCheck": true,
-  "ConsoleReport": true,
-  "ConsoleLogo": "auto",
-  "UpdatePopup": "admins"
+  }
 }
 ```
 
@@ -122,11 +118,7 @@ Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung i
 |---|---|---|
 | `Multiplier` | `2` | Faktor für alles, was schon stapelbar ist. `1` lässt die Originalgrößen. |
 | `StackSizes` | leer | Feste Größen nach Code. Sie ersetzen den Faktor. `*` steht für beliebigen Text. |
-| `JoinMessage` | `true` | Zeigt Admins die Chatmeldung. |
-| `UpdateCheck` | `true` | Sucht auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Auch im Fenster und mit `/op-trks stacks updates` umschaltbar. Nur zusammen mit `JoinMessage` aktiv. |
-| `ConsoleReport` | `true` | Zeigt die Startmeldung in der Konsole eines eigenständigen Servers. `false` in einer TRKS-Mod schaltet sie für alle ab. |
-| `ConsoleLogo` | `auto` | Das Logo darin. `auto` nimmt einfache Zeichen, wenn die Konsole das echte nicht zeigen kann, `full` und `plain` erzwingen eins davon, `off` lässt das Logo weg. |
-| `UpdatePopup` | `admins` | Wer das Popup im Spiel sieht, wenn es ein Update gibt: `admins`, `all` (alle) oder `off` (niemand). `off` in einer TRKS-Mod gilt für alle. Braucht `UpdateCheck`. |
+Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 
 - Ein genauer Code schlägt einen mit `*`. Passen mehrere mit `*`, zählt der oberste. Das Fenster setzt neue Einträge nach oben.
 - Ohne Angabe vor dem Doppelpunkt ist `game:` gemeint. Items anderer Mods brauchen deren Mod-ID, `*:ingot-*` gilt für alle Mods.
@@ -158,36 +150,9 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 > [!WARNING]
 > Vorsicht mit eigenen Werten für Behälter mit Inhalt, zum Beispiel gefüllte Schüsseln. `"*"` trifft auch diese.
 
-## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> In eine andere Mod einbauen
-
-1. Die Ordner `Feature`, `Shared` und `assets/trksstacks` in das Projekt der anderen Mod kopieren und die Verweise aus `TrksStacks.csproj` übernehmen. `Shared/PlayerText.cs` und `Shared/CommandHelp.cs` nutzen die Konstante `LangDomain` aus `TrksStacksModSystem`, dort `"trksstacks"` einsetzen.
-2. Im eigenen `ModSystem` starten:
-
-```csharp
-using TrksStacks.Feature;
-
-private StackSizeServer? stacks;
-
-public override void AssetsFinalize(ICoreAPI api)
-{
-    if (api is not ICoreServerAPI sapi) return;
-    stacks = new StackSizeServer(sapi, config.Stacks, Mod.Logger, () => sapi.StoreModConfig(config, "mymod.json"));
-    stacks.Apply();
-}
-
-public override void StartServerSide(ICoreServerAPI api) => stacks?.Start();
-
-public override void StartClientSide(ICoreClientAPI api) => new StackSizeClient(api, Mod.Logger).Start();
-```
-
-`config.Stacks` ist hier eine `StackSizeConfig` in der Config der anderen Mod. Für `/op-trks stacks` und `/stacks` zusätzlich in `StartServerSide` ein `ModCommands` anlegen, so wie `StartCommands` in `TrksStacksModSystem.cs`. Die Chatmeldung (`ActiveModsMessage.cs` und `UpdateCheck.cs`) funktioniert unabhängig davon und passt in jede TRKS-Mod. Dafür auch `assets/trks` kopieren. Mehrere TRKS-Mods teilen sich eine Meldung.
-
-> [!IMPORTANT]
-> Die einzelne `trksstacks`-Mod danach entfernen, sonst wird der Faktor doppelt angewendet.
-
 ## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Bauen
 
-.NET 10 SDK installieren, die Umgebungsvariable `VINTAGE_STORY` auf den Spielordner setzen, dann:
+.NET 10 SDK installieren, die Umgebungsvariable `VINTAGE_STORY` auf den Spielordner setzen. Die Mod braucht außerdem `TrksCore.dll`: [trks-core](https://github.com/TRKS-Collective/trks-core) neben diesen Ordner klonen und zuerst bauen, oder `TRKS_CORE` auf einen Ordner mit der entpackten Zip von TRKS Core setzen. Dann:
 
 ```
 dotnet build -c Release

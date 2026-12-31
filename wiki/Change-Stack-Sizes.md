@@ -1,4 +1,4 @@
-Press `Ctrl+Shift+L` or type `/stacks` in the chat. The key can be changed in the controls of the game. The window needs the mod in your own game too, `/stacks` tells you if it is missing there.
+Press `Ctrl+Shift+L` or type `/stacks` in the chat. The key can be changed in the controls of the game. The window needs TRKS Stacks and TRKS Core in your own game too, `/stacks` tells you if they are missing there.
 
 - Change the factor for everything, or pick an item from the list and give it its own size.
 - Type a code with `*` to change a whole group, for example `game:ingot-*`. The window shows how many items it affects.

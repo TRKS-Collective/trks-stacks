@@ -6,34 +6,33 @@ Die Datei ist in allen TRKS-Mods gleich. Geändert wird sie nur im Repository [T
 
 ## Der TRKS-Standard
 
-Jede TRKS-Mod hat diese Teile, vom ersten Release an:
+Alle TRKS-Mods bauen auf [TRKS Core](https://github.com/TRKS-Collective/trks-core) auf. Core bringt die Startmeldung in der Konsole, die Update-Prüfung mit Popup, die Chatmeldung für Admins, den Testmodus und die Einstellungen dafür mit. Jede Mod hat dazu diese Teile, vom ersten Release an:
 
-- [ ] **Startmeldung** in der Server-Konsole, mit Logo, allen TRKS-Mods, Abhängigkeiten und Kontakt (`ConsoleReport`)
-- [ ] **Update-Prüfung** bei GitHub und in der ModDB (`UpdateCheck`)
-- [ ] **Update-Popup** im Spiel, auf dem Server und beim Spieler gestartet (`UpdatePopup`)
-- [ ] **Chatmeldung** für Admins mit allen TRKS-Mods (`ActiveModsMessage`)
-- [ ] **Testmodus** `/op-trks debug` (`DebugCommand`). Neue Funktionen, die man schwer ausprobieren kann, bekommen dort mit `DebugCommand.Add` einen eigenen Test. Ein Test zeigt nur Beispiele und speichert nichts.
-- [ ] **Hauptbefehl** `/trks-{mod}` mit allen Befehlen der Mod und ihren Kurzbefehlen (`ModCommands`)
-- [ ] **`/op-trks reload {mod}`** liest die Einstellungen neu (`ReloadCommand`)
-- [ ] **`/help {mod}`** und `/trks-{mod}` listen alle Befehle (`CommandHelp`)
-- [ ] **Einstellungen** mit diesen Namen und Standardwerten: `JoinMessage` = `true`, `UpdateCheck` = `true`, `ConsoleReport` = `true`, `ConsoleLogo` = `"auto"`, `UpdatePopup` = `"admins"`
+- [ ] **Abhängigkeit** `"trkscore"` in `modinfo.json`, mit der kleinsten Version, die reicht. `TrksCore.dll` kommt nie in die Zip der Mod.
+- [ ] **Anmeldung** bei Core mit `TrksMod.Register`, als Erstes in `StartServerSide`
+- [ ] **Hauptbefehl** `/trks-{mod}` mit allen Befehlen der Mod und ihren Kurzbefehlen (`ModCommands`). Er und `/help {mod}` listen alle Befehle.
+- [ ] **Einstellungen** mit `SettingsFile`, angemeldet mit `UseSettings`. Dann liest `/op-trks reload {mod}` sie neu. Jede bekommt einen Text `setting-{Name}`.
+- [ ] **Tests** unter `/op-trks debug` mit `DebugCommand.Add` für neue Funktionen, die man schwer ausprobieren kann. Ein Test zeigt nur Beispiele und speichert nichts.
 
-Eine neue Mod startet aus der Vorlage `trks-mod-template`. Dort ist alles davon schon drin.
+Wie die Teile benutzt werden, steht in [API.md](https://github.com/TRKS-Collective/trks-core/blob/main/API.md), ein Vorbild ist TRKS Stacks.
+
+### Umstieg auf TRKS Core
+
+Mods ohne die Abhängigkeit `trkscore` haben noch eigene Kopien des gemeinsamen Codes im Ordner `Shared`. Sie werden nacheinander umgestellt. Bis dahin gilt für sie: Ändere die Kopien nie nur in einer Mod, sondern in `TRKS-Collective/.github` unter `standard/files`. Neue Funktionen kommen nur noch in Core.
 
 ### Gemeinsamer Code
 
-Die Dateien des Standards liegen im Ordner `Shared` und sind bis auf den Namen der Mod überall gleich. Ändere sie nie nur in einer Mod:
+Was mehrere Mods brauchen, kommt in Core. Was ein Spieler als Funktion erlebt, bleibt in seiner Mod.
 
-1. Ändere sie in `TRKS-Collective/.github` unter `standard/files`.
-2. Hol sie von dort in jede Mod. Wie das geht, steht in der README daneben.
-
-Eigene Dateien der Mod dürfen auch in `Shared` liegen, sie werden nicht geprüft.
-
-Die Mods tauschen Daten über den `ObjectCache` aus und kennen den Code der anderen nicht. Deshalb nur Typen von .NET und vom Spiel hineinlegen und vorhandene Schlüssel nie umbenennen.
+- Core nimmt nie etwas weg und benennt nichts um, was andere Mods aufrufen. Es ergänzt nur. Sonst startet eine ältere Mod nicht mehr.
+- `TrksCore.Api` ist für alle da und in `API.md` beschrieben. `TrksCore.Internal` nutzen nur unsere eigenen Mods.
+- Die DLL heißt immer `TrksCore.dll`, ohne Version im Namen.
+- Bei einem Release kommt Core zuerst heraus, dann die Mods. Die Zip von Core wird nie an ein Release einer anderen Mod gehängt.
+- Die Mods tauschen Daten über den `ObjectCache` aus. Dort nur Typen von .NET und vom Spiel hineinlegen und vorhandene Schlüssel nie umbenennen.
 
 ### Automatische Prüfung
 
-Bei jedem Pull Request prüft GitHub, ob ein Teil des Standards fehlt, verändert oder veraltet ist. Sie liest nur die Dateien. Ob die Mod im Spiel läuft, muss trotzdem jemand testen.
+Bei jedem Pull Request prüft GitHub, ob ein Teil des Standards fehlt oder veraltet ist. Sie liest nur die Dateien. Ob die Mod im Spiel läuft, muss trotzdem jemand testen.
 
 ## Arbeitsweise
 
@@ -67,7 +66,7 @@ Spieler können Sprachen anfragen oder selbst übersetzen. Die Anleitung für si
 - Fehlt ein Text, zeigt das Spiel ihn auf Englisch. Deshalb keine englischen Texte als Platzhalter in eine Übersetzung schreiben.
 - Ändert sich der Sinn eines englischen Textes, lösche den Schlüssel in allen Übersetzungen, die du nicht selbst anpassen kannst.
 - Texte immer im Code über Schlüssel holen und mit Platzhaltern wie `{0}` füllen. Nie Sätze aus Teilen zusammensetzen, die Wortstellung ist in jeder Sprache anders.
-- Gemeinsame Texte einer neuen Sprache gehören in den Standard, damit sie für jede Mod nur einmal übersetzt werden.
+- Gemeinsame Texte stehen nur in Core und werden dort einmal übersetzt.
 
 ## Versionen und Zips
 

@@ -1,13 +1,14 @@
-TRKS Stacks belongs on the server. To change sizes in a window, you need it in your own game too. In single player you install it once.
+TRKS Stacks belongs on the server. To change sizes in a window, you need it in your own game too. In single player you install it once. It needs TRKS Core, the shared base of all TRKS mods.
 
 ## Install
 
-1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-stacks/releases) or the [ModDB](https://mods.vintagestory.at/trkscollectivestacks) and put it into the `Mods` folder: `VintagestoryData/Mods` in single player. For a server, put it into the `Mods` folder of the server **and** into the one of your own game.
-2. When you update, delete the old zip. Since 0.2.4 the file has a new name (`trks_stacks_v...`), so it does not replace the old one by itself.
-3. Start the game or server once. The settings file is created.
-4. Join and press `Ctrl+Shift+L` to change sizes. Players who do not use the window can join without the mod.
+1. Download two zips: TRKS Stacks from the [releases](https://github.com/TRKS-Collective/trks-stacks/releases) or the [ModDB](https://mods.vintagestory.at/trkscollectivestacks), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Stacks does not start.
+2. Put both into the `Mods` folder: `VintagestoryData/Mods` in single player. For a server, put them into the `Mods` folder of the server **and** into the one of your own game, in the same versions.
+3. When you update, delete the old zips. Since 0.2.4 the file has a new name (`trks_stacks_v...`), so it does not replace the old one by itself. After an update of TRKS Core, restart the whole game.
+4. Start the game or server once. The settings file is created.
+5. Join and press `Ctrl+Shift+L` to change sizes. Players who do not use the window can join without both mods.
 
-> **Version 0.2.4:** There the window opens with `Ctrl+K`.
+> **Version 0.2.4:** It does not need TRKS Core yet, and the window opens with `Ctrl+K`.
 
 ## Your first change
 

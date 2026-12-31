@@ -19,7 +19,7 @@ TRKS Stacks makes stacks of items and blocks bigger, with one factor for everyth
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/behavior.svg" width="18" height="18" align="top" alt=""> [Stacking Rules](Stacking-Rules) | What changes and what never does |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/features.svg" width="18" height="18" align="top" alt=""> [Updates and Test Mode](Updates-and-Test-Mode) | Versions, update notices, `/op-trks debug` |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Questions and Answers](Questions-and-Answers) | When something does not work |
-| <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Development](Development) | Build the mod or use it in another one |
+| <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Development](Development) | Build the mod |
 
 Download: [GitHub releases](https://github.com/TRKS-Collective/trks-stacks/releases)
 
@@ -38,6 +38,6 @@ TRKS Stacks macht Stapel von Items und Blöcken größer, mit einem Faktor für 
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/behavior.svg" width="18" height="18" align="top" alt=""> [Stapelregeln](Stapelregeln) | Was sich ändert und was nie |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/features.svg" width="18" height="18" align="top" alt=""> [Updates und Testmodus](Updates-und-Testmodus) | Versionen, Update-Hinweise, `/op-trks debug` |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Fragen und Antworten](Fragen-und-Antworten) | Wenn etwas nicht klappt |
-| <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Entwicklung](Entwicklung) | Die Mod bauen oder in eine andere einbauen |
+| <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Entwicklung](Entwicklung) | Die Mod bauen |
 
 Herunterladen: [GitHub-Releases](https://github.com/TRKS-Collective/trks-stacks/releases)
