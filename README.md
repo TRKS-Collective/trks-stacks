@@ -76,6 +76,7 @@ Press `Ctrl+Shift+L` or type `/stacks` in the chat. The key can be changed in th
 | `/op-trks stacks factor {number}` | Admins | Changes the factor, for example `2.5`. |
 | `/op-trks stacks set {code} {size}` | Admins | Gives an item or a group its own size, for example `game:ingot-* 128`. |
 | `/op-trks stacks remove {code}` | Admins | Removes an own value, the factor counts again. |
+| `/op-trks stacks {setting} {value}` | Admins | Changes a setting, for example `Multiplier 3`. |
 | `/op-trks reload stacks` | Admins | Reads the settings file again without a restart. |
 | `/help stacks`, `/trks-stacks` | Everyone | Lists the commands you may use. |
 
@@ -102,6 +103,8 @@ The message, the window and the answers of the commands follow the language of e
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
 The file is `ModConfig/trksstacks.json` in the data folder. After changing the file, type `/op-trks reload stacks`. If the file has a mistake, the old settings stay active and the answer says what is wrong.
+
+Admins can also change them in the game, without touching the file: `/op-trks stacks Multiplier 3`. It is saved and counts right away. If a setting needs a restart, the answer says so. `/op-trks stacks` lists all settings with their values, and with only the name you see what a setting allows. Own sizes are changed with `/op-trks stacks set`.
 
 ```json
 {

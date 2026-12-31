@@ -45,7 +45,7 @@
   "help-description": "Shows all commands of TRKS Stacks",
   "help-stacks": "Opens the window for stack sizes",
   "syntax-stacks": "",
-  "help-op-stacks": "For admins: changes stack sizes, also from the server console",
+  "help-op-stacks": "For admins: changes stack sizes and settings, also from the server console",
   "syntax-op-stacks": "list|info|factor|set|remove",
   "help-keys": "Ctrl+Shift+L opens the window, and .stacks works like /stacks. Both need the mod in your own game too.",
   "setting-Multiplier": "Factor for everything that is already stackable",

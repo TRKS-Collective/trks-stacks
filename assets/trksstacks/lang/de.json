@@ -45,7 +45,7 @@
   "help-description": "Zeigt alle Befehle von TRKS Stacks",
   "help-stacks": "Öffnet das Fenster für Stapelgrößen",
   "syntax-stacks": "",
-  "help-op-stacks": "Für Admins: ändert Stapelgrößen, auch in der Server-Konsole",
+  "help-op-stacks": "Für Admins: ändert Stapelgrößen und Einstellungen, auch in der Server-Konsole",
   "syntax-op-stacks": "list|info|factor|set|remove",
   "help-keys": "Strg+Umschalt+L öffnet das Fenster, und .stacks geht genauso wie /stacks. Für beides brauchst du die Mod auch in deinem Spiel.",
   "setting-Multiplier": "Faktor für alles, was schon stapelbar ist",

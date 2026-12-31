@@ -6,6 +6,7 @@
 - Changed: the settings for messages and updates moved to `trkscore.json` and count for all TRKS mods. Your old values are taken over. `/op-trks updates` replaces the switch in the window.
 - Fixed: updates are also found if the chat message for admins is switched off.
 - Changed: admin commands of all TRKS mods are now together under `/op-trks`. `/op-stacks` became `/op-trks stacks`, `/reload stacks` became `/op-trks reload stacks`. `/reload` still works for now and tells you the new name.
+- New: admins can change the settings in the game, for example with `/op-trks stacks Multiplier 3`. It is saved and counts right away, or the answer says that it needs a restart. `/op-trks stacks` lists all settings.
 - New: `/trks-stacks` lists the commands, and `/trks-stacks open` is the long form of `/stacks`. If another mod already uses `/stacks`, the long one still works.
 - New: start message in the console of a dedicated server. It shows the TRKS logo, the server, every installed TRKS mod with its version and state, mods of others that ours work with, missing dependencies, and links to our Discord, GitHub and website. The result of the update check follows as a table with download links. All TRKS mods share one message. Consoles that cannot show the logo get a plain one.
 - New: a popup in the game when there is an update, with links to GitHub and the ModDB. It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs TRKS Core in your own game.

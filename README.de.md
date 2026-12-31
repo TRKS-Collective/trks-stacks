@@ -76,6 +76,7 @@ Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich 
 | `/op-trks stacks factor {Zahl}` | Admins | Ändert den Faktor, zum Beispiel `2.5`. |
 | `/op-trks stacks set {Code} {Größe}` | Admins | Gibt einem Item oder einer Gruppe eine eigene Größe, zum Beispiel `game:ingot-* 128`. |
 | `/op-trks stacks remove {Code}` | Admins | Entfernt einen eigenen Wert, dann zählt wieder der Faktor. |
+| `/op-trks stacks {Einstellung} {Wert}` | Admins | Ändert eine Einstellung, zum Beispiel `Multiplier 3`. |
 | `/op-trks reload stacks` | Admins | Liest die Datei mit den Einstellungen ohne Neustart neu ein. |
 | `/help stacks`, `/trks-stacks` | Alle | Zeigt die Befehle, die du nutzen darfst. |
 
@@ -102,6 +103,8 @@ Die Meldung, das Fenster und die Antworten der Befehle folgen der Sprache des je
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
 Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung in der Datei gibst du `/op-trks reload stacks` ein. Hat die Datei einen Fehler, gelten die alten Einstellungen weiter und die Antwort sagt, was nicht stimmt.
+
+Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks stacks Multiplier 3`. Das wird gespeichert und gilt sofort. Braucht eine Einstellung einen Neustart, sagt es die Antwort. `/op-trks stacks` zeigt alle Einstellungen mit ihren Werten, und nur mit dem Namen siehst du, was erlaubt ist. Eigene Größen änderst du mit `/op-trks stacks set`.
 
 ```json
 {

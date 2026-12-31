@@ -2,6 +2,8 @@
 
 Die Datei ist `ModConfig/trksstacks.json` im Datenordner. Nach einer Änderung in der Datei gibst du `/op-trks reload stacks` ein. Hat die Datei einen Fehler, gelten die alten Einstellungen weiter und die Antwort sagt, was nicht stimmt.
 
+Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks stacks Multiplier 3`. Das wird gespeichert und gilt sofort. Braucht eine Einstellung einen Neustart, sagt es die Antwort. `/op-trks stacks` zeigt alle Einstellungen mit ihren Werten, und nur mit dem Namen siehst du, was erlaubt ist. Eigene Größen änderst du mit `/op-trks stacks set`.
+
 ```json
 {
   "Multiplier": 2.0,

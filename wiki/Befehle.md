@@ -8,6 +8,7 @@
 | `/op-trks stacks factor {Zahl}` | Admins | Ändert den Faktor, zum Beispiel `2.5`. |
 | `/op-trks stacks set {Code} {Größe}` | Admins | Gibt einem Item oder einer Gruppe eine eigene Größe, zum Beispiel `game:ingot-* 128`. |
 | `/op-trks stacks remove {Code}` | Admins | Entfernt einen eigenen Wert, dann zählt wieder der Faktor. |
+| `/op-trks stacks {Einstellung} {Wert}` | Admins | Ändert eine Einstellung, zum Beispiel `Multiplier 3`. |
 | `/op-trks reload stacks` | Admins | Liest die Datei mit den Einstellungen ohne Neustart neu ein. |
 | `/help stacks`, `/trks-stacks` | Alle | Zeigt die Befehle, die du nutzen darfst. |
 
