@@ -1,3 +1,4 @@
+using TrksCore.Api;
 using System.Collections.Generic;
 
 namespace TrksStacks.Feature;
@@ -6,6 +7,7 @@ namespace TrksStacks.Feature;
 public class StackSizeConfig
 {
     /// <summary>Factor for everything that is stackable in the base game. 1 keeps the original sizes.</summary>
+    [SettingRange(0.01, StackSizeFeature.UpperMultiplier)]
     public double Multiplier { get; set; } = 2;
 
     /// <summary>
