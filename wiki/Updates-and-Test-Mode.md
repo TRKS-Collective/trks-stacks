@@ -8,6 +8,7 @@ Version **0.3.0**. The newest public download is **0.2.4**. New in 0.3.0, so not
 - New start message in the console of a dedicated server
 - Update popup in the game
 - Test mode `/op-trks debug`
+- A chat message when an admin changes stack sizes
 - The settings for messages and updates are now in `trkscore.json`, once for all TRKS mods
 
 The full list of changes is in the [changelog](https://github.com/TRKS-Collective/trks-stacks/blob/main/CHANGELOG.md).
@@ -36,7 +37,7 @@ You can change all of this in the [settings of TRKS Core](https://github.com/TRK
 
 From 0.3.0 on.
 
-With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode.
+With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode. As long as it is on, the admin who switched it on loses no health, hunger or thirst.
 
 | Command | What it does |
 |---|---|

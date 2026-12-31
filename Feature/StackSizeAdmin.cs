@@ -36,23 +36,23 @@ public class StackSizeAdmin
         var parsers = api.ChatCommands.Parsers;
         command.WithDescription(PlayerText.In(Lang.CurrentLocale, "admin-description")).RequiresPrivilege(Privilege.controlserver);
 
-        void Add(string name, ICommandArgumentParser[] arguments, System.Func<string, string, string[], Answer> action)
+        void Add(string name, ICommandArgumentParser[] arguments, System.Func<string, Caller, string[], Answer> action)
             => command.BeginSubCommand(name)
                 .WithDescription(PlayerText.In(Lang.CurrentLocale, $"admin-{name}-description"))
                 .WithArgs(arguments)
                 .HandleWith(args =>
                 {
                     string[] words = arguments.Select((_, index) => (args[index] as string ?? "").Trim()).ToArray();
-                    var (success, text) = action(PlayerText.LanguageOf(args.Caller), args.Caller.Player?.PlayerName ?? args.Caller.GetName(), words);
+                    var (success, text) = action(PlayerText.LanguageOf(args.Caller), args.Caller, words);
                     return success ? TextCommandResult.Success(text) : TextCommandResult.Error(text);
                 })
                 .EndSubCommand();
 
         Add("list", [], (language, _, _) => List(language));
         Add("info", [parsers.Word("code")], (language, _, words) => Info(language, words[0]));
-        Add("factor", [parsers.Word("number")], (language, who, words) => SetFactor(language, who, words[0]));
-        Add("set", [parsers.Word("code"), parsers.Word("size")], (language, who, words) => SetSize(language, who, words[0], words[1]));
-        Add("remove", [parsers.Word("code")], (language, who, words) => Change(language, who, new ChangeRequest { Change = StackSizeChange.RemoveSize, Code = words[0] }));
+        Add("factor", [parsers.Word("number")], (language, caller, words) => SetFactor(language, caller, words[0]));
+        Add("set", [parsers.Word("code"), parsers.Word("size")], (language, caller, words) => SetSize(language, caller, words[0], words[1]));
+        Add("remove", [parsers.Word("code")], (language, caller, words) => Change(language, caller, new ChangeRequest { Change = StackSizeChange.RemoveSize, Code = words[0] }));
     }
 
     /// <summary>Possible next words with a hint for each, for the chat completion of TRKS Essentials.</summary>
@@ -90,21 +90,21 @@ public class StackSizeAdmin
         return (true, PlayerText.In(language, key, item.Code.ToString(), item.MaxStackSize, server.Feature.OriginalSize(item)));
     }
 
-    private Answer SetFactor(string language, string who, string number)
+    private Answer SetFactor(string language, Caller caller, string number)
         // "2,5" is what many players would type, but the comma means something else in .NET.
         => double.TryParse(number.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out double factor)
-            ? Change(language, who, new ChangeRequest { Change = StackSizeChange.SetMultiplier, Multiplier = factor }, "admin-done-factor", Number(factor))
+            ? Change(language, caller, new ChangeRequest { Change = StackSizeChange.SetMultiplier, Multiplier = factor }, "admin-done-factor", Number(factor))
             : (false, PlayerText.In(language, "error-multiplier"));
 
-    private Answer SetSize(string language, string who, string code, string number)
+    private Answer SetSize(string language, Caller caller, string code, string number)
         => int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out int size)
-            ? Change(language, who, new ChangeRequest { Change = StackSizeChange.SetSize, Code = code, Size = size })
+            ? Change(language, caller, new ChangeRequest { Change = StackSizeChange.SetSize, Code = code, Size = size })
             : (false, PlayerText.In(language, "error-size"));
 
     /// <param name="doneKey">Another text for the answer than the window has, with the value in it.</param>
-    private Answer Change(string language, string who, ChangeRequest request, string? doneKey = null, string value = "")
+    private Answer Change(string language, Caller caller, ChangeRequest request, string? doneKey = null, string value = "")
     {
-        var reply = server.Change(who, request);
+        var reply = server.Change(caller, request);
         return (reply.Success, reply.Success && doneKey != null ? PlayerText.In(language, doneKey, value) : PlayerText.In(language, reply.TextKey, reply.AffectedCount));
     }
 

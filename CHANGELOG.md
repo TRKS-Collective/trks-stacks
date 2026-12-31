@@ -3,6 +3,8 @@
 ## 0.3.0
 
 - Changed: TRKS Stacks now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you use the window, in your own game too. Without it the game leaves TRKS Stacks out.
+- New: when an admin changes stack sizes, all players read in the chat who changed what, no matter if it was in the window, with a command or in the file. `ChangeMessage` in `trkscore.json` switches it off or shows it only to admins.
+- New: the admin who switches on the test mode loses no health, hunger or thirst until it is off again.
 - Changed: the settings for messages and updates moved to `trkscore.json` and count for all TRKS mods. Your old values are taken over. `/op-trks updates` replaces the switch in the window.
 - Fixed: updates are also found if the chat message for admins is switched off.
 - Changed: admin commands of all TRKS mods are now together under `/op-trks`. `/op-stacks` became `/op-trks stacks`, `/reload stacks` became `/op-trks reload stacks`. `/reload` still works for now and tells you the new name.

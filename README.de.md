@@ -81,6 +81,7 @@ Drücke `Strg+Umschalt+L` oder gib im Chat `/stacks` ein. Die Taste lässt sich 
 | `/help stacks`, `/trks-stacks` | Alle | Zeigt die Befehle, die du nutzen darfst. |
 
 - Admins sind Spieler mit dem Recht `controlserver`. `/op-trks stacks` und `/op-trks reload stacks` gehen auch in der Server-Konsole und ohne die Mod im eigenen Spiel.
+- Ändert ein Admin Größen, lesen es alle Spieler im Chat, zum Beispiel `TRKS Stacks geändert von Alva: Stock: jetzt 256 pro Stapel`. Ob im Fenster, mit einem Befehl oder in der Datei, ist egal. Mehrere Änderungen kurz hintereinander werden eine Meldung. `ChangeMessage` in `trkscore.json` schaltet sie aus oder zeigt sie nur Admins.
 - Jeder Befehl hat auch einen langen Namen, der mit `/trks-stacks` beginnt: `/trks-stacks open` macht dasselbe wie `/stacks`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir.
 - `/op-trks` listet die Admin-Befehle aller TRKS-Mods auf.
 - Hast du die Mod in deinem Spiel, geht jeder Befehl auch mit Punkt, `.stacks` ist dasselbe wie `/stacks`.
@@ -133,7 +134,7 @@ Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/tr
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Testmodus für Admins
 
-Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
+Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus. Solange er an ist, verliert der Admin, der ihn eingeschaltet hat, kein Leben, keinen Hunger und keinen Durst.
 
 | Befehl | Was er macht |
 |---|---|

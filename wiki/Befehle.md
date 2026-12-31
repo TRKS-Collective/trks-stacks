@@ -13,6 +13,7 @@
 | `/help stacks`, `/trks-stacks` | Alle | Zeigt die Befehle, die du nutzen darfst. |
 
 - Admins sind Spieler mit dem Recht `controlserver`. `/op-trks stacks` und `/op-trks reload stacks` gehen auch in der Server-Konsole und ohne die Mod im eigenen Spiel.
+- Ändert ein Admin Größen, lesen es alle Spieler im Chat, zum Beispiel `TRKS Stacks geändert von Alva: Stock: jetzt 256 pro Stapel`. Ob im Fenster, mit einem Befehl oder in der Datei, ist egal. Mehrere Änderungen kurz hintereinander werden eine Meldung. `ChangeMessage` in `trkscore.json` schaltet sie aus oder zeigt sie nur Admins.
 - Jeder Befehl hat auch einen langen Namen, der mit `/trks-stacks` beginnt: `/trks-stacks open` macht dasselbe wie `/stacks`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir.
 - `/op-trks` listet die Admin-Befehle aller TRKS-Mods auf.
 - Hast du die Mod in deinem Spiel, geht jeder Befehl auch mit Punkt, `.stacks` ist dasselbe wie `/stacks`.
