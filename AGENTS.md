@@ -79,6 +79,7 @@ Spieler können Sprachen anfragen oder selbst übersetzen. Die Anleitung für si
 - Die Nummer steigt nur einmal pro Release. Bis dahin sammeln sich alle Änderungen unter ihr. Kommt zu Fehlerbehebungen eine neue Funktion dazu, wird aus dem geplanten Patch ein Minor.
 - Eine veröffentlichte Version wird nie mehr geändert. Jede Korrektur bekommt eine neue Nummer.
 - Die Version steht gleich in `modinfo.json`, in der `.csproj` und als Überschrift in `CHANGELOG.md`.
+- `CHANGELOG.md` ist für Spieler und Admins. Neue Einträge auf `main` und jeder Release erscheinen von selbst in unserem Changelog-Kanal auf Discord. Schreib deshalb kurz und leicht verständlich, was sich im Spiel ändert, und nichts über Code oder interne Arbeiten. Einträge beginnen mit `New:`, `Changed:` oder `Fixed:`, danach werden sie dort sortiert.
 - Die Zip heißt `trks_<mod>_vX.Y.Z.zip`, der Tag auf GitHub `vX.Y.Z`. Sonst findet die Update-Prüfung die neue Version nicht.
 - Vor jedem Release noch einmal den neuesten Stand von GitHub holen.
 
