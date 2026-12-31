@@ -1,6 +1,6 @@
 ## Welche Version beschreibt dieses Wiki?
 
-Version **0.3.0**. Zum Herunterladen gibt es bisher **0.2.4**. Neu in 0.3.0 und deshalb in 0.2.4 noch nicht enthalten:
+Version **0.3.0**, die [neueste zum Herunterladen](https://github.com/TRKS-Collective/trks-stacks/releases/tag/v0.3.0). Neu seit 0.2.4:
 
 - Sie braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods
 - `Strg+Umschalt+L` öffnet das Fenster statt `Strg+K`

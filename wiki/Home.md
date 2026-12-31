@@ -8,7 +8,7 @@
 
 TRKS Stacks makes stacks of items and blocks bigger, with one factor for everything and your own values wherever you want them.
 
-> **Version:** This wiki describes 0.3.0. The newest download is still **0.2.4**. What is missing there is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
+> **Version:** This wiki describes **0.3.0**, the newest version. What is missing in older versions is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
 
 | Page | What you find there |
 |---|---|
@@ -21,13 +21,13 @@ TRKS Stacks makes stacks of items and blocks bigger, with one factor for everyth
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Questions and Answers](Questions-and-Answers) | When something does not work |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Development](Development) | Build the mod |
 
-Download: [GitHub releases](https://github.com/TRKS-Collective/trks-stacks/releases)
+Download: [TRKS Stacks 0.3.0](https://github.com/TRKS-Collective/trks-stacks/releases/tag/v0.3.0) and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), which it needs
 
 ## Deutsch
 
 TRKS Stacks macht Stapel von Items und Blöcken größer, mit einem Faktor für alles und eigenen Werten, wo immer du willst.
 
-> **Version:** Dieses Wiki beschreibt 0.3.0. Zum Herunterladen gibt es bisher **0.2.4**. Was dort noch fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
+> **Version:** Dieses Wiki beschreibt **0.3.0**, die neueste Version. Was in älteren Versionen fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
 
 | Seite | Was du dort findest |
 |---|---|
@@ -40,4 +40,4 @@ TRKS Stacks macht Stapel von Items und Blöcken größer, mit einem Faktor für 
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Fragen und Antworten](Fragen-und-Antworten) | Wenn etwas nicht klappt |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-stacks/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Entwicklung](Entwicklung) | Die Mod bauen |
 
-Herunterladen: [GitHub-Releases](https://github.com/TRKS-Collective/trks-stacks/releases)
+Herunterladen: [TRKS Stacks 0.3.0](https://github.com/TRKS-Collective/trks-stacks/releases/tag/v0.3.0) und [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), das die Mod braucht

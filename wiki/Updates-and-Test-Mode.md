@@ -1,6 +1,6 @@
 ## Which version does this wiki describe?
 
-Version **0.3.0**. The newest public download is **0.2.4**. New in 0.3.0, so not in 0.2.4 yet:
+Version **0.3.0**, the [newest download](https://github.com/TRKS-Collective/trks-stacks/releases/tag/v0.3.0). New since 0.2.4:
 
 - It needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - The window opens with `Ctrl+Shift+L` instead of `Ctrl+K`
