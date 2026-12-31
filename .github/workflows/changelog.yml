@@ -20,5 +20,5 @@ jobs:
     uses: TRKS-Collective/.github/.github/workflows/discord-changelog.yml@main
 
     secrets:
-      DISCORD_CHANGELOG_WEBHOOK_URL: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK_URL }}
+      DISCORD_CHANGELOG_WEBHOOK_URL: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK_URL_2 }}
       TRKS_LOGO_URL: ${{ secrets.TRKS_LOGO_URL }}
