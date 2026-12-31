@@ -13,6 +13,7 @@
 | `/help stacks`, `/trks-stacks` | Everyone | Lists the commands you may use. |
 
 - Admins are players with the `controlserver` privilege. `/op-trks stacks` and `/op-trks reload stacks` also work in the server console, and without the mod in your own game.
+- When an admin changes sizes, all players read it in the chat, for example `TRKS Stacks changed by Alva: Stick: now 256 per stack`. It does not matter if it was the window, a command or the file. Several changes in a row become one message. `ChangeMessage` in `trkscore.json` switches it off or shows it only to admins.
 - Every command also has a long name that starts with `/trks-stacks`: `/trks-stacks open` does the same as `/stacks`. The long names always work. If another mod already uses a short name, only that one is missing, and the start message in the server console tells you.
 - `/op-trks` lists the admin commands of all TRKS mods.
 - If you have the mod in your own game, every command also works with a dot, `.stacks` is the same as `/stacks`.

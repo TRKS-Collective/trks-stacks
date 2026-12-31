@@ -49,5 +49,8 @@
   "syntax-op-stacks": "list|info|factor|set|remove",
   "help-keys": "Strg+Umschalt+L öffnet das Fenster, und .stacks geht genauso wie /stacks. Für beides brauchst du die Mod auch in deinem Spiel.",
   "setting-Multiplier": "Faktor für alles, was schon stapelbar ist",
-  "setting-StackSizes": "Eigene Stapelgrößen für einzelne Codes, * steht für beliebigen Text"
+  "setting-StackSizes": "Eigene Stapelgrößen für einzelne Codes, * steht für beliebigen Text",
+  "told-factor": "Der Faktor für Stapelgrößen ist jetzt {0}.",
+  "told-size": "{0}: jetzt {1} pro Stapel",
+  "told-removed": "{0}: hat keine eigene Größe mehr"
 }

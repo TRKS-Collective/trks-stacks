@@ -38,6 +38,7 @@ public class TrksStacksModSystem : ModSystem
     {
         TrksMod.Register(api, Mod, Repository, ModDbPage);
         if (settings == null || server == null) return;
+        server.Tell = (what, text, admin) => ChangeMessage.Add(api, Mod.Info!, what, text, admin);
         server.Start();
 
         var commands = new ModCommands(api, Mod, PlayerText.Texts, "trks-stacks", "stacks");
@@ -51,7 +52,7 @@ public class TrksStacksModSystem : ModSystem
             admin.Register(command);
             AdminCommands.ListSubcommands(command, StackSizeAdmin.Area, (language, name) => PlayerText.In(language, $"admin-{name}-description"));
         }
-        commands.UseSettings(settings);
+        commands.UseSettings(settings, tellPlayers: false); // The server part does it, with the names of the items.
     }
 
     public override void StartClientSide(ICoreClientAPI api)

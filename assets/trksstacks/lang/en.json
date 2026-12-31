@@ -49,5 +49,8 @@
   "syntax-op-stacks": "list|info|factor|set|remove",
   "help-keys": "Ctrl+Shift+L opens the window, and .stacks works like /stacks. Both need the mod in your own game too.",
   "setting-Multiplier": "Factor for everything that is already stackable",
-  "setting-StackSizes": "Your own stack sizes by code, * stands for any text"
+  "setting-StackSizes": "Your own stack sizes by code, * stands for any text",
+  "told-factor": "The factor for stack sizes is now {0}.",
+  "told-size": "{0}: now {1} per stack",
+  "told-removed": "{0}: no longer has a size of its own"
 }

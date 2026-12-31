@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -24,9 +25,16 @@ public class StackSizeServer
     private readonly HashSet<string> playersWithMod = new();
     private IServerNetworkChannel? channel;
 
+    // What the players know, to find out what is new.
+    private double toldMultiplier;
+    private Dictionary<string, int> toldSizes = new();
+
     public StackSizeConfig Config => config;
 
     public StackSizeFeature Feature => feature;
+
+    /// <summary>Tells the players about a change: what changed, a text for a language, and the admin, if it was one.</summary>
+    public Action<string, System.Func<string, string>, IPlayer?>? Tell { get; set; }
 
     /// <param name="canSave">False while the settings file has a mistake. Changes in game are not possible then.</param>
     /// <param name="saveConfig">Writes the settings file.</param>
@@ -55,11 +63,13 @@ public class StackSizeServer
         Apply();
         int problems = feature.ProblemCount;
         SendSettingsToAll();
+        TellChanges(null);
         return problems;
     }
 
     public void Start()
     {
+        RememberTold();
         channel = api.Network.RegisterChannel(StackSizeNetwork.ChannelName);
         foreach (var type in StackSizeNetwork.MessageTypes) channel.RegisterMessageType(type);
         channel.SetMessageHandler<OpenRequest>(OnOpenRequest);
@@ -85,19 +95,53 @@ public class StackSizeServer
 
     private void OnChangeRequest(IServerPlayer player, ChangeRequest request)
     {
-        channel!.SendPacket(MayChange(player) ? Change(player.PlayerName, request) : Failed("error-permission"), player);
+        channel!.SendPacket(MayChange(player) ? Change(Caller.FromPlayer(player), request) : Failed("error-permission"), player);
     }
 
     /// <summary>Makes a change, saves it and tells all players. The caller has to check the privilege.</summary>
-    /// <param name="who">For the log.</param>
-    public ChangeReply Change(string who, ChangeRequest request)
+    public ChangeReply Change(Caller caller, ChangeRequest request)
     {
-        var reply = TryChange(who, request);
+        var reply = TryChange(caller.Player?.PlayerName ?? caller.GetName(), request);
         if (!reply.Success) return reply;
 
         feature.Apply(config);
         SendSettingsToAll();
+        TellChanges(caller.Player);
         return reply;
+    }
+
+    private void RememberTold() => (toldMultiplier, toldSizes) = (config.Multiplier, new(config.StackSizes ?? new()));
+
+    /// <summary>One line for everything that is different now, no matter how it was changed.</summary>
+    private void TellChanges(IPlayer? admin)
+    {
+        var sizes = config.StackSizes ?? new();
+        if (config.Multiplier != toldMultiplier)
+        {
+            string factor = config.Multiplier.ToString(CultureInfo.InvariantCulture);
+            Tell?.Invoke("", language => PlayerText.In(language, "told-factor", factor), admin);
+        }
+        foreach (string code in toldSizes.Keys.Union(sizes.Keys).Where(IsUsableCode))
+        {
+            bool isOwn = sizes.TryGetValue(code, out int size);
+            if (isOwn && toldSizes.TryGetValue(code, out int told) && told == size) continue;
+
+            var found = feature.FindChangeable(code.Trim());
+            var item = found.Count == 1 ? found[0] : null;
+            if (!isOwn && item != null) size = item.MaxStackSize;
+            string key = isOwn || item != null ? "told-size" : "told-removed";
+            Tell?.Invoke(code, language => PlayerText.In(language, key, NameOf(item, language) ?? code, size), admin);
+        }
+        RememberTold();
+    }
+
+    /// <summary>Not every item has a name.</summary>
+    private static string? NameOf(CollectibleObject? item, string language)
+    {
+        if (item == null) return null;
+        string key = $"{item.Code.Domain}:{item.ItemClass.Name()}-{item.Code.Path}";
+        string name = Lang.GetMatchingL(language, key);
+        return name == key ? null : name;
     }
 
     private ChangeReply TryChange(string who, ChangeRequest request)

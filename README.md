@@ -81,6 +81,7 @@ Press `Ctrl+Shift+L` or type `/stacks` in the chat. The key can be changed in th
 | `/help stacks`, `/trks-stacks` | Everyone | Lists the commands you may use. |
 
 - Admins are players with the `controlserver` privilege. `/op-trks stacks` and `/op-trks reload stacks` also work in the server console, and without the mod in your own game.
+- When an admin changes sizes, all players read it in the chat, for example `TRKS Stacks changed by Alva: Stick: now 256 per stack`. It does not matter if it was the window, a command or the file. Several changes in a row become one message. `ChangeMessage` in `trkscore.json` switches it off or shows it only to admins.
 - Every command also has a long name that starts with `/trks-stacks`: `/trks-stacks open` does the same as `/stacks`. The long names always work. If another mod already uses a short name, only that one is missing, and the start message in the server console tells you.
 - `/op-trks` lists the admin commands of all TRKS mods.
 - If you have the mod in your own game, every command also works with a dot, `.stacks` is the same as `/stacks`.
@@ -133,7 +134,7 @@ The chat message, the update check, the popup and the start message are set in `
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Test mode for admins
 
-With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode.
+With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode. As long as it is on, the admin who switched it on loses no health, hunger or thirst.
 
 | Command | What it does |
 |---|---|
